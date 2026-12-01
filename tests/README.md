@@ -1,5 +1,26 @@
 # Test Suite
 
+## Setup
+
+- Python 3.11
+- Install dependencies from the selected requirements file (`config/requirements.txt` or `config/requirements-dev.txt`), then install the package in editable mode:
+  ```bash
+  pip install -r config/requirements-dev.txt  # or config/requirements.txt
+  pip install -e .
+  ```
+- Run fast CI tests (used in `.github/workflows/ci-fast.yml`):
+  ```bash
+  pytest -m "not slow" -q
+  ```
+  This skips explicitly slow tests and overrides project-wide coverage addopts.
+- Run the full test suite (all tiers) when you need complete coverage:
+  ```bash
+  pytest
+  ```
+- Coverage is configured in `pyproject.toml` with an 80% threshold (`fail_under = 80`).
+
+---
+
 Tests are organized into three tiers. Run all tiers with `pytest` from the project root.
 
 ```
