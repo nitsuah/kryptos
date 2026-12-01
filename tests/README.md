@@ -1,5 +1,30 @@
 # Test Suite
 
+## Setup
+
+- Python 3.11
+- Install the development requirements (includes runtime dependencies and test tools), then install the package in editable mode:
+  ```bash
+  pip install -r config/requirements-dev.txt
+  pip install -e .
+  ```
+- Download the spaCy model required by the fast CI suite:
+  ```bash
+  python -m spacy download en_core_web_sm
+  ```
+- Run fast CI tests (used in `.github/workflows/ci-fast.yml`):
+  ```bash
+  pytest -m "not slow" -q
+  ```
+  This skips tests marked `slow`; project-wide coverage addopts remain active, including the configured 80% coverage threshold.
+- Run the full test suite (all tiers) when you need complete coverage:
+  ```bash
+  pytest
+  ```
+- Coverage is configured in `pyproject.toml` with an 80% threshold (`fail_under = 80`).
+
+---
+
 Tests are organized into three tiers. Run all tiers with `pytest` from the project root.
 
 ```
@@ -7,7 +32,7 @@ pytest                        # all tiers
 pytest tests/smoke/           # smoke only (fast, ≤ a few seconds)
 pytest tests/functional/      # unit/functional only
 pytest tests/e2e/             # end-to-end / integration only
-pytest -m "not slow"          # skip explicitly slow tests in any tier
+pytest -m "not slow" -q      # skip explicitly slow tests in any tier; coverage remains active
 ```
 
 ---
