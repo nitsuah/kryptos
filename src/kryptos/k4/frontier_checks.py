@@ -43,7 +43,7 @@ from .crib_constraints import (
 )
 from .english_model import calibration, english_z, mean_logp, reference_english
 from .frontier_bearing import bearing_route, bearing_route_mappings
-from .frontier_modmath import _det_mod, _invertible_mod26, _row_solutions
+from .frontier_modmath import _det_mod, _invertible_mod26, _row_solutions  # noqa: F401
 from .physical_grid import K4
 
 # ── Running key from an unknown English text ────────────────────────────────

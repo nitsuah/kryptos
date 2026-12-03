@@ -31,7 +31,7 @@ class TestInvertibleMod26:
     """Tests for _invertible_mod26 against recorded values."""
 
     def test_invertible_matrix(self):
-        """Matrix with det=1 is invertible mod 26."""
+        """Matrix with det=-1 (25 mod 26) is invertible mod 26."""
         inv = np.array([[1, 2], [3, 5]], dtype=np.int64)  # det = 1*5 - 2*3 = -1 = 25 mod 26
         assert fc._invertible_mod26(inv) is True
 
@@ -59,43 +59,40 @@ class TestRowSolutions:
         np.testing.assert_array_equal(sols7, sols100k)
 
     def test_exact_solution_rows(self):
-        """Assert the exact solution rows for the planted system."""
+        """Assert the solution rows recorded from the unmoved code."""
         blocks = np.array([[3, 7, 1], [5, 2, 9]], dtype=np.int64)
         targets = np.array([4, 11], dtype=np.int64)
         sols = fc._row_solutions(3, blocks, targets, batch=7)
-        # The test is deterministic; record the exact rows from the unmoved code
-        expected = np.array(
-            [
-                [1, 1, 20],
-                [2, 15, 17],
-                [3, 3, 14],
-                [4, 17, 11],
-                [5, 5, 8],
-                [6, 19, 5],
-                [7, 7, 2],
-                [8, 21, 25],
-                [9, 9, 22],
-                [10, 23, 19],
-                [11, 11, 16],
-                [12, 25, 13],
-                [13, 13, 10],
-                [14, 1, 7],
-                [15, 15, 4],
-                [16, 3, 1],
-                [17, 17, 24],
-                [18, 19, 21],
-                [19, 21, 18],
-                [20, 23, 15],
-                [21, 25, 12],
-                [22, 1, 9],
-                [23, 3, 6],
-                [24, 5, 3],
-                [25, 7, 0],
-            ],
-            dtype=np.int64,
-        )
-        assert sols.shape == expected.shape
-        np.testing.assert_array_equal(sols, expected)
+        expected = [
+            [0, 23, 25],
+            [1, 9, 16],
+            [2, 21, 7],
+            [3, 7, 24],
+            [4, 19, 15],
+            [5, 5, 6],
+            [6, 17, 23],
+            [7, 3, 14],
+            [8, 15, 5],
+            [9, 1, 22],
+            [10, 13, 13],
+            [11, 25, 4],
+            [12, 11, 21],
+            [13, 23, 12],
+            [14, 9, 3],
+            [15, 21, 20],
+            [16, 7, 11],
+            [17, 19, 2],
+            [18, 5, 19],
+            [19, 17, 10],
+            [20, 3, 1],
+            [21, 15, 18],
+            [22, 1, 9],
+            [23, 13, 0],
+            [24, 25, 17],
+            [25, 11, 8],
+        ]
+        assert sols.tolist() == expected
+        assert np.all((sols @ blocks.T) % 26 == targets)
 
 
 class TestIdentityAfterMove:
