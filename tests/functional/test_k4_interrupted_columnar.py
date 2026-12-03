@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.kryptos.k4.interrupted_columnar import interrupted_cells, interrupted_decrypt, interrupted_encrypt, key_order
+from kryptos.k4.interrupted_columnar import interrupted_cells, interrupted_decrypt, interrupted_encrypt, key_order
 
 
 class TestKeyOrder:
