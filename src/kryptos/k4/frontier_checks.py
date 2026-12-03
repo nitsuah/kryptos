@@ -136,7 +136,7 @@ def transposition_running_key_english(
     keyword: str = "KRYPTOS",
     controls: int = 5,
     seed: int = 0,
-) -> dict[str, Any]:
+) -> dict[int | str, Any]:
     """Columnar transposition + a running key from any English text, either layer order.
 
     For every column order, the key letters at the crib runs are scored by quadgram model;
@@ -153,7 +153,7 @@ def transposition_running_key_english(
     rng = random.Random(seed)
     texts = [ciphertext] + ["".join(rng.sample(ciphertext, len(ciphertext))) for _ in range(controls)]
     fams = families(keyword)
-    out: dict[str, Any] = {}
+    out: dict[int | str, Any] = {}
     for w in widths:
         perms = np.array(list(itertools.permutations(range(w))), dtype=np.int16)
         start = _columnar_pt_to_ct(w, perms, len(ciphertext))
@@ -374,7 +374,7 @@ def dial_key_scan(
     ciphertext: str = K4,
     plain: dict[int, str] | None = None,
     keyword: str = "KRYPTOS",
-) -> dict[str, dict[str, list[dict[str, int]]]]:
+) -> dict[str, dict[str, list[dict[str, int | str]]]]:
     """Key read from a dial that advances ``step`` positions per letter from ``start``.
 
     Reading at letter i: r = (start + step * i) mod N. Two rules turn a reading into a key value:
@@ -384,12 +384,12 @@ def dial_key_scan(
     dials = dials if dials is not None else DIALS
     plain = plain if plain is not None else crib_letters()
     pos = np.array(sorted(plain), dtype=np.int64)
-    out: dict[str, dict[str, list[dict[str, int]]]] = {}
+    out: dict[str, dict[str, list[dict[str, int | str]]]] = {}
     for name, (alpha, fn) in families(keyword).items():
         kv = np.array([v for _, v in sorted(key_values(alpha, fn, ciphertext, plain).items())], dtype=np.int64)
-        hits: dict[str, list[dict[str, int]]] = {}
+        hits: dict[str, list[dict[str, int | str]]] = {}
         for label, n in dials.items():
-            found = []
+            found: list[dict[str, int | str]] = []
             steps = np.arange(n, dtype=np.int64)
             for start in range(n):
                 r = (start + steps[:, None] * pos[None, :]) % n  # (steps, cribs)
