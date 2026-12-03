@@ -11,6 +11,8 @@ def myszkowski_read_order(n: int, keyword: str) -> list[int]:
     """Plaintext index read at each ciphertext position for Myszkowski transposition."""
     groups = keyword_to_myszkowski_groups(keyword)
     w = len(groups)
+    if w == 0:
+        return list(range(n))
     return sorted(range(n), key=lambda i: (groups[i % w], i // w, i % w))
 
 
