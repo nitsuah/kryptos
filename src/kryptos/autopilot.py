@@ -137,7 +137,7 @@ def _simulate_action(name: str, prompt: str) -> str:
 def _update_cribs_from_spy(run_id: str) -> dict[str, int]:
     from kryptos.spy.crib_store import load_promoted_cribs, promote_cribs
 
-    observations = []
+    observations: list[str] = []
     promoted_before = load_promoted_cribs()
     promoted_after = promote_cribs(observations)
     new_count = len(promoted_after) - len(promoted_before)
