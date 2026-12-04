@@ -100,7 +100,7 @@ class AttackExtractor:
         self.key_range_pattern = r"key\s+lengths?\s+(?:from\s+)?(\d+)\s*(?:-|to)\s*(\d+)"
 
     def extract_from_paper(self, paper: Paper) -> list[ExtractedAttack]:
-        attacks = []
+        attacks: list[ExtractedAttack] = []
         text = f"{paper.title} {paper.abstract}".lower()
 
         cipher_types = self._detect_cipher_types(text)
