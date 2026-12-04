@@ -2,13 +2,14 @@
 
 import os
 import tempfile
+from typing import Any
 
 from kryptos.k4.composite import run_composite_pipeline
 from kryptos.k4.pipeline import Stage, StageResult
 
 
 def _make_stage(name: str, scores: list[float]) -> Stage:
-    candidates = [{"text": f"{name}_cand_{i}", "score": sc, "source": name} for i, sc in enumerate(scores)]
+    candidates: list[dict[str, Any]] = [{"text": f"{name}_cand_{i}", "score": sc, "source": name} for i, sc in enumerate(scores)]
 
     def _run(_: str) -> StageResult:
         best = max(candidates, key=lambda c: c["score"])
