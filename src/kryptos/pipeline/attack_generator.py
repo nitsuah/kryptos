@@ -372,7 +372,7 @@ class AttackGenerator:
         max_attacks: int = 20,
     ) -> list[AttackSpec]:
         """Generate attacks to fill coverage gap in a specific region."""
-        attacks = []
+        attacks: list[AttackSpec] = []
 
         params = self._parse_region_key(region_key)
 
@@ -498,7 +498,7 @@ class AttackGenerator:
         ciphertext: str,
     ) -> list[AttackSpec]:
         """Convert literature recommendation to attack specifications."""
-        attacks = []
+        attacks: list[AttackSpec] = []
 
         cipher_type = recommendation.get("cipher_type", "unknown")
         params_dict = recommendation.get("parameters", {})
