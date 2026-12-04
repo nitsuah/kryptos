@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Dict, List, Tuple
 
 try:
     import spacy
@@ -222,7 +222,7 @@ class SpyNLP:
             return False
 
     def _analyze_fragments(self, text: str, doc) -> list[NLPInsight]:
-        insights = []
+        insights: List[NLPInsight] = []
         words = [token.text.lower() for token in doc if token.is_alpha]
 
         if len(words) < 2:
@@ -245,7 +245,7 @@ class SpyNLP:
 
         vowel_patterns = []
         for word in words:
-            vowels = re.findall(r'[aeiou]+', word)
+            vowels = re.findall(r"[aeiou]+", word)
             if vowels:
                 vowel_patterns.append((word, vowels[0]))
 
@@ -264,10 +264,10 @@ class SpyNLP:
                         ),
                     )
 
-        shapes = {}
+        shapes: Dict[str, List[str]] = {}
         for word in words:
             if 3 <= len(word) <= 6:
-                shape = ''.join('V' if c in 'aeiou' else 'C' for c in word)
+                shape = "".join("V" if c in "aeiou" else "C" for c in word)
                 if shape not in shapes:
                     shapes[shape] = []
                 shapes[shape].append(word)
@@ -310,7 +310,7 @@ class SpyNLP:
         return insights
 
     def _analyze_phonetic_patterns(self, text: str, doc) -> list[NLPInsight]:
-        insights = []
+        insights: List[NLPInsight] = []
 
         if not PHONETICS_AVAILABLE:
             return insights
@@ -328,7 +328,7 @@ class SpyNLP:
         if len(word_phonemes) < 3:
             return insights
 
-        rhyme_groups = {}
+        rhyme_groups: Dict[Tuple[str, ...], List[str]] = {}
         for word, phonemes in word_phonemes.items():
             if len(phonemes) >= 2:
                 rhyme_sound = tuple(phonemes[-2:])
@@ -383,7 +383,7 @@ class SpyNLP:
             if len(chunk.text.split()) >= 2:
                 phrases.append((chunk.text, 0.6))
 
-        unique_phrases = {}
+        unique_phrases: Dict[str, float] = {}
         for phrase, score in phrases:
             phrase_clean = phrase.strip().upper()
             if phrase_clean not in unique_phrases or score > unique_phrases[phrase_clean]:
