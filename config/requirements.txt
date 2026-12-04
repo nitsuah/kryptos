@@ -12,6 +12,7 @@ torch>=2.15.0  # Optional: for LINGUIST neural models; also backs kryptos.rag em
 sentence-transformers>=6.3.0  # Embeddings for kryptos.rag turbovec index (also used for LINGUIST)
 turbovec  # Compressed vector index for kryptos.rag (RAG over artifacts/)
 fastapi>=0.165.0  # `kryptos serve` API
+opentelemetry-api<1.46  # 1.46 changed get_logger, which breaks fastapi 0.165 telemetry
 uvicorn[standard]>=0.54.0  # ASGI server for `kryptos serve`
 psycopg2-binary>=2.9.13  # PostgreSQL driver for kryptos.db (DATABASE_URL / Neon storage)
 geographiclib>=2.1  # WGS84 geodesic bearing/distance for kryptos.k4.geodesy (pure-Python, no compiled deps)
