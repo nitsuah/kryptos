@@ -72,7 +72,7 @@ def recover_beaufort_key(ciphertext: str, key_length: int, top_n: int = 3) -> li
     if len(ct) < key_length:
         return []
 
-    columns = [[] for _ in range(key_length)]
+    columns: list[list[str]] = [[] for _ in range(key_length)]
     for i, char in enumerate(ct):
         columns[i % key_length].append(char)
 
@@ -91,7 +91,7 @@ def recover_beaufort_key(ciphertext: str, key_length: int, top_n: int = 3) -> li
         for char in column:
             freq[char] = freq.get(char, 0) + 1
 
-        most_common = max(freq.keys(), key=lambda x, f=freq: f[x])
+        most_common = max(freq.keys(), key=freq.__getitem__)
         c_index = KEYED_ALPHABET.index(most_common)
 
         k_index = (c_index + e_index) % len(KEYED_ALPHABET)
