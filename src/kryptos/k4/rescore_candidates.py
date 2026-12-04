@@ -20,7 +20,7 @@ def rescore_rows(
     Returns a list of dicts with keys: id, old_score, new_score,
     sorted by new_score descending.
     """
-    results = []
+    results: list[dict] = []
     for cid, old_score, text in rows:
         new_score = scorer(text)
         results.append({"id": cid, "old_score": old_score, "new_score": new_score})
