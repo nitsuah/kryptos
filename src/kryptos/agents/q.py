@@ -163,7 +163,7 @@ class QAgent:
                 ),
             )
 
-        char_counts = {}
+        char_counts: dict[str, int] = {}
         for c in plaintext:
             char_counts[c] = char_counts.get(c, 0) + 1
 
@@ -254,7 +254,7 @@ class QAgent:
         Returns:
             List of anomaly detection results
         """
-        results = []
+        results: list[ValidationResult] = []
 
         if not candidates:
             return results

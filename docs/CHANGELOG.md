@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - Added `promo/spots.json`: one id per FEATURES.md entry, with the seven user-visible ones left to capture and the rest marked `"visual": "none"` (#360).
+- Fixed mypy `var-annotated` errors in `kryptos.agents.q` (#414).
 
 ### Added
 
