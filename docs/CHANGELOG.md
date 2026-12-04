@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Fix mypy `var-annotated` error in `AttackExtractor.extract_from_paper` (#412).
 - Candidate gate: pure length, crib and reproduction checks for K4 hypotheses (#346).
 - Added `kryptos.k4.rescore_candidates` to re-score pre-2026-09-28 candidates with real n-gram tables (#347).
 
