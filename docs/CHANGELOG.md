@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed mypy `var-annotated` errors in `agents.linguist` (#424).
 - Fixed mypy `var-annotated` errors in `agents.spy_nlp` (#421).
 - Fixed mypy `var-annotated` errors in `AttackGenerator._generate_gap_filling_attacks` and `_literature_to_attacks` (#417).
 - Capped `opentelemetry-api` below 1.46: that release makes every FastAPI request raise `TypeError` in the API tests.

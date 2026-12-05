@@ -58,7 +58,7 @@ class LinguistAgent:
         self.cache_dir = cache_dir or Path("./data/linguist")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
-        self._perplexity_model = None
+        self._perplexity_model: dict[str, Any] | None = None
         self._coherence_model = None
 
         self.sanborn_corpus = self._load_sanborn_corpus()
@@ -308,6 +308,7 @@ class LinguistAgent:
     def _model_perplexity(self, text: str) -> float:
         import torch
 
+        assert self._perplexity_model is not None
         model = self._perplexity_model["model"]
         tokenizer = self._perplexity_model["tokenizer"]
 
@@ -351,7 +352,7 @@ class LinguistAgent:
             "r": 0.060,
         }
 
-        char_counts = {}
+        char_counts: dict[str, int] = {}
         for c in chars:
             if c.isalpha():
                 char_counts[c] = char_counts.get(c, 0) + 1
