@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed mypy `var-annotated` errors in `AttackGenerator._generate_gap_filling_attacks` and `_literature_to_attacks` (#417).
 - Capped `opentelemetry-api` below 1.46: that release makes every FastAPI request raise `TypeError` in the API tests.
 - Fixed mypy `var-annotated` errors in `autopilot._update_cribs_from_spy` and `tuning.__init__` (#418).
+- Fixed mypy `var-annotated` shadowed variable `stage` in `kryptos.k4.composite` (#425).
 
 - Added `promo/spots.json`: one id per FEATURES.md entry, with the seven user-visible ones left to capture and the rest marked `"visual": "none"` (#360).
 - Fixed mypy `var-annotated` errors in `kryptos.agents.q` (#414).
