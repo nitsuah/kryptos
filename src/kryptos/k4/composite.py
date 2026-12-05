@@ -152,17 +152,17 @@ def run_composite_pipeline(
         for m in metrics_samples:
             by_stage.setdefault(m['stage'], []).append(m)
         diag: dict[str, dict[str, float]] = {}
-        for stage, arr in by_stage.items():
+        for stage_name, arr in by_stage.items():
             if not arr:
                 continue
             wls = sorted(v['wl'] for v in arr)
             ents = sorted(v['ent'] for v in arr)
             mid_wl = wls[len(wls) // 2]
             mid_ent = ents[len(ents) // 2]
-            diag[stage] = {
+            diag[stage_name] = {
                 'median_wordlist_hit_rate': mid_wl,
                 'median_trigram_entropy': mid_ent,
-                'adaptive_weight': weights.get(stage, 1.0),
+                'adaptive_weight': weights.get(stage_name, 1.0),
             }
         out['profile']['adaptive_diagnostics'] = diag
     if weights:
