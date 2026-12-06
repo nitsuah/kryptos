@@ -31,8 +31,8 @@ def test_build_swapped_alphabet_mock_kryptos():
 def test_build_misspelling_alphabets(monkeypatch):
     mock_known = {
         "KRYPTOS": "KRYPTOSABCDEFGHIJLMNQUVWXZ",
-        "PALIMPSEST": "PALIMPSESTBCDFGHJKNOQRUVWXZ",
-        "ABSCISSA": "ABSCISSADEFGHIJKLMNOQRTUVWXYZ",
+        "PALIMPSEST": "PALIMSETBCDFGHJKNOQRUVWXYZ",
+        "ABSCISSA": "ABSCIDEFGHJKLMNOPQRTUVWXYZ",
     }
     monkeypatch.setattr("src.kryptos.k4.misspelling_alphabets.KNOWN_KEYED_ALPHABETS", mock_known)
     result = build_misspelling_alphabets()
@@ -48,6 +48,17 @@ def test_build_misspelling_alphabets(monkeypatch):
         "ABSCISSA_swap_IL_AE",
     ]
     assert list(result.keys()) == expected_keys
+    assert result == {
+        "KRYPTOS_swap_IL": "KRYPTOSABCDEFGHLJIMNQUVWXZ",
+        "KRYPTOS_swap_AE": "KRYPTOSEBCDAFGHIJLMNQUVWXZ",
+        "KRYPTOS_swap_IL_AE": "KRYPTOSEBCDAFGHLJIMNQUVWXZ",
+        "PALIMPSEST_swap_IL": "PAILMSETBCDFGHJKNOQRUVWXYZ",
+        "PALIMPSEST_swap_AE": "PELIMSATBCDFGHJKNOQRUVWXYZ",
+        "PALIMPSEST_swap_IL_AE": "PEILMSATBCDFGHJKNOQRUVWXYZ",
+        "ABSCISSA_swap_IL": "ABSCLDEFGHJKIMNOPQRTUVWXYZ",
+        "ABSCISSA_swap_AE": "EBSCIDAFGHJKLMNOPQRTUVWXYZ",
+        "ABSCISSA_swap_IL_AE": "EBSCLDAFGHJKIMNOPQRTUVWXYZ",
+    }
 
 
 def test_misspelling_alphabets_global():
