@@ -1,8 +1,9 @@
 import pytest
+
 from src.kryptos.k4.misspelling_alphabets import (
-    build_swapped_alphabet,
-    build_misspelling_alphabets,
     MISSPELLING_ALPHABETS,
+    build_misspelling_alphabets,
+    build_swapped_alphabet,
 )
 
 
@@ -11,7 +12,9 @@ def test_build_swapped_alphabet_single_swap():
 
 
 def test_build_swapped_alphabet_multiple_swaps():
-    assert build_swapped_alphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [("A", "B"), ("C", "D")]) == "BADCEFGHIJKLMNOPQRSTUVWXYZ"
+    assert (
+        build_swapped_alphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [("A", "B"), ("C", "D")]) == "BADCEFGHIJKLMNOPQRSTUVWXYZ"
+    )
 
 
 def test_build_swapped_alphabet_no_swaps():
