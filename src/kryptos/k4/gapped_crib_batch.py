@@ -6,6 +6,7 @@ significance against shuffled controls.
 
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -60,9 +61,10 @@ def shuffled_control_match_rate(
 
     A lower rate means the real match is more significant.
     """
-    import random
+    if n_shuffles < 1:
+        raise ValueError("n_shuffles must be at least 1")
 
-    real = best_overall_gapped_match(text, cribs, max_edits)
+    real = best_overall_gapped_match(text, tuple(cribs), max_edits)
     if real is None:
         return 1.0  # no real match, nothing significant
 
@@ -74,7 +76,7 @@ def shuffled_control_match_rate(
     for _ in range(n_shuffles):
         rng.shuffle(chars)
         shuffled = "".join(chars)
-        match = best_overall_gapped_match(shuffled, cribs, max_edits)
+        match = best_overall_gapped_match(shuffled, tuple(cribs), max_edits)
         if match is not None:
             key = (match.match.edits, match.match.end, match.match.start)
             if key <= real_key:

@@ -1,9 +1,7 @@
 """Tests for gapped_crib_batch module."""
 
-import pytest
-
 from src.kryptos.k4.gapped_crib import GappedMatch
-from src.kryptos.k4.gapped_crib_batch import BestOverallMatch, best_overall_gapped_match, shuffled_control_match_rate
+from src.kryptos.k4.gapped_crib_batch import best_overall_gapped_match, shuffled_control_match_rate
 
 
 def test_best_overall_gapped_match_single_crib():
@@ -24,7 +22,8 @@ def test_best_overall_gapped_match_multiple_cribs_first_wins():
 
 def test_best_overall_gapped_match_multiple_cribs_earliest_start():
     """When same edits and end, earliest start wins."""
-    result = best_overall_gapped_match("CLOCKXXBERLIN", ["BERLIN", "CLOCK"], max_edits=2)
+    # Use "OCK" and "CLOCK" with max_edits=0 so both match with same edits (0) and same end (5)
+    result = best_overall_gapped_match("CLOCK", ["OCK", "CLOCK"], max_edits=0)
     assert result is not None
     assert result.crib == "CLOCK"
     assert result.match == GappedMatch(start=0, end=5, edits=0)
@@ -52,3 +51,39 @@ def test_shuffled_control_match_rate_no_real_match():
     """No real match gives rate 1.0."""
     rate = shuffled_control_match_rate("XXXXXXXX", ["BERLIN"], max_edits=2, n_shuffles=100, seed=1)
     assert rate == 1.0
+
+
+def test_shuffled_control_match_rate_invalid_n_shuffles():
+    """n_shuffles must be at least 1."""
+    try:
+        shuffled_control_match_rate("XXBERLINXX", ["BERLIN"], n_shuffles=0)
+        assert False, "Expected ValueError"
+    except ValueError as e:
+        assert "n_shuffles must be at least 1" in str(e)
+
+
+def test_best_overall_gapped_match_iterator_vs_list():
+    """Iterator and list inputs should produce same results."""
+    text = "XXBERLINXXCLOCK"
+    cribs_list = ["BERLIN", "CLOCK"]
+    cribs_iter = iter(cribs_list)
+
+    result_list = best_overall_gapped_match(text, cribs_list, max_edits=2)
+    result_iter = best_overall_gapped_match(text, cribs_iter, max_edits=2)
+
+    assert result_list is not None
+    assert result_iter is not None
+    assert result_list.crib == result_iter.crib
+    assert result_list.match == result_iter.match
+
+
+def test_shuffled_control_match_rate_iterator_vs_list():
+    """Iterator and list inputs should produce same shuffle rate."""
+    text = "XXBERLINXX"
+    cribs_list = ["BERLIN"]
+    cribs_iter = iter(cribs_list)
+
+    rate_list = shuffled_control_match_rate(text, cribs_list, max_edits=2, n_shuffles=100, seed=42)
+    rate_iter = shuffled_control_match_rate(text, cribs_iter, max_edits=2, n_shuffles=100, seed=42)
+
+    assert rate_list == rate_iter
