@@ -20,6 +20,7 @@ class BestOverallMatch:
         crib: The crib string that matched.
         match: The GappedMatch with position and edit count.
     """
+
     crib: str
     match: GappedMatch
 

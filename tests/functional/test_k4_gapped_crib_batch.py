@@ -2,12 +2,8 @@
 
 import pytest
 
-from src.kryptos.k4.gapped_crib_batch import (
-    BestOverallMatch,
-    best_overall_gapped_match,
-    shuffled_control_match_rate,
-)
 from src.kryptos.k4.gapped_crib import GappedMatch
+from src.kryptos.k4.gapped_crib_batch import BestOverallMatch, best_overall_gapped_match, shuffled_control_match_rate
 
 
 def test_best_overall_gapped_match_single_crib():
@@ -48,15 +44,11 @@ def test_best_overall_gapped_match_empty_cribs():
 
 def test_shuffled_control_match_rate_significant():
     """Real match is significant (low shuffle rate)."""
-    rate = shuffled_control_match_rate(
-        "XXBERLINXX", ["BERLIN"], max_edits=2, n_shuffles=200, seed=42
-    )
+    rate = shuffled_control_match_rate("XXBERLINXX", ["BERLIN"], max_edits=2, n_shuffles=200, seed=42)
     assert rate < 0.1
 
 
 def test_shuffled_control_match_rate_no_real_match():
     """No real match gives rate 1.0."""
-    rate = shuffled_control_match_rate(
-        "XXXXXXXX", ["BERLIN"], max_edits=2, n_shuffles=100, seed=1
-    )
+    rate = shuffled_control_match_rate("XXXXXXXX", ["BERLIN"], max_edits=2, n_shuffles=100, seed=1)
     assert rate == 1.0
