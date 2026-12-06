@@ -87,7 +87,7 @@ _quad_hi_path = os.path.join(NGRAMS_DIR, 'quadgrams_high_quality.tsv')
 if os.path.exists(_quad_hi_path):
     QUADGRAMS: dict[str, float] = _load_ngrams(_quad_hi_path)
 else:
-    QUADGRAMS: dict[str, float] = _load_ngrams(os.path.join(NGRAMS_DIR, 'quadgrams.tsv'))
+    QUADGRAMS = _load_ngrams(os.path.join(NGRAMS_DIR, 'quadgrams.tsv'))
 
 CRIBS: list[str] = _load_config_cribs(CONFIG_PATH)
 WORDLIST: set[str] = _load_wordlist(os.path.join(DATA_DIR, 'wordlist.txt'))
