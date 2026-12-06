@@ -87,3 +87,9 @@ def test_shuffled_control_match_rate_iterator_vs_list():
     rate_iter = shuffled_control_match_rate(text, cribs_iter, max_edits=2, n_shuffles=100, seed=42)
 
     assert rate_list == rate_iter
+
+
+def test_shuffled_control_match_rate_single_iterator_reused():
+    """A single-use iterator is materialized once and reused for all shuffles."""
+    rate = shuffled_control_match_rate("AAA", iter(["A"]), max_edits=0, n_shuffles=10, seed=42)
+    assert rate == 1.0
