@@ -1,4 +1,5 @@
 -r requirements.txt
+filelock>=4.3.1  # explicit so Dependabot sees the patched floor (it doesn't follow -r)
 
 # Development and quality tooling
 flake8
