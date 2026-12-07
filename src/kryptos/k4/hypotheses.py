@@ -716,7 +716,7 @@ class TranspositionThenHillHypothesis(CompositeHypothesis):
         def limited_generate(ciphertext: str, limit: int = 10) -> list[Candidate]:
             return original_generate(ciphertext, limit=hill_limit)
 
-        stage2.generate_candidates = limited_generate
+        stage2.generate_candidates = limited_generate  # type: ignore[method-assign]
 
         super().__init__(stage1, stage2, stage1_candidates=transposition_candidates)
 
@@ -893,6 +893,6 @@ class VigenereThenHillHypothesis(CompositeHypothesis):
         def limited_generate(ciphertext: str, limit: int = 10) -> list[Candidate]:
             return original_generate(ciphertext, limit=hill_limit)
 
-        stage2.generate_candidates = limited_generate
+        stage2.generate_candidates = limited_generate  # type: ignore[method-assign]
 
         super().__init__(stage1, stage2, stage1_candidates=vigenere_candidates)
