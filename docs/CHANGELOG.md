@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: add PR and weekly full-history Semgrep/Gitleaks scans through the pinned shared security workflow.
+
 - Fixed mypy `var-annotated` error in `tests/functional/test_pipeline_artifacts.py` (#422).
 - Fixed mypy `var-annotated` errors in `agents.linguist` (#424).
 - Fixed mypy `var-annotated` errors in `agents.spy_nlp` (#421).
