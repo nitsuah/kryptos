@@ -2,7 +2,25 @@
 
 import logging
 
+import pytest
+
 from kryptos.log_setup import setup_logging
+
+
+@pytest.fixture(autouse=True)
+def _restore_logger_state():
+    """Restore shared logger state so tests here cannot leak propagate/handlers."""
+    names = ("kryptos", "test_custom_format")
+    saved = {
+        n: (logging.getLogger(n).propagate, list(logging.getLogger(n).handlers), logging.getLogger(n).level)
+        for n in names
+    }
+    yield
+    for n, (prop, handlers, level) in saved.items():
+        lg = logging.getLogger(n)
+        lg.propagate = prop
+        lg.handlers[:] = handlers
+        lg.setLevel(level)
 
 
 def _kryptos_handlers(logger):
@@ -11,7 +29,7 @@ def _kryptos_handlers(logger):
 
 class TestLogSetup:
     def test_default_logger(self):
-        """setup_logging() gives logger with name 'kryptos', level INFO, 1 handler marked _kryptos_handler, propagate False."""
+        """setup_logging() gives the 'kryptos' logger: INFO, one _kryptos_handler, propagate False."""
         logger = setup_logging()
 
         assert logger.name == "kryptos"
