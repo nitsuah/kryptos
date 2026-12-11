@@ -1,0 +1,2429 @@
+{
+ "cases": {
+  "cc_basics": {
+   "length": 2104,
+   "sha256": "af8efd4439a5ac17f9fa1f2819cdbfc8e51bde7205410105d9f03facc8079378"
+  },
+  "cc_columnar_and_geometry": {
+   "length": 2578,
+   "sha256": "2c8fdf2dc17051e47fa8d0ae152df42f71cb85ac925e084011bb452565260b1a"
+  },
+  "cc_dictionary_sources": [
+   [
+    [
+     "english-words:web2+gcide",
+     [
+      "CAT",
+      "DOG",
+      "HORSE"
+     ]
+    ],
+    [
+     "CAT",
+     "DOG",
+     "HORSE"
+    ],
+    [
+     "HORSE"
+    ]
+   ],
+   [
+    "kryptos.k4.scoring.WORDLIST (fallback)",
+    [
+     "BERLIN",
+     "CLOCK"
+    ]
+   ]
+  ],
+  "cc_double_key": [
+   true,
+   false,
+   true,
+   {
+    "beaufort": [
+     [
+      13,
+      14
+     ]
+    ],
+    "quagmire3_beaufort_kryptos": [
+     [
+      13,
+      14
+     ]
+    ],
+    "quagmire3_kryptos": [
+     [
+      13,
+      14
+     ]
+    ],
+    "variant_beaufort": [
+     [
+      13,
+      14
+     ]
+    ],
+    "vigenere": [
+     [
+      13,
+      14
+     ]
+    ]
+   }
+  ],
+  "cc_keystream_families": [
+   {
+    "beaufort": {
+     "survivors": [],
+     "untestable_lags": [
+      73
+     ]
+    },
+    "quagmire3_beaufort_kryptos": {
+     "survivors": [],
+     "untestable_lags": [
+      73
+     ]
+    },
+    "quagmire3_kryptos": {
+     "survivors": [],
+     "untestable_lags": [
+      73
+     ]
+    },
+    "variant_beaufort": {
+     "survivors": [
+      {
+       "constraints": 2,
+       "lag": 72,
+       "offset": 25
+      }
+     ],
+     "untestable_lags": [
+      73
+     ]
+    },
+    "vigenere": {
+     "survivors": [
+      {
+       "constraints": 2,
+       "lag": 72,
+       "offset": 25
+      }
+     ],
+     "untestable_lags": [
+      73
+     ]
+    }
+   },
+   {
+    "beaufort": {
+     "survivors": [],
+     "untestable_lags": [
+      12,
+      30,
+      52
+     ]
+    },
+    "quagmire3_beaufort_kryptos": {
+     "survivors": [],
+     "untestable_lags": [
+      12,
+      30,
+      52
+     ]
+    },
+    "quagmire3_kryptos": {
+     "survivors": [],
+     "untestable_lags": [
+      12,
+      30,
+      52
+     ]
+    },
+    "variant_beaufort": {
+     "survivors": [],
+     "untestable_lags": [
+      12,
+      30,
+      52
+     ]
+    },
+    "vigenere": {
+     "survivors": [],
+     "untestable_lags": [
+      12,
+      30,
+      52
+     ]
+    }
+   },
+   {
+    "survivors": [],
+    "untestable_lags": [
+     72,
+     73
+    ]
+   },
+   {
+    "beaufort": [],
+    "quagmire3_beaufort_kryptos": [],
+    "quagmire3_kryptos": [],
+    "variant_beaufort": [],
+    "vigenere": []
+   },
+   [
+    {
+     "a": 0,
+     "b": 0
+    }
+   ],
+   {
+    "beaufort": [],
+    "quagmire3_beaufort_kryptos": [],
+    "quagmire3_kryptos": [],
+    "variant_beaufort": [],
+    "vigenere": []
+   },
+   {
+    "length": 2223,
+    "sha256": "8196813d1f71d6c7b0dc2ae2bc4e6674c15fe4f6eb8bf63f93bc68e6482b08e7"
+   },
+   [
+    "KRYPTOS",
+    "PALIMPSEST",
+    "ABSCISSA",
+    "BERLIN",
+    "CLOCK",
+    "SHADOW",
+    "SANBORN",
+    "SCHEIDT",
+    "LODESTONE",
+    "COMPASS",
+    "WELTZEITUHR",
+    "URANIA",
+    "LANGLEY",
+    "NORTHEAST",
+    "LAYERTWO"
+   ]
+  ],
+  "cc_keyword_alphabets": {
+   "length": 1578,
+   "sha256": "0158e27e0a5ba0605275f58622d25eb8a718a2171ffbe9ef90f272296854bbc4"
+  },
+  "cc_patched_globals": [
+   [
+    {
+     "a": 0,
+     "b": 0
+    }
+   ],
+   {
+    "only": [
+     {
+      "period": 3,
+      "step": 0
+     }
+    ]
+   },
+   {
+    "only": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "only": {
+     "a": {
+      "alignments": 46,
+      "exact": false,
+      "matches": 6,
+      "offset": 22,
+      "start": -20
+     }
+    }
+   },
+   {
+    "2": {
+     "permutations": 2,
+     "sub_then_trans": {
+      "only": {
+       "5": {
+        "equality_constraints": 19,
+        "examples": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "survivors": 2
+       }
+      }
+     },
+     "trans_then_sub": {
+      "only": {
+       "5": {
+        "equality_constraints": null,
+        "examples": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "survivors": 2
+       }
+      }
+     }
+    }
+   }
+  ],
+  "cc_run_suite_wiring": [
+   {
+    "ciphertext_autokey": "ciphertext_autokey",
+    "columnar_period": {
+     "2": {
+      "permutations": 2,
+      "sub_then_trans": {},
+      "trans_then_sub": {}
+     },
+     "3": {
+      "permutations": 3,
+      "sub_then_trans": {},
+      "trans_then_sub": {}
+     }
+    },
+    "digit_key": 15,
+    "geometry_period": {
+     "mappings": 1,
+     "sub_then_trans": {},
+     "trans_then_sub": {}
+    },
+    "keyword_alphabets": {
+     "alphabets": 1
+    },
+    "linear_key": "linear_key",
+    "plaintext_autokey": "plaintext_autokey",
+    "progressive_key": "progressive_key",
+    "run_params": {
+     "dictionary_source": "fake",
+     "dictionary_words": 1,
+     "periods": [
+      1,
+      26
+     ],
+     "widths": [
+      2,
+      3
+     ]
+    },
+    "running_key": "sculpture_corpus",
+    "status": "complete",
+    "structural": "structural"
+   },
+   [
+    "complete"
+   ]
+  ],
+  "cc_running_key": {
+   "length": 2688,
+   "sha256": "18d50de315e413d9518e2ae757186c193de4fe30d98623cb35f0cf535dc46c71"
+  },
+  "cc_structural_summary": {
+   "length": 1962,
+   "sha256": "1fb99b6f943be2f9fe3d92c298a1f2ac331c0e70c241415d76f24b0fa9e05f7a"
+  },
+  "cc_summaries": [
+   {
+    "sub_then_trans": {
+     "beaufort": {},
+     "quagmire3_beaufort_kryptos": {},
+     "quagmire3_kryptos": {},
+     "variant_beaufort": {},
+     "vigenere": {}
+    },
+    "trans_then_sub": {
+     "beaufort": {},
+     "quagmire3_beaufort_kryptos": {},
+     "quagmire3_kryptos": {},
+     "variant_beaufort": {},
+     "vigenere": {}
+    }
+   },
+   {
+    "alphabets": 10,
+    "quagmire1": {
+     "26": {
+      "equality_constraints": 1,
+      "examples": [
+       "ABSCISSA",
+       "SHADOW",
+       "URANIA"
+      ],
+      "survivors": 3
+     }
+    },
+    "quagmire2": {},
+    "quagmire3": {}
+   },
+   {
+    "alphabets": 0
+   }
+  ],
+  "cc_tolerance_study": {
+   "above_all_controls": {
+    "columnar": true,
+    "geometry": false
+   },
+   "controls": [
+    {
+     "columnar": 776,
+     "geometry": 201746
+    },
+    {
+     "columnar": 767,
+     "geometry": 201551
+    }
+   ],
+   "k4": {
+    "columnar": 779,
+    "geometry": 201520
+   },
+   "periods": [
+    1,
+    26
+   ],
+   "tolerance": 5,
+   "widths": [
+    2,
+    3,
+    4
+   ]
+  },
+  "cc_transposition_helpers": [
+   [
+    [
+     0,
+     25,
+     49,
+     73
+    ],
+    [
+     24,
+     73,
+     0,
+     49
+    ],
+    [
+     72,
+     48,
+     24,
+     0
+    ]
+   ],
+   [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   [
+    3,
+    3,
+    4,
+    4,
+    3,
+    3,
+    0
+   ],
+   [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  ],
+  "fc_bearing_and_vocabulary": {
+   "length": 8011,
+   "sha256": "39dcf370be739533bac7edc13e2ee989de518b1cf2e1a2481a0bc11c44a7130c"
+  },
+  "fc_columnar_search": {
+   "length": 1568,
+   "sha256": "d7437ee8d7b056c7f209a5d79d9ecde32721b29935d80d45a822c33cadc466df"
+  },
+  "fc_general_alphabet": [
+   {
+    "mixed_cipher_alphabet_add": [
+     16,
+     19,
+     20,
+     23,
+     24,
+     26
+    ],
+    "mixed_cipher_alphabet_sub": [
+     16,
+     19,
+     20,
+     23,
+     24,
+     26
+    ],
+    "mixed_plain_alphabet": [
+     13,
+     16,
+     19,
+     23,
+     24,
+     26
+    ]
+   },
+   0.0
+  ],
+  "fc_hill_beam": [
+   [
+    {
+     "best_english_z": 0.177,
+     "blocks": 2,
+     "invertible_in_top": 5,
+     "offset": 0,
+     "row_solutions": [
+      26,
+      26,
+      26
+     ],
+     "status": "beam"
+    },
+    {
+     "best_english_z": -9.0,
+     "blocks": 1,
+     "invertible_in_top": 0,
+     "offset": 1,
+     "row_solutions": [
+      676,
+      676,
+      676
+     ],
+     "status": "beam"
+    }
+   ],
+   [
+    {
+     "blocks": 1,
+     "offset": 0,
+     "status": "too many row choices for the beam"
+    }
+   ]
+  ],
+  "fc_hill_exhaustive": [
+   {
+    "2": [
+     {
+      "blocks": 11,
+      "offset": 0,
+      "row_solutions": [
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "blocks": 11,
+      "offset": 1,
+      "row_solutions": [
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     }
+    ],
+    "4": [
+     {
+      "best_english_z": -9.0,
+      "blocks": 4,
+      "invertible_matrices": 0,
+      "offset": 0,
+      "row_solutions": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "status": "decrypted"
+     },
+     {
+      "blocks": 5,
+      "offset": 1,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "blocks": 5,
+      "offset": 2,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "best_english_z": -9.0,
+      "blocks": 4,
+      "invertible_matrices": 0,
+      "offset": 3,
+      "row_solutions": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "status": "decrypted"
+     }
+    ]
+   },
+   {
+    "2": [
+     {
+      "blocks": 1,
+      "offset": 0,
+      "row_solutions": [
+       26,
+       26
+      ],
+      "status": "676 matrices; too many to decrypt one by one"
+     },
+     {
+      "blocks": 0,
+      "offset": 1,
+      "status": "too few blocks"
+     }
+    ]
+   }
+  ],
+  "fc_hill_rowspace": [
+   [
+    {
+     "best_english_z": -9.0,
+     "blocks": 4,
+     "invertible_in_top": 0,
+     "matrices": 16,
+     "offset": 0,
+     "row_solutions": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "status": "searched"
+    },
+    {
+     "blocks": 5,
+     "offset": 1,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    },
+    {
+     "blocks": 5,
+     "offset": 2,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    },
+    {
+     "best_english_z": -9.0,
+     "blocks": 4,
+     "invertible_in_top": 0,
+     "matrices": 1,
+     "offset": 3,
+     "row_solutions": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "status": "searched"
+    }
+   ],
+   [
+    {
+     "best_english_z": 0.229,
+     "blocks": 2,
+     "invertible_in_top": 5,
+     "matrices": 17576,
+     "offset": 0,
+     "row_solutions": [
+      26,
+      26,
+      26
+     ],
+     "status": "searched"
+    },
+    {
+     "blocks": 1,
+     "offset": 1,
+     "status": "too few blocks"
+    },
+    {
+     "blocks": 1,
+     "offset": 2,
+     "status": "too few blocks"
+    }
+   ]
+  ],
+  "fc_ngram_tables": [
+   [
+    [
+     676
+    ],
+    -2695.070801,
+    [
+     -3.4987,
+     -2.7229,
+     -2.5745,
+     -2.4567,
+     -3.3957,
+     -3.0184,
+     -2.7973,
+     -3.0595,
+     -2.4076,
+     -4.3486,
+     -2.8637,
+     -2.1205,
+     -2.5298,
+     -1.7135,
+     -3.9498,
+     -2.8302,
+     -4.5597,
+     -2.1148,
+     -2.1196,
+     -1.9859,
+     -2.9916,
+     -2.6267,
+     -2.9689,
+     -4.2127,
+     -2.5794,
+     -3.8064,
+     -2.9643,
+     -3.7792,
+     -4.955,
+     -4.5966,
+     -2.2655,
+     -4.89,
+     -5.2975,
+     -4.5161,
+     -3.2655,
+     -4.0982,
+     -5.3709,
+     -2.8287,
+     -4.6326,
+     -4.6765
+    ]
+   ],
+   [
+    [
+     456976
+    ],
+    -2.4567,
+    [
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507,
+     -8.9507
+    ]
+   ],
+   [
+    -8.9507,
+    -7.819916,
+    -8.9507,
+    -8.9507
+   ],
+   [
+    -8.11025,
+    -8.9507,
+    -8.9507,
+    -99.0
+   ],
+   true
+  ],
+  "fc_patched_globals": [
+   10.0,
+   {
+    "families": {
+     "beaufort": {
+      "key_fragments": [
+       "JLJO"
+      ],
+      "p_english": 1.0,
+      "score": 4.0
+     },
+     "quagmire3_beaufort_kryptos": {
+      "key_fragments": [
+       "WXAK"
+      ],
+      "p_english": 1.0,
+      "score": 4.0
+     },
+     "quagmire3_kryptos": {
+      "key_fragments": [
+       "RDUM"
+      ],
+      "p_english": 1.0,
+      "score": 4.0
+     },
+     "variant_beaufort": {
+      "key_fragments": [
+       "ZPBY"
+      ],
+      "p_english": 1.0,
+      "score": 4.0
+     },
+     "vigenere": {
+      "key_fragments": [
+       "BLZC"
+      ],
+      "p_english": 1.0,
+      "score": 4.0
+     }
+    },
+    "runs": [
+     [
+      21,
+      24
+     ]
+    ]
+   }
+  ],
+  "fc_patched_private_helpers": [
+   {
+    "4": [
+     {
+      "blocks": 4,
+      "offset": 0,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "blocks": 5,
+      "offset": 1,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "blocks": 5,
+      "offset": 2,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     },
+     {
+      "blocks": 4,
+      "offset": 3,
+      "row_solutions": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "status": "no consistent matrix"
+     }
+    ]
+   },
+   [
+    {
+     "blocks": 4,
+     "offset": 0,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    },
+    {
+     "blocks": 5,
+     "offset": 1,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    },
+    {
+     "blocks": 5,
+     "offset": 2,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    },
+    {
+     "blocks": 4,
+     "offset": 3,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    }
+   ],
+   [
+    {
+     "blocks": 5,
+     "offset": 1,
+     "row_solutions": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "status": "no consistent matrix"
+    }
+   ]
+  ],
+  "fc_reconstruction_plain": [
+   {
+    "0": "T",
+    "1": "H",
+    "10": "R",
+    "11": "O",
+    "12": "S",
+    "13": "E",
+    "14": "I",
+    "15": "S",
+    "16": "H",
+    "17": "E",
+    "18": "R",
+    "19": "E",
+    "2": "E",
+    "20": "X",
+    "21": "E",
+    "22": "A",
+    "23": "S",
+    "24": "T",
+    "25": "N",
+    "26": "O",
+    "27": "R",
+    "28": "T",
+    "29": "H",
+    "3": "C",
+    "30": "E",
+    "31": "A",
+    "32": "S",
+    "33": "T",
+    "34": "T",
+    "35": "H",
+    "36": "I",
+    "37": "S",
+    "38": "I",
+    "39": "S",
+    "4": "O",
+    "40": "Y",
+    "41": "O",
+    "42": "U",
+    "43": "R",
+    "44": "P",
+    "45": "O",
+    "46": "S",
+    "47": "I",
+    "48": "T",
+    "49": "I",
+    "5": "M",
+    "50": "O",
+    "51": "N",
+    "52": "X",
+    "53": "C",
+    "54": "O",
+    "55": "M",
+    "56": "M",
+    "57": "I",
+    "58": "S",
+    "59": "S",
+    "6": "P",
+    "60": "I",
+    "61": "O",
+    "62": "N",
+    "63": "B",
+    "64": "E",
+    "65": "R",
+    "66": "L",
+    "67": "I",
+    "68": "N",
+    "69": "C",
+    "7": "A",
+    "70": "L",
+    "71": "O",
+    "72": "C",
+    "73": "K",
+    "74": "W",
+    "75": "H",
+    "76": "I",
+    "77": "C",
+    "78": "H",
+    "79": "I",
+    "8": "S",
+    "80": "S",
+    "81": "N",
+    "82": "O",
+    "83": "R",
+    "84": "T",
+    "85": "H",
+    "86": "E",
+    "87": "A",
+    "88": "S",
+    "89": "T",
+    "9": "S",
+    "90": "O",
+    "91": "F",
+    "92": "H",
+    "93": "E",
+    "94": "R",
+    "95": "E",
+    "96": "X"
+   },
+   "ValueError: no 97-letter reconstruction registered as 'nope'"
+  ],
+  "fc_reconstruction_suite": {
+   "length": 3151,
+   "sha256": "529054addb16bde428cdc09aca8ce46844d3cb747a4bc11b9d8d04f83df2e9d9"
+  },
+  "fc_run_frontier_suite_wiring": [
+   {
+    "bearing_routes": {
+     "mappings": 2,
+     "survivors": 3
+    },
+    "columnar_running_key_english": "crk",
+    "dial_keys": {
+     "vigenere": {
+      "d": 2
+     }
+    },
+    "general_alphabet_control_rate_p12": 0.5,
+    "general_alphabet_periodic": "general_alphabet_periodic",
+    "hill_4x4": "hill4",
+    "hill_5x5": "hill5",
+    "reconstruction": "recon",
+    "recurrence_key": "recurrence_key",
+    "running_key_english": "running_key_english",
+    "status": "complete",
+    "vocabulary_phrase_keys": "vocabulary_phrase_keys",
+    "wide_columnar_10_11": {
+     "10": {
+      "m": 3
+     }
+    }
+   },
+   [
+    "running_key_english()[]",
+    "recurrence_key()[]",
+    "general_alphabet_periodic()[]",
+    "general_alphabet_control_rate(12,)[('trials', '100')]",
+    "dial_key_scan()[]",
+    "bearing_route_scan()[]",
+    "hill_exhaustive((4,),)[]",
+    "vocabulary_phrase_keys()[]",
+    "hill_rowspace_search(5,)[]",
+    "wide_columnar_scan()[('widths', 'range(10, 12)')]",
+    "transposition_running_key_english()[]",
+    "reconstruction_suite()[('include_dictionary', 'False')]"
+   ],
+   "K4_FRONTIER_NULL.json"
+  ],
+  "fc_running_key": [
+   [
+    [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ],
+    [
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   ],
+   0.900855,
+   {
+    "families": {
+     "beaufort": {
+      "key_fragments": [
+       "JLJODEGKUKKKL",
+       "OCGGBGOKTRU"
+      ],
+      "p_english": 0.0,
+      "score": -0.096
+     },
+     "quagmire3_beaufort_kryptos": {
+      "key_fragments": [
+       "WXAKGZTOAXAFD",
+       "RGTGNWRJLFK"
+      ],
+      "p_english": 0.0,
+      "score": -0.096
+     },
+     "quagmire3_kryptos": {
+      "key_fragments": [
+       "RDUMRIYWOYNKY",
+       "ELYOIECBAQK"
+      ],
+      "p_english": 0.0,
+      "score": -0.038
+     },
+     "variant_beaufort": {
+      "key_fragments": [
+       "ZPBYXYCCUYQAB",
+       "OGCQPUQMJNA"
+      ],
+      "p_english": 0.0,
+      "score": -0.096
+     },
+     "vigenere": {
+      "key_fragments": [
+       "BLZCDCYYGCKAZ",
+       "MUYKLGKORNA"
+      ],
+      "p_english": 0.0,
+      "score": -0.034
+     }
+    },
+    "runs": [
+     [
+      21,
+      33
+     ],
+     [
+      63,
+      73
+     ]
+    ]
+   }
+  ],
+  "fc_text_helpers": [
+   "ACDFGH",
+   null,
+   0.909626,
+   true,
+   false
+  ],
+  "fc_transposition_running_key": {
+   "length": 2469,
+   "sha256": "4a6ca4307489bac8f9d0bc8a09e17eee46592fee74ff51aced41535448cd446d"
+  },
+  "fc_union_find": [
+   [
+    true,
+    true,
+    true,
+    false
+   ],
+   [
+    "c",
+    7
+   ],
+   [
+    "z",
+    0
+   ],
+   false,
+   true
+  ],
+  "hyp_composites": {
+   "autokey": [
+    "AutokeyHypothesis",
+    "BerlinClockTranspositionHypothesis",
+    3,
+    0,
+    []
+   ],
+   "double": [
+    "BerlinClockTranspositionHypothesis",
+    "BerlinClockTranspositionHypothesis",
+    2,
+    4,
+    {
+     "length": 2324,
+     "sha256": "3478ac40ac766c2a74b4e7b383d1e97e4462dc8dc82cd7d334440f377542d5bd"
+    }
+   ],
+   "hill": [
+    "HillCipher2x2Hypothesis",
+    "BerlinClockTranspositionHypothesis",
+    3,
+    4,
+    {
+     "length": 2128,
+     "sha256": "a05d274a144c93dc2e489ffb1b2c2454befd07acfba6b3b6ca77ae81c48d42ba"
+    }
+   ],
+   "playfair": [
+    "PlayfairHypothesis",
+    "BerlinClockTranspositionHypothesis",
+    3,
+    0,
+    []
+   ],
+   "sub": [
+    "SimpleSubstitutionHypothesis",
+    "BerlinClockTranspositionHypothesis",
+    28,
+    4,
+    {
+     "length": 1939,
+     "sha256": "c52f29c286556185a954660f46999f82857e69ba654956421812014a3dc9381b"
+    }
+   ],
+   "trans_hill": [
+    "BerlinClockTranspositionHypothesis",
+    "HillCipher2x2Hypothesis",
+    2,
+    4,
+    {
+     "length": 2132,
+     "sha256": "18a31281f676140e5fe50cb1d7b49742550dd82afb3da2ddb3f9e1709b4fa276"
+    }
+   ],
+   "vig": [
+    "VigenereHypothesis",
+    "BerlinClockTranspositionHypothesis",
+    3,
+    4,
+    {
+     "length": 2220,
+     "sha256": "2bbe85878e1870198cc63a2626147ca728fbc18596d8da1e8226d51df5a0ab6b"
+    }
+   ],
+   "vig_hill": [
+    "VigenereHypothesis",
+    "HillCipher2x2Hypothesis",
+    2,
+    4,
+    {
+     "length": 2056,
+     "sha256": "90c3a711566e079b8844b026fb639bc73db84a04ab23e9b7bab826a673e08527"
+    }
+   ]
+  },
+  "hyp_hill": {
+   "length": 1947,
+   "sha256": "7a5b62ce4639dc8fa99b417d532b6ccea47313935c282af87467246e3698495d"
+  },
+  "hyp_patched_classes": [
+   [
+    {
+     "__class__": "Candidate",
+     "id": "composite_fake__then__fake",
+     "key_info": {
+      "stage1": {
+       "id": "fake",
+       "key": {},
+       "score": 20.0
+      },
+      "stage2": {
+       "id": "fake",
+       "key": {},
+       "score": 10.0
+      },
+      "transformation_chain": [
+       "fake",
+       "fake"
+      ]
+     },
+     "plaintext": "ABC",
+     "score": 10.0
+    }
+   ],
+   [
+    {
+     "__class__": "Candidate",
+     "id": "composite_fake__then__fake",
+     "key_info": {
+      "stage1": {
+       "id": "fake",
+       "key": {},
+       "score": 30.0
+      },
+      "stage2": {
+       "id": "fake",
+       "key": {},
+       "score": 7.0
+      },
+      "transformation_chain": [
+       "fake",
+       "fake"
+      ]
+     },
+     "plaintext": "ABC",
+     "score": 7.0
+    }
+   ]
+  ],
+  "hyp_patched_globals": [
+   [
+    {
+     "__class__": "Candidate",
+     "id": "transposition_cols5_0",
+     "key_info": {
+      "columns": 5,
+      "permutation": [
+       0
+      ]
+     },
+     "plaintext": "T",
+     "score": 1.0
+    }
+   ],
+   [
+    {
+     "__class__": "Candidate",
+     "id": "hill_2x2_0_1_2_3_4",
+     "key_info": {
+      "matrix": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "size": 2
+     },
+     "plaintext": "H",
+     "score": 1.5
+    }
+   ],
+   [
+    {
+     "__class__": "Candidate",
+     "id": "hill_3x3_genetic_0_1_0_0_0_1_0_0_0_1",
+     "key_info": {
+      "matrix": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "method": "genetic_algorithm",
+      "size": 3
+     },
+     "plaintext": "G",
+     "score": 2.5
+    }
+   ],
+   [
+    {
+     "__class__": "Candidate",
+     "id": "composite_transposition_cols5_0__then__hill_2x2_0_1_2_3_4",
+     "key_info": {
+      "stage1": {
+       "id": "transposition_cols5_0",
+       "key": {
+        "columns": 5,
+        "permutation": [
+         0
+        ]
+       },
+       "score": 1.0
+      },
+      "stage2": {
+       "id": "hill_2x2_0_1_2_3_4",
+       "key": {
+        "matrix": [
+         [
+          1,
+          2
+         ],
+         [
+          3,
+          4
+         ]
+        ],
+        "size": 2
+       },
+       "score": 1.5
+      },
+      "transformation_chain": [
+       "transposition_cols5_0",
+       "hill_2x2_0_1_2_3_4"
+      ]
+     },
+     "plaintext": "H",
+     "score": 1.5
+    }
+   ],
+   [
+    {
+     "__class__": "Candidate",
+     "id": "berlin_clock_vig_h01",
+     "key_info": {
+      "hour": 1,
+      "type": "berlin_clock_vigenere"
+     },
+     "plaintext": "ABC",
+     "score": 3.0
+    }
+   ]
+  ],
+  "hyp_polygraphic": [
+   {
+    "length": 1740,
+    "sha256": "4a3b2991c10c833c36c432bd00f9d5c90181088844237b8ec01a2f170b5bca18"
+   },
+   [
+    [
+     "K",
+     "R",
+     "Y",
+     "P",
+     "T"
+    ],
+    [
+     "O",
+     "S",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    [
+     "I",
+     "L",
+     "M",
+     "N",
+     "Q"
+    ],
+    [
+     "U",
+     "V",
+     "W",
+     "X",
+     "Z"
+    ]
+   ],
+   "EFIICW",
+   {
+    "length": 2739,
+    "sha256": "122e608baf2d52455ae7e1c5b0324e15eccd64f0a2b0ab2bfadc9525ea92fef8"
+   },
+   {
+    "length": 4134,
+    "sha256": "a26e74e5c2f76f5c14f6377758c2654b65f8c00e8207c9cd63babf5e824054a7"
+   },
+   [
+    {
+     "__class__": "Candidate",
+     "id": "bifid_clock_p7",
+     "key_info": {
+      "keyword": "CLOCK",
+      "period": 7,
+      "type": "bifid"
+     },
+     "plaintext": "IABBERWOCKY",
+     "score": -119.488328
+    }
+   ]
+  ],
+  "hyp_simple_ciphers": [
+   {
+    "length": 6440,
+    "sha256": "086fab47661cb2e40027543d1ed19906e247e6c2f9e7e1a101441a752472ca2c"
+   },
+   [
+    {
+     "__class__": "Candidate",
+     "id": "caesar_rot6",
+     "key_info": {
+      "shift": 6,
+      "type": "caesar"
+     },
+     "plaintext": "IVELOIRIABOFVMIFCZVVQZFLPKKJLHAEMMINQNKMDKMMYETTQUNDEFOXCUQCHZVHSJPNNGTZJEQAXETRNDWXCAEOBOUOYEWUL",
+     "score": -1774.476975
+    },
+    {
+     "__class__": "Candidate",
+     "id": "caesar_rot16",
+     "key_info": {
+      "shift": 16,
+      "type": "caesar"
+     },
+     "plaintext": "YLUBEYHYQREVLCYVSPLLGPVBFAAZBXQUCCYDGDACTACCOUJJGKDTUVENSKGSXPLXIZFDDWJPZUGQNUJHDTMNSQUEREKEOUMKB",
+     "score": -1790.447823
+    }
+   ],
+   {
+    "length": 10932,
+    "sha256": "d717bfad61e59e9e6349958bbc477e8ddefba55dd16f91a84badd59207caca95"
+   },
+   [
+    "MYCCFNM",
+    "HYCCFNM",
+    "MSCCFNM",
+    "MYECFNM",
+    "MYCQFNM",
+    "MYCCPNM"
+   ],
+   {
+    "length": 1504,
+    "sha256": "e12b3b4b284eed0badffa349d07e72572583c142fe7a56380b2aa097f4f4fad6"
+   },
+   {
+    "length": 6085,
+    "sha256": "59f79bc05d9e12e71b4069fbac486577a31c3fbdad2f8e7c2327d86d57e5cf76"
+   }
+  ],
+  "hyp_transposition": {
+   "length": 1649,
+   "sha256": "b29ceea491f448e7f11488e20ee6463dca3f217f23e28d8bc04d009aaed777be"
+  },
+  "ta_annealing": [
+   [
+    [
+     3,
+     0,
+     5,
+     1,
+     6,
+     2,
+     4
+    ],
+    0.194049
+   ],
+   [
+    [
+     3,
+     0,
+     5,
+     1,
+     6,
+     2,
+     4
+    ],
+    0.194049
+   ],
+   [
+    [
+     4,
+     1,
+     0,
+     2,
+     6,
+     3,
+     5
+    ],
+    0.15196
+   ],
+   "ValueError: seed_perm must be a permutation of range(7)",
+   [
+    [
+     5,
+     0,
+     3,
+     1,
+     4,
+     2,
+     6
+    ],
+    0.148247
+   ],
+   [
+    [
+     2,
+     4,
+     0,
+     5,
+     1,
+     6,
+     3
+    ],
+    0.15043
+   ],
+   [
+    [
+     4,
+     1,
+     0,
+     2,
+     6,
+     3,
+     5
+    ],
+    0.15196
+   ]
+  ],
+  "ta_columnar_and_rotation": [
+   "QBFHCWUROTIOXEKN",
+   "THEQUICKBROWNFOX",
+   [
+    "ABCDEFGHIJK",
+    "IEAJFBKGC HD",
+    "DH CGKBFJAEI",
+    " KJIHGFEDCBA",
+    "DCBAHGFE KJI",
+    "IJK EFGHABCD",
+    "ABCDEFGHIJK"
+   ],
+   "",
+   [
+    [
+     "identity",
+     0.194049,
+     "THEUNITEDSTATESINTELLIGENCECOMMUNITYDISCOVEREDTHEH"
+    ],
+    [
+     "flip_v",
+     0.181135,
+     "LANGLEYPTUREATTHESCULDWITHINONCEALEESSAGECHIDDENME"
+    ],
+    [
+     "90cw",
+     0.051897,
+     "LPTDOEHEYOISETATHWNSIRDMGIDHNUEICSDEIMENSEGRSTEADD"
+    ]
+   ],
+   [
+    [
+     "identity",
+     0.194049,
+     "THEUNITEDSTATESINTELLIGENCECOMMUNITYDISCOVEREDTHEH"
+    ],
+    [
+     "flip_v",
+     0.180989,
+     "LEY  TLANGTUREASCULPINTHEDWITHCEALEGECONMESSAIDDEN"
+    ],
+    [
+     "90cw",
+     0.080033,
+     "LTTSIDCGMIDOYMCLITITELUCNWEEEDTVDUEINATHYARUTIACSD"
+    ],
+    [
+     "90ccw",
+     0.048124,
+     "NSSLNMTCEHNANEHEPAG UDEEEOISREESOLTHLEN EETTGCNIEH"
+    ],
+    [
+     "180",
+     0.043601,
+     "  YELGNALTAERUTPLUCSEHTNIHTIWDELAECNOCEGASSEMNEDDI"
+    ],
+    [
+     "flip_h",
+     0.043601,
+     "NUEHTSDETISETATLETNINEGILMOCECTINUMCSIDYEREVOHEHTD"
+    ]
+   ]
+  ],
+  "ta_demos": {
+   "length": 2560,
+   "sha256": "b5df27122c5c9c12876081805921c1fd9e17a48bbe931f2920d5f79e4be4bac8"
+  },
+  "ta_hill_climb_solvers": [
+   [
+    [
+     2,
+     4,
+     1,
+     5,
+     0,
+     3
+    ],
+    0.196907
+   ],
+   [
+    [
+     6,
+     0.153114,
+     "YUNITHESTATEDINTEESIGENLLCOMMCEITYDUNCOVEISDTHERED"
+    ],
+    [
+     7,
+     0.07664,
+     "RNUEARINGSNCHHTOISWMPTTIETETTOCILAEETIEATINDCCLEAM"
+    ],
+    [
+     5,
+     0.07629,
+     "UNHHESMSEAIDUATIEACECENWTINTTLCGNLYDEGAEDIOLDSHTHS"
+    ]
+   ],
+   [
+    [
+     3,
+     0,
+     5,
+     1,
+     2,
+     4
+    ],
+    0.194049
+   ],
+   [
+    [
+     5,
+     2,
+     1,
+     3,
+     4,
+     0
+    ],
+    0.16119
+   ],
+   [
+    [
+     3,
+     0,
+     5,
+     1,
+     2,
+     4
+    ],
+    0.194049
+   ],
+   [
+    [
+     3,
+     0,
+     5,
+     1,
+     2,
+     4
+    ],
+    0.194049
+   ],
+   [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    0.048034
+   ],
+   "ValueError: Exhaustive search not recommended for period 9 (9! permutations)"
+  ],
+  "ta_patched_collaborators": [
+   [
+    [
+     2,
+     0.5
+    ],
+    [
+     3,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ],
+    [
+     5,
+     0.49
+    ]
+   ],
+   6.666667,
+   [
+    [
+     2,
+     0.0,
+     "P2"
+    ],
+    [
+     3,
+     0.0,
+     "P3"
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    2.0
+   ]
+  ],
+  "ta_patched_globals": [
+   0.3,
+   [
+    [
+     "identity",
+     1.0,
+     "ABCDEFGH"
+    ],
+    [
+     "90cw",
+     0.0,
+     "GDAHEB FC"
+    ],
+    [
+     "90ccw",
+     0.0,
+     "CF BEHADG"
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     2
+    ],
+    1.0
+   ],
+   [
+    [
+     0,
+     1,
+     2
+    ],
+    1.0
+   ],
+   [
+    [
+     0,
+     2,
+     1
+    ],
+    1.0
+   ],
+   [
+    [
+     1,
+     2,
+     0
+    ],
+    8.0
+   ],
+   [
+    [
+     4,
+     0.72,
+     "ioc"
+    ],
+    [
+     6,
+     0.1,
+     "kasiski"
+    ]
+   ]
+  ],
+  "ta_period_detection": [
+   0.0667,
+   [
+    0.0,
+    0.072375
+   ],
+   [],
+   [
+    [
+     19,
+     0.082982
+    ],
+    [
+     22,
+     0.079394
+    ],
+    [
+     23,
+     0.078406
+    ],
+    [
+     17,
+     0.076275
+    ],
+    [
+     3,
+     0.060932
+    ],
+    [
+     14,
+     0.057347
+    ],
+    [
+     2,
+     0.05716
+    ],
+    [
+     4,
+     0.054147
+    ],
+    [
+     13,
+     0.053187
+    ],
+    [
+     16,
+     0.0525
+    ],
+    [
+     6,
+     0.051905
+    ],
+    [
+     30,
+     0.051111
+    ],
+    [
+     29,
+     0.047471
+    ],
+    [
+     20,
+     0.046667
+    ],
+    [
+     8,
+     0.046061
+    ],
+    [
+     12,
+     0.045556
+    ],
+    [
+     15,
+     0.045238
+    ],
+    [
+     11,
+     0.045195
+    ],
+    [
+     28,
+     0.043571
+    ],
+    [
+     25,
+     0.043333
+    ],
+    [
+     9,
+     0.041852
+    ],
+    [
+     5,
+     0.041049
+    ],
+    [
+     24,
+     0.038611
+    ],
+    [
+     18,
+     0.038148
+    ],
+    [
+     7,
+     0.036834
+    ],
+    [
+     10,
+     0.035556
+    ],
+    [
+     26,
+     0.034872
+    ],
+    [
+     21,
+     0.032857
+    ],
+    [
+     27,
+     0.020864
+    ]
+   ],
+   {
+    "2": 1,
+    "29": 1,
+    "3": 1
+   },
+   {},
+   [
+    [
+     3,
+     0.154839,
+     "kasiski"
+    ],
+    [
+     2,
+     0.151444,
+     "kasiski"
+    ],
+    [
+     19,
+     0.074684,
+     "ioc"
+    ],
+    [
+     17,
+     0.068647,
+     "ioc"
+    ],
+    [
+     14,
+     0.051612,
+     "ioc"
+    ],
+    [
+     4,
+     0.048732,
+     "ioc"
+    ],
+    [
+     13,
+     0.047868,
+     "ioc"
+    ],
+    [
+     16,
+     0.04725,
+     "ioc"
+    ],
+    [
+     6,
+     0.046714,
+     "ioc"
+    ],
+    [
+     20,
+     0.042,
+     "ioc"
+    ]
+   ]
+  ],
+  "ta_resolve_rng": [
+   true,
+   true,
+   true,
+   0.463007
+  ],
+  "ta_scoring": [
+   {
+    "AN": 0.82,
+    "AT": 0.59,
+    "EA": 0.47,
+    "ED": 0.53,
+    "EN": 0.55,
+    "ER": 0.94,
+    "ES": 0.56,
+    "HA": 0.56,
+    "HE": 1.28,
+    "HI": 0.46,
+    "IN": 0.94,
+    "IT": 0.5,
+    "ND": 0.63,
+    "NT": 0.56,
+    "ON": 0.57,
+    "OU": 0.5,
+    "RE": 0.68,
+    "ST": 0.55,
+    "TH": 1.52,
+    "TO": 0.52
+   },
+   {
+    "ALL": 0.25,
+    "AND": 0.73,
+    "ATE": 0.25,
+    "ATI": 0.26,
+    "ENT": 0.42,
+    "ERE": 0.31,
+    "ERS": 0.28,
+    "EST": 0.28,
+    "ETH": 0.24,
+    "FOR": 0.34,
+    "HAT": 0.26,
+    "HER": 0.36,
+    "HIS": 0.35,
+    "ING": 0.72,
+    "INT": 0.32,
+    "ION": 0.42,
+    "ITH": 0.24,
+    "NTH": 0.33,
+    "TER": 0.3,
+    "THA": 0.33,
+    "THE": 1.81,
+    "THI": 0.21,
+    "TIO": 0.31,
+    "VER": 0.24,
+    "WAS": 0.26,
+    "WIT": 0.22,
+    "YOU": 0.24
+   },
+   [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.7075,
+     0.465714,
+     0.610786,
+     0.888889,
+     0.694217
+    ],
+    [
+     0.268763,
+     0.081979,
+     0.194049,
+     0.918367,
+     0.411345
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.374667,
+     0.129286,
+     0.276514,
+     0.875,
+     0.45606
+    ]
+   ]
+  ]
+ },
+ "surface": {
+  "crib_constraints": {
+   "Any": "class (*args, **kwargs)",
+   "Callable": "class ()",
+   "DEFAULT_ARTIFACT_PATH": "str",
+   "DIGIT_KEYWORDS": "list",
+   "Iterable": "class ()",
+   "K4": "str",
+   "K4_CRIBS": "dict",
+   "KRYPTOS_VOCABULARY": "list",
+   "KeyFn": "_CallableGenericAlias",
+   "Path": "class (*args, **kwargs)",
+   "STANDARD": "str",
+   "_LazyLabels": "class (perms: 'np.ndarray')",
+   "_best_alignment": "def (text: 'str', kv: 'dict[int, int]', alpha: 'str', lo: 'int', hi: 'int', allow_offset: 'bool') -> 'dict[str, Any]'",
+   "_columnar_pt_to_ct": "def (width: 'int', perms: 'np.ndarray', n: 'int') -> 'np.ndarray'",
+   "_min_violations": "def (key: 'np.ndarray', slots: 'np.ndarray', period: 'int', chunk: 'int' = 20000) -> 'np.ndarray'",
+   "_offset_consistent": "def (pairs: 'list[tuple[int, int]]') -> 'int | None'",
+   "_period_survivors": "def (key: 'np.ndarray', slots: 'np.ndarray') -> 'np.ndarray'",
+   "_scan_mappings": "def (cpos: 'np.ndarray', labels: 'list[Any]', ciphertext: 'str', plain: 'dict[int, str]', periods: 'Iterable[int]', keyword: 'str', max_examples: 'int', tolerance: 'int' = 0) -> 'dict[str, Any]'",
+   "_solvable_mod_prime": "def (rows: 'list[list[int]]', rhs: 'list[int]', q: 'int') -> 'bool'",
+   "_structural_summary": "def () -> 'dict[str, Any]'",
+   "_summarize_keywords": "def (scan: 'dict[str, Any]') -> 'dict[str, Any]'",
+   "_summarize_scan": "def (scan: 'dict[str, Any]') -> 'dict[str, Any]'",
+   "annotations": "_Feature",
+   "ciphertext_autokey": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', min_constraints: 'int' = 2) -> 'dict[str, Any]'",
+   "columnar_period_scan": "def (widths: 'Iterable[int]' = range(2, 9), periods: 'Iterable[int]' = range(1, 27), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', max_examples: 'int' = 5, tolerance: 'int' = 0) -> 'dict[int, Any]'",
+   "crib_letters": "def (cribs: 'dict[str, tuple[str, int]] | None' = None) -> 'dict[int, str]'",
+   "datetime": "class",
+   "dictionary_source": "def () -> 'tuple[str, list[str]]'",
+   "dictionary_words": "def (min_len: 'int' = 3) -> 'list[str]'",
+   "digit_key": "def (keywords: 'Iterable[str]', ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None) -> 'dict[str, dict[str, Any]]'",
+   "double_periodic_consistency": "def (max_period: 'int' = 20, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS') -> 'dict[str, list[tuple[int, int]]]'",
+   "families": "def (keyword: 'str' = 'KRYPTOS') -> 'dict[str, tuple[str, KeyFn]]'",
+   "geometry_period_scan": "def (periods: 'Iterable[int]' = range(1, 27), keyword: 'str' = 'KRYPTOS', max_examples: 'int' = 5, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, tolerance: 'int' = 0) -> 'dict[str, Any]'",
+   "itertools": "module",
+   "json": "module",
+   "key_values": "def (alphabet: 'str', fn: 'KeyFn', ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None) -> 'dict[int, int]'",
+   "keyed_alphabet": "def (keyword: 'str') -> 'str'",
+   "keyword_alphabet_scan": "def (words: 'Iterable[str]', periods: 'Iterable[int]' = range(1, 27), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, max_examples: 'int' = 10) -> 'dict[str, Any]'",
+   "linear_key": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS') -> 'dict[str, Any]'",
+   "logger": "Logger",
+   "logging": "module",
+   "monoalphabetic_conflicts": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None) -> 'dict[str, list[str]]'",
+   "np": "module",
+   "os": "module",
+   "plaintext_autokey": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', min_constraints: 'int' = 2) -> 'dict[str, Any]'",
+   "progressive_key": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', periods: 'Iterable[int]' = range(1, 27)) -> 'dict[str, list[dict[str, int]]]'",
+   "quagmire4_dictionary_scan": "def (words: 'Iterable[str]', periods: 'Iterable[int]' = range(1, 23), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, max_examples: 'int' = 10) -> 'dict[str, Any]'",
+   "quagmire4_scan": "def (words: 'Iterable[str]', anchor_words: 'Iterable[str]' = ['ABSCISSA', 'ALEXANDERPLATZ', 'BERLIN', 'BURIED', 'CARTER', 'CIA', 'CLOCK', 'COMPASS', 'DESPARATLY', 'DIGETAL', 'EAST', 'EGYPT', 'ENIGMA', 'ILLUSION', 'INTERPRETATION', 'INVISIBLE', 'IQLUSION', 'KRYPTOS', 'LANGLEY', 'LANGLEYVIRGINIA', 'LAYERTWO', 'LODESTONE', 'LUCID', 'MAGNETIC', 'MEMORY', 'MENGENLEHREUHR', 'NEEDLE', 'NORTHEAST', 'NOVEMBER', 'PALIMPSEST', 'POSITION', 'SANBORN', 'SCHEIDT', 'SHADOW', 'SHADOWFORCES', 'TUTANKHAMUN', 'UNDERGROUND', 'UNDERGRUUND', 'URANIA', 'VIRTUALLY', 'WALL', 'WEBSTER', 'WELTZEITUHR'], periods: 'Iterable[int]' = range(1, 23), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, max_examples: 'int' = 10) -> 'dict[str, Any]'",
+   "random": "module",
+   "run_crib_constraint_suite": "def (widths: 'Iterable[int]' = range(2, 10), artifact_path: 'str | Path | None' = 'K4_CRIB_CONSTRAINTS_NULL.json') -> 'dict[str, Any]'",
+   "running_key_scan": "def (corpus: 'dict[str, str]', ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', allow_offset: 'bool' = True, control_seed: 'int | None' = 0) -> 'dict[str, Any]'",
+   "sculpture_corpus": "def () -> 'dict[str, str]'",
+   "threading": "module",
+   "timezone": "class",
+   "tolerance_study": "def (widths: 'Iterable[int]' = range(2, 9), periods: 'Iterable[int]' = range(1, 23), tolerance: 'int' = 2, controls: 'int' = 3, seed: 'int' = 0, include_geometry: 'bool' = True) -> 'dict[str, Any]'"
+  },
+  "frontier_checks": {
+   "Any": "class (*args, **kwargs)",
+   "DEFAULT_FRONTIER_ARTIFACT": "str",
+   "DIALS": "dict",
+   "Iterable": "class ()",
+   "K4": "str",
+   "STANDARD": "str",
+   "_PotentialUnionFind": "class () -> 'None'",
+   "_alphabet_system_consistent": "def (edges: 'list[tuple[str, str, int]]', letters_prefix: 'str') -> 'bool'",
+   "_batch_mean_logp": "def (vals: 'np.ndarray', runs: 'list[np.ndarray]', table4: 'np.ndarray') -> 'np.ndarray'",
+   "_best_columnar_decrypt_z": "def (order: 'list[int]', width: 'int', period: 'int', model: 'str', alpha: 'str', fn: 'Any', ciphertext: 'str', plain: 'dict[int, str]', max_missing: 'int' = 2) -> 'float | None'",
+   "_columnar_backtrack": "def (width: 'int', period: 'int', model: 'str', alpha: 'str', fn: 'Any', ciphertext: 'str', plain: 'dict[int, str]', max_solutions: 'int') -> 'tuple[list[list[int]], int, bool]'",
+   "_dense_table": "def (n: 'int' = 4) -> 'np.ndarray'",
+   "_det_mod": "def (m: 'np.ndarray', q: 'int') -> 'int'",
+   "_gram_index": "def (n: 'int' = 4) -> 'np.ndarray'",
+   "_invertible_mod26": "def (m: 'np.ndarray') -> 'bool'",
+   "_noncrib_text": "def (text: 'str', plain: 'dict[int, str]') -> 'str'",
+   "_pair_score": "def (texts: 'list[str]') -> 'float'",
+   "_periodic_consistent": "def (kv: 'dict[int, int]', p: 'int') -> 'bool'",
+   "_route_survivors": "def (scan: 'dict[str, Any]') -> 'dict[str, Any]'",
+   "_row_solutions": "def (n: 'int', blocks_c: 'np.ndarray', targets: 'np.ndarray', batch: 'int' = 100000) -> 'np.ndarray'",
+   "_runs": "def (positions: 'Iterable[int]') -> 'list[list[int]]'",
+   "_safe_english_z": "def (text: 'str') -> 'float | None'",
+   "_scan_mappings": "def (cpos: 'np.ndarray', labels: 'list[Any]', ciphertext: 'str', plain: 'dict[int, str]', periods: 'Iterable[int]', keyword: 'str', max_examples: 'int', tolerance: 'int' = 0) -> 'dict[str, Any]'",
+   "_scattered_runs_score": "def (kv: 'np.ndarray', pos: 'np.ndarray', table4: 'np.ndarray') -> 'np.ndarray'",
+   "annotations": "_Feature",
+   "bearing_route": "def (n: 'int', width: 'int', bearing_deg: 'float') -> 'list[int]'",
+   "bearing_route_mappings": "def (n: 'int' = 97, widths: 'Iterable[int]' = range(4, 25), step_deg: 'float' = 1.0) -> 'tuple[list[list[int]], list[dict[str, Any]]]'",
+   "bearing_route_scan": "def (widths: 'Iterable[int]' = range(4, 25), periods: 'Iterable[int]' = range(1, 23), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', step_deg: 'float' = 1.0) -> 'dict[str, Any]'",
+   "calibration": "_lru_cache_wrapper",
+   "crib_letters": "def (cribs: 'dict[str, tuple[str, int]] | None' = None) -> 'dict[int, str]'",
+   "dial_key_scan": "def (dials: 'dict[str, int] | None' = None, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS') -> 'dict[str, dict[str, list[dict[str, int | str]]]]'",
+   "english_z": "def (text: 'str', n: 'int' = 4) -> 'float'",
+   "families": "def (keyword: 'str' = 'KRYPTOS') -> 'dict[str, tuple[str, KeyFn]]'",
+   "general_alphabet_control_rate": "def (period: 'int', trials: 'int' = 200, seed: 'int' = 0) -> 'float'",
+   "general_alphabet_periodic": "def (max_period: 'int' = 26, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None) -> 'dict[str, list[int]]'",
+   "hill_beam_search": "def (n: 'int' = 5, offsets: 'Iterable[int] | None' = None, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, beam: 'int' = 3000, max_row_choices: 'int' = 20000) -> 'list[dict[str, Any]]'",
+   "hill_exhaustive": "def (sizes: 'Iterable[int]' = (4,), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, max_matrices: 'int' = 200000) -> 'dict[int, list[dict[str, Any]]]'",
+   "hill_rowspace_search": "def (n: 'int' = 5, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, max_matrices: 'int' = 20000000, top: 'int' = 200, chunk: 'int' = 100000) -> 'list[dict[str, Any]]'",
+   "itertools": "module",
+   "key_values": "def (alphabet: 'str', fn: 'KeyFn', ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None) -> 'dict[int, int]'",
+   "keyed_alphabet": "def (keyword: 'str') -> 'str'",
+   "math": "module",
+   "mean_logp": "def (text: 'str', n: 'int' = 4) -> 'float'",
+   "np": "module",
+   "random": "module",
+   "reconstruction_plain": "def (candidate: 'str' = 'solvekryptos_field_guide') -> 'dict[int, str]'",
+   "reconstruction_suite": "def (candidate: 'str' = 'solvekryptos_field_guide', ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', include_dictionary: 'bool' = False, columnar_widths: 'Iterable[int]' = range(2, 9)) -> 'dict[str, Any]'",
+   "recurrence_key": "def (max_order: 'int' = 7, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS') -> 'dict[str, list[dict[str, int]]]'",
+   "recurrence_testable_orders": "def (plain: 'dict[int, str] | None' = None, max_order: 'int' = 12) -> 'list[int]'",
+   "reference_english": "_lru_cache_wrapper",
+   "run_frontier_suite": "def (artifact_path: 'str | None' = 'K4_FRONTIER_NULL.json', heavy: 'bool' = True, include_dictionary: 'bool' = False) -> 'dict[str, Any]'",
+   "running_key_english": "def (ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', samples: 'int' = 2000, seed: 'int' = 0) -> 'dict[str, Any]'",
+   "transposition_running_key_english": "def (widths: 'Iterable[int]' = range(2, 9), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', controls: 'int' = 5, seed: 'int' = 0) -> 'dict[int | str, Any]'",
+   "vocabulary_phrase_keys": "def (words: 'Iterable[str] | None' = None, max_words: 'int' = 3, min_len: 'int' = 27, max_len: 'int' = 60, ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS') -> 'dict[str, Any]'",
+   "wide_columnar_scan": "def (widths: 'Iterable[int]' = range(10, 13), periods: 'Iterable[int]' = range(1, 23), ciphertext: 'str' = 'OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR', plain: 'dict[int, str] | None' = None, keyword: 'str' = 'KRYPTOS', max_solutions: 'int' = 20000) -> 'dict[int, Any]'"
+  },
+  "hypotheses": {
+   "AutokeyHypothesis": "class (primers: 'list[str] | None' = None)",
+   "AutokeyThenTranspositionHypothesis": "class (autokey_candidates: 'int' = 30, transposition_limit: 'int' = 100, transposition_widths: 'list[int] | None' = None)",
+   "BerlinClockTranspositionHypothesis": "class (widths: 'list[int] | None' = None, prune: 'bool' = True, max_perms: 'int' = 5000)",
+   "BerlinClockVigenereHypothesis": "class (hours: 'list[int] | None' = None)",
+   "BifidHypothesis": "class (keyword: 'str' = 'KRYPTOS', periods: 'list[int] | None' = None)",
+   "Candidate": "class (id: 'str', plaintext: 'str', key_info: 'dict', score: 'float') -> None",
+   "CompositeHypothesis": "class (stage1: 'Hypothesis', stage2: 'Hypothesis', stage1_candidates: 'int' = 20)",
+   "DoubleTranspositionHypothesis": "class (stage1_candidates: 'int' = 20, stage2_limit: 'int' = 100, stage1_widths: 'list[int] | None' = None, stage2_widths: 'list[int] | None' = None)",
+   "FourSquareHypothesis": "class (keywords: 'list[str] | None' = None)",
+   "HillCipher2x2Hypothesis": "class ()",
+   "HillCipher3x3GeneticHypothesis": "class (population_size: 'int' = 1000, generations: 'int' = 100, mutation_rate: 'float' = 0.1, elite_fraction: 'float' = 0.2)",
+   "HillThenTranspositionHypothesis": "class (hill_candidates: 'int' = 20, transposition_limit: 'int' = 100, transposition_widths: 'list[int] | None' = None)",
+   "Hypothesis": "class (*args, **kwargs)",
+   "PlayfairHypothesis": "class (keywords: 'list[str] | None' = None)",
+   "PlayfairThenTranspositionHypothesis": "class (playfair_candidates: 'int' = 25, transposition_limit: 'int' = 100, transposition_widths: 'list[int] | None' = None)",
+   "Protocol": "class ()",
+   "SimpleSubstitutionHypothesis": "class ()",
+   "SubstitutionThenTranspositionHypothesis": "class (transposition_limit: 'int' = 100, transposition_widths: 'list[int] | None' = None)",
+   "TranspositionThenHillHypothesis": "class (transposition_candidates: 'int' = 20, hill_limit: 'int' = 1000, transposition_widths: 'list[int] | None' = None)",
+   "VigenereHypothesis": "class (min_key_length: 'int' = 1, max_key_length: 'int' = 20, keys_per_length: 'int' = 10, explicit_keywords: 'list[str] | None' = None)",
+   "VigenereThenHillHypothesis": "class (vigenere_candidates: 'int' = 30, hill_limit: 'int' = 500, vigenere_max_key_length: 'int' = 12)",
+   "VigenereThenTranspositionHypothesis": "class (vigenere_candidates: 'int' = 50, transposition_limit: 'int' = 100, vigenere_max_key_length: 'int' = 12, transposition_widths: 'list[int] | None' = None)",
+   "annotations": "_Feature",
+   "dataclass": "def (cls=None, /, *, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)",
+   "genetic_algorithm_hill3x3": "def (ciphertext: 'str', population_size: 'int' = 1000, generations: 'int' = 100, mutation_rate: 'float' = 0.1, elite_fraction: 'float' = 0.2) -> 'list[tuple[list[list[int]], float, str]]'",
+   "invertible_2x2_keys": "def () -> 'list[list[list[int]]]'",
+   "score_decryptions": "def (ciphertext: 'str', keys: 'list[list[list[int]]]', limit: 'int' = 100) -> 'list[dict]'",
+   "search_columnar": "def (ciphertext: str, min_cols: int = 5, max_cols: int = 8, max_perms_per_width: int = 720, prune: bool = False, partial_length: int = 40, partial_min_score: float = -1000000000.0) -> list[dict]"
+  },
+  "transposition_analysis": {
+   "Any": "class (*args, **kwargs)",
+   "COMMON_BIGRAMS": "dict",
+   "COMMON_TRIGRAMS": "dict",
+   "Counter": "class (iterable=None, /, **kwds)",
+   "ENGLISH_IC": "float",
+   "SolverConfig": "class (rng_seed: 'int | None' = None, vigenere_max_candidates: 'int | None' = None, sa_num_restarts: 'int | None' = None, sa_max_iterations: 'int | None' = None, sa_initial_temp: 'float | None' = None, sa_cooling_rate: 'float | None' = None, hc_max_iterations: 'int | None' = None) -> None",
+   "_resolve_rng": "def (rng: 'random.Random | None', config: 'SolverConfig | None') -> 'random.Random'",
+   "annotations": "_Feature",
+   "apply_columnar_permutation_encrypt": "def (plaintext: 'str', period: 'int', permutation: 'list[int]') -> 'str'",
+   "apply_columnar_permutation_reverse": "def (ciphertext: 'str', period: 'int', permutation: 'list[int]') -> 'str'",
+   "apply_rotation": "def (text: 'str', width: 'int', rotation_type: 'str') -> 'str'",
+   "calculate_ioc": "def (text: 'str') -> 'float'",
+   "detect_period_by_brute_force": "def (ciphertext: 'str', min_period: 'int' = 2, max_period: 'int' = 20, top_n: 'int' = 5) -> 'list[tuple[int, float, str]]'",
+   "detect_period_by_repeated_sequences": "def (ciphertext: 'str', min_length: 'int' = 3) -> 'dict[int, int]'",
+   "detect_period_combined": "def (ciphertext: 'str', max_period: 'int' = 30) -> 'list[tuple[int, float, str]]'",
+   "detect_transposition_period": "def (ciphertext: 'str', max_period: 'int' = 30) -> 'list[tuple[int, float]]'",
+   "inspect": "module",
+   "logger": "Logger",
+   "logging": "module",
+   "random": "module",
+   "score_bigrams": "def (text: 'str') -> 'float'",
+   "score_combined": "def (text: 'str') -> 'float'",
+   "score_combined_with_words": "def (text: 'str') -> 'float'",
+   "score_trigrams": "def (text: 'str') -> 'float'",
+   "score_words": "def (text: 'str') -> 'float'",
+   "solve_columnar_permutation": "def (ciphertext: 'str', period: 'int', max_iterations: 'int' = 10000) -> 'tuple[list[int], float]'",
+   "solve_columnar_permutation_exhaustive": "def (ciphertext: 'str', period: 'int', target_score: 'float | None' = None) -> 'tuple[list[int], float]'",
+   "solve_columnar_permutation_multi_start": "def (ciphertext: 'str', period: 'int', num_restarts: 'int' = 10, max_iterations: 'int' = 5000, config: 'SolverConfig | None' = None, rng: 'random.Random | None' = None) -> 'tuple[list[int], float]'",
+   "solve_columnar_permutation_simulated_annealing": "def (ciphertext: 'str', period: 'int', max_iterations: 'int' = 150000, initial_temp: 'float' = 50.0, cooling_rate: 'float' = 0.9995, config: 'SolverConfig | None' = None, rng: 'random.Random | None' = None, seed_perm: 'list[int] | None' = None) -> 'tuple[list[int], float]'",
+   "solve_columnar_permutation_simulated_annealing_multi_start": "def (ciphertext: 'str', period: 'int', num_restarts: 'int' = 10, max_iterations: 'int' = 100000, initial_temp: 'float' = 50.0, cooling_rate: 'float' = 0.9995, config: 'SolverConfig | None' = None, rng: 'random.Random | None' = None, seed_perm: 'list[int] | None' = None) -> 'tuple[list[int], float]'",
+   "test_all_rotations": "def (ciphertext: 'str', period: 'int', top_n: 'int' = 3) -> 'list[tuple[str, float, str]]'",
+   "test_period_detection": "def ()",
+   "test_permutation_solver": "def ()"
+  }
+ }
+}
