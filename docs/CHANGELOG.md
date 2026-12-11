@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor, no behaviour change: split `kryptos.k4.frontier_checks`, `crib_constraints`, `transposition_analysis` and `hypotheses` into smaller `frontier_*`, `crib_*`, `transposition_*` and `hypotheses_*` modules (each under 500 lines). Existing import paths and patch targets keep working through the original modules (#385).
+
 - CI: add PR and weekly full-history Semgrep/Gitleaks scans through the pinned shared security workflow.
 
 - Fixed mypy `var-annotated` error in `tests/functional/test_pipeline_artifacts.py` (#422).
