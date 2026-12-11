@@ -64,7 +64,7 @@ from .transposition_solvers import (  # noqa: F401
 logger = logging.getLogger(__name__)
 
 forward_patches(
-    __name__,
+    globals(),
     transposition_annealing,
     transposition_demo,
     transposition_grid,

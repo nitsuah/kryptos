@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib
+import io
 import pickle
+import runpy
+import sys
 from pathlib import Path
 
 import pytest
@@ -114,3 +118,11 @@ def test_candidate_pickles_round_trip_and_old_path_resolves():
 @pytest.mark.parametrize("part_name", sorted(p for parts in FACADES.values() for p in parts))
 def test_split_files_stay_small(part_name):
     assert len(Path(_load(part_name).__file__).read_text(encoding="utf-8").splitlines()) <= 500
+
+
+@pytest.mark.parametrize("run_name", [None, "__main__"])
+def test_running_a_facade_through_runpy_registers_nothing(run_name):
+    main_class = type(sys.modules["__main__"])
+    with contextlib.redirect_stdout(io.StringIO()):
+        runpy.run_module("kryptos.k4.hypotheses", run_name=run_name)
+    assert type(sys.modules["__main__"]) is main_class

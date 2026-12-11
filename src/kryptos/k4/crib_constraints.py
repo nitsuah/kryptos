@@ -208,4 +208,4 @@ __all__ = [
     "sculpture_corpus",
 ]
 
-forward_patches(__name__, crib_core, crib_dictionary, crib_keystream, crib_running_key, crib_transposition)
+forward_patches(globals(), crib_core, crib_dictionary, crib_keystream, crib_running_key, crib_transposition)

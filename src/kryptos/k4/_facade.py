@@ -5,6 +5,7 @@ re-export names from smaller modules. A function resolves the names it calls in 
 module, so without help ``monkeypatch.setattr(transposition_analysis, "score_combined", f)``
 would change the re-export and nothing else. ``forward_patches`` makes such an assignment
 (and the later restore) apply to every one of those sibling modules that holds the name.
+Reloading a facade module is not supported: the sibling modules keep what they imported.
 """
 
 from __future__ import annotations
@@ -27,9 +28,14 @@ class _FacadeModule(ModuleType):
                 delattr(part, name)
 
 
-def forward_patches(facade_name: str, *parts: ModuleType) -> None:
-    """Forward later assignments on module ``facade_name`` to the ``parts`` that share each name."""
-    facade = sys.modules[facade_name]
+def forward_patches(namespace: dict[str, Any], *parts: ModuleType) -> None:
+    """Forward later assignments on the module owning ``namespace`` to the ``parts`` that share each name.
+
+    Does nothing when the code runs outside its imported module, as under ``runpy``.
+    """
+    facade = sys.modules.get(namespace["__name__"])
+    if facade is None or facade.__dict__ is not namespace:
+        return
     targets: dict[str, list[ModuleType]] = {}
     for part in parts:
         for name in part.__dict__:

@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import contextlib
 import dataclasses
-import hashlib
 import inspect
 import io
 import json
@@ -73,12 +72,8 @@ def _plain_value(x: Any) -> Any:
 
 
 def _canonical(x: Any) -> Any:
-    """Small results are stored whole; large ones as a digest plus their size."""
-    value = _plain_value(x)
-    text = json.dumps(value, sort_keys=True)
-    if len(text) <= 1500:
-        return json.loads(text)
-    return {"sha256": hashlib.sha256(text.encode()).hexdigest(), "length": len(text)}
+    """Results are stored whole, so float tolerance applies and a mismatch names its field."""
+    return json.loads(json.dumps(_plain_value(x), sort_keys=True))
 
 
 def _raises(fn: Callable[[], Any]) -> str:

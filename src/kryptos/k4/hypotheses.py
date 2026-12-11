@@ -44,7 +44,7 @@ from .hypotheses_substitution import (  # noqa: F401
 from .transposition import search_columnar  # noqa: F401
 
 forward_patches(
-    __name__,
+    globals(),
     hypotheses_base,
     hypotheses_composites,
     hypotheses_polygraphic,

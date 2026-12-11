@@ -155,7 +155,7 @@ __all__ = [
 ]
 
 forward_patches(
-    __name__,
+    globals(),
     frontier_alphabet,
     frontier_columnar,
     frontier_hill,
