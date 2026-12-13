@@ -63,7 +63,11 @@ jobs:
               exit 1
             else
               npx playwright install --with-deps chromium
-              npx playwright test -c "${CONFIGS[0]}"
+              if [[ "${CONFIGS[0]}" == config/* ]]; then
+                (cd config && npx playwright test -c "${CONFIGS[0]#config/}")
+              else
+                npx playwright test -c "${CONFIGS[0]}"
+              fi
             fi
           fi
         env:
