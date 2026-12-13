@@ -13,7 +13,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Always write to the repo-root docs/screenshots, regardless of cwd (root or config/)
-const OUT = path.resolve(__dirname, "../../../../docs/screenshots");
+const OUT = path.resolve(__dirname, "../../../docs/screenshots");
 
 test.use({ viewport: { width: 1280, height: 800 }, colorScheme: "dark" });
 
