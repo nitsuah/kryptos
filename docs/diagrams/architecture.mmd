@@ -1,0 +1,28 @@
+flowchart TD
+    A[React SPA] --> B[API Gateway / FastAPI]
+    B --> C[Dashboard Endpoints]
+    B --> D[Attack Endpoints]
+    B --> E[Vault Endpoints]
+    B --> F[RAG Endpoints]
+    B --> G[SSE Log Tail]
+    B --> H[Decrypt Endpoint]
+    C --> I[CLI / Library]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J[K4 Pipeline]
+    I --> K[Hypothesis Ledger]
+    I --> L[Autonomous Agents]
+    J --> M[Vigenere / Beaufort / Quagmire]
+    J --> N[Hill Cipher 2x2-5x5]
+    J --> O[Columnar / Route Transposition]
+    J --> P[Double Rotational K3]
+    J --> Q[ADFGVX / Nihilist]
+    K --> R[Scoring: english_z, IC, crib]
+    L --> J
+    I --> S[(Neon PostgreSQL)]
+    I --> T[(Turbovec Index)]
+    I --> U[(Artifacts & N-grams)]
+    F --> T
