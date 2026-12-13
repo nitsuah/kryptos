@@ -1,5 +1,7 @@
 # Visual docs: finishing the adoption
 
+> 🧭 [kryptos](../README.md) · [Index](./INDEX.md) · [Features](./FEATURES.md) · [Roadmap](./ROADMAP.md) · [Tasks](./TASKS.md) · [Changelog](./CHANGELOG.md) · [Metrics](./METRICS.md) <!-- nav -->
+
 The shared workflow runs Playwright/diagram generation in a read-only job, uploads the patch, then applies it in a separate trusted job. The trusted job does not execute repository code. See [the visual-diff policy](https://github.com/nitsuah/vigil/blob/main/docs/VISUAL_DIFF_POLICY.md).
 
 ## Setup
