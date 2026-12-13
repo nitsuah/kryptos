@@ -12,9 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
 
-- CI: adopted shared visual-docs workflow (.github/workflows/visual-docs.yml) from vigil. Renders Mermaid diagrams (docs/diagrams/architecture.mmd → architecture.svg), captures deterministic screenshots via Playwright (frontend/e2e/visual-docs/), auto-embeds both in README between markers, and opens a bot PR for review. Added docs/diagrams/mermaid.config.json, docs/VISUAL_DOCS_HOWTO.md, scripts/visual-docs-readme.mjs, and root/fronted Playwright configs. Added `capture:screenshots` npm script.
-
-- CI: moved visual-docs Playwright config to config/playwright.visual-docs.config.ts so the workflow's config discovery finds it in one of its expected locations.
+- CI: adopted shared visual-docs workflow (.github/workflows/visual-docs.yml) from vigil. Renders Mermaid diagrams (docs/diagrams/architecture.mmd → architecture.svg), captures deterministic screenshots via Playwright (frontend/e2e/visual-docs/), auto-embeds both in README between markers, and opens a bot PR for review. Added docs/diagrams/mermaid.config.json, docs/VISUAL_DOCS_HOWTO.md, scripts/visual-docs-readme.mjs, and Playwright configs in root and config/. Added `capture:screenshots` npm script. Fixed workflow to run Playwright from config/ directory when config is found there so relative paths resolve correctly, and spec writes screenshots to repo-root docs/screenshots regardless of cwd.
 
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
