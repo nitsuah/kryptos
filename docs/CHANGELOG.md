@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+- CI: finalized visual-docs adoption — fixed workflow to run `npx --prefix frontend playwright install` (browser versions from frontend/), updated README with 6 screenshots + architecture diagram, linked screenshots to features in promo/spots.json (101/103 features now have visuals).
 
 - Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
 
