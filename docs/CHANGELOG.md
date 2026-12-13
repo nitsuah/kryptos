@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+
 - CI: finalized visual-docs adoption — fixed workflow to run `npx --prefix frontend playwright install` (browser versions from frontend/), updated README with 6 screenshots + architecture diagram, linked screenshots to features in promo/spots.json (101/103 features now have visuals).
 
 - Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
@@ -18,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: fixed visual-docs workflow to check for capture:screenshots npm script in frontend/package.json and run it from frontend/ directory using --prefix frontend.
 
 - CI: fixed visual-docs workflow to install frontend dependencies before running capture:screenshots when using npm script path.
+
+- CI: fixed visual-docs workflow to run playwright install from frontend directory so browser versions are resolved from frontend's package.json.
 
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
