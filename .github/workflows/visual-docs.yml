@@ -46,6 +46,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f frontend/package.json ] && node -e "process.exit(require('./frontend/package.json').scripts?.['capture:screenshots'] ? 0 : 1)"; then
+            # Install frontend dependencies first (needed for playwright config and @playwright/test)
+            cd frontend && npm ci --no-audit --no-fund && cd ..
+            # Install browsers using the frontend's playwright version
             npx playwright install --with-deps chromium
             npm run capture:screenshots --prefix frontend
           else
