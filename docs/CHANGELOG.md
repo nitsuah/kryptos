@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI: moved visual-docs Playwright config to config/playwright.visual-docs.config.ts so the workflow's config discovery finds it in one of its expected locations.
 
+- CI: fixed visual-docs workflow to run Playwright from config/ directory when config is found there, so relative paths resolve correctly.
+
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
 - Refactor, no behaviour change: split `kryptos.k4.frontier_checks`, `crib_constraints`, `transposition_analysis` and `hypotheses` into smaller `frontier_*`, `crib_*`, `transposition_*` and `hypotheses_*` modules (each under 500 lines). Existing import paths keep working through the original modules. `patch.object` and `monkeypatch.setattr` on those modules reach the moved code; direct writes to `vars(module)` or `module.__dict__`, such as `patch.dict`, do not, and reloading those modules is not supported (#385).
