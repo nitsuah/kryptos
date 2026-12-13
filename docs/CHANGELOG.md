@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI: adopted shared visual-docs workflow (.github/workflows/visual-docs.yml) from vigil. Renders Mermaid diagrams (docs/diagrams/architecture.mmd → architecture.svg), captures deterministic screenshots via Playwright (frontend/e2e/visual-docs/), auto-embeds both in README between markers, and opens a bot PR for review. Added docs/diagrams/mermaid.config.json, docs/VISUAL_DOCS_HOWTO.md, scripts/visual-docs-readme.mjs, and root/fronted Playwright configs. Added `capture:screenshots` npm script.
 
+- CI: moved visual-docs Playwright config to config/playwright.visual-docs.config.ts so the workflow's config discovery finds it in one of its expected locations.
+
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
 - Refactor, no behaviour change: split `kryptos.k4.frontier_checks`, `crib_constraints`, `transposition_analysis` and `hypotheses` into smaller `frontier_*`, `crib_*`, `transposition_*` and `hypotheses_*` modules (each under 500 lines). Existing import paths keep working through the original modules. `patch.object` and `monkeypatch.setattr` on those modules reach the moved code; direct writes to `vars(module)` or `module.__dict__`, such as `patch.dict`, do not, and reloading those modules is not supported (#385).
