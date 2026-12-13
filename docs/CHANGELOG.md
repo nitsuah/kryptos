@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
+
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
 - Refactor, no behaviour change: split `kryptos.k4.frontier_checks`, `crib_constraints`, `transposition_analysis` and `hypotheses` into smaller `frontier_*`, `crib_*`, `transposition_*` and `hypotheses_*` modules (each under 500 lines). Existing import paths keep working through the original modules. `patch.object` and `monkeypatch.setattr` on those modules reach the moved code; direct writes to `vars(module)` or `module.__dict__`, such as `patch.dict`, do not, and reloading those modules is not supported (#385).
