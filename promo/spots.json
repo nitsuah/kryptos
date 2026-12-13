@@ -6,14 +6,16 @@
   "features": [
     {
       "id": "vigen-re-cipher",
-      "title": "Vigenère Cipher",
+      "title": "Vigen\u00c3\u00a8re Cipher",
       "category": "Cipher Implementations",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/k4-module.png"
+      ],
       "spots": []
     },
     {
       "id": "hill-cipher-2-2-to-5-5",
-      "title": "Hill Cipher (2×2 to 5×5)",
+      "title": "Hill Cipher (2\u00c3\u20142 to 5\u00c3\u20145)",
       "category": "Cipher Implementations",
       "screenshots": [],
       "spots": [],
@@ -220,7 +222,7 @@
     },
     {
       "id": "quagmire-i-iv-solver-sweep",
-      "title": "Quagmire I–IV Solver + Sweep",
+      "title": "Quagmire I\u00e2\u20ac\u201cIV Solver + Sweep",
       "category": "Specialized K4 Modules",
       "screenshots": [],
       "spots": [],
@@ -254,7 +256,9 @@
       "id": "crib-constraint-engine-p21",
       "title": "Crib-Constraint Engine (P21)",
       "category": "Specialized K4 Modules",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/attacks-module.png"
+      ],
       "spots": []
     },
     {
@@ -285,7 +289,9 @@
       "id": "hypothesis-ledger",
       "title": "Hypothesis Ledger",
       "category": "Specialized K4 Modules",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/ledger-module.png"
+      ],
       "spots": []
     },
     {
@@ -516,14 +522,22 @@
       "id": "modules",
       "title": "Modules",
       "category": "React SPA (single page, Ghost in the Shell style)",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/k4-module.png",
+        "docs/screenshots/ledger-module.png",
+        "docs/screenshots/attacks-module.png",
+        "docs/screenshots/lab-module.png",
+        "docs/screenshots/system-module.png"
+      ],
       "spots": []
     },
     {
       "id": "responsive",
       "title": "Responsive",
       "category": "React SPA (single page, Ghost in the Shell style)",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/responsive-design.png"
+      ],
       "spots": []
     },
     {
@@ -679,7 +693,7 @@
     },
     {
       "id": "k1-k2-vigen-re",
-      "title": "K1/K2 Vigenère",
+      "title": "K1/K2 Vigen\u00c3\u00a8re",
       "category": "Test Coverage & Reliability",
       "screenshots": [],
       "spots": [],
@@ -703,7 +717,7 @@
     },
     {
       "id": "phase-1-14-prior-vectors",
-      "title": "Phase 1 — 14 prior vectors",
+      "title": "Phase 1 \u00e2\u20ac\u201d 14 prior vectors",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -711,7 +725,7 @@
     },
     {
       "id": "phase-2-p1-p7-frontier-attacks",
-      "title": "Phase 2 — P1–P7 frontier attacks",
+      "title": "Phase 2 \u00e2\u20ac\u201d P1\u00e2\u20ac\u201cP7 frontier attacks",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -719,7 +733,7 @@
     },
     {
       "id": "phase-3-p11-p20",
-      "title": "Phase 3 — P11–P20",
+      "title": "Phase 3 \u00e2\u20ac\u201d P11\u00e2\u20ac\u201cP20",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -727,7 +741,7 @@
     },
     {
       "id": "phase-4-dashboard-tooling",
-      "title": "Phase 4 — Dashboard & tooling",
+      "title": "Phase 4 \u00e2\u20ac\u201d Dashboard & tooling",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -735,7 +749,7 @@
     },
     {
       "id": "phase-6-physical-geometric-pivot",
-      "title": "Phase 6 — Physical/Geometric Pivot",
+      "title": "Phase 6 \u00e2\u20ac\u201d Physical/Geometric Pivot",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -743,7 +757,7 @@
     },
     {
       "id": "phase-7-shape-changing-transposition-shadow-hypothesis",
-      "title": "Phase 7 — Shape-changing transposition + shadow hypothesis",
+      "title": "Phase 7 \u00e2\u20ac\u201d Shape-changing transposition + shadow hypothesis",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
@@ -759,7 +773,7 @@
     },
     {
       "id": "negative-space-passes-2026-09-27-09-28",
-      "title": "Negative-space passes (2026-09-27 → 09-28)",
+      "title": "Negative-space passes (2026-09-27 \u00e2\u2020\u2019 09-28)",
       "category": "Attack Phases",
       "screenshots": [],
       "spots": [],
