@@ -44,6 +44,9 @@ logger = logging.getLogger(__name__)
 
 CIPHER_LABEL = "aes256gcm-scrypt-v1"
 LEGACY_CIPHER_LABEL = "vigenere-keyed"
+# Migrated legacy rows: same AES-GCM scheme, but the passphrase is normalised the way the
+# old cipher did (letters only, case-insensitive) so the original key keeps working.
+MIGRATED_CIPHER_LABEL = "aes256gcm-scrypt-v1-legacykey"
 MAX_TTL_SECONDS = 30 * 24 * 3600  # 30 days
 MAX_READS_CAP = 1000
 MAX_PLAINTEXT_CHARS = 10_000
@@ -101,6 +104,19 @@ def _validate_key(key: str, legacy: bool = False) -> None:
         raise ValueError(f"key must be 1 to {MAX_KEY_CHARS} characters")
     if legacy:
         vigenere_decrypt("A" * len(key), key, preserve_non_alpha=True)
+
+
+def _legacy_key(key: str) -> str:
+    """The key as the old Vigenere cipher saw it: letters only, upper-cased."""
+    return "".join(c for c in key.upper() if c.isalpha())
+
+
+def _canonical_token(token: str) -> str:
+    """Lower-case hyphenated UUID form; any other value is an unknown token."""
+    try:
+        return str(uuid.UUID(token))
+    except (ValueError, TypeError, AttributeError):
+        raise VaultNotFound("No vault payload for that token") from None
 
 
 def _derive_key(passphrase: str, salt: bytes) -> bytes:
@@ -224,6 +240,7 @@ def peek(token: str) -> dict[str, Any]:
     Raises :class:`VaultNotFound` if the token is unknown. An expired/exhausted
     payload is still reported (``status`` reflects it) so the UI can explain why.
     """
+    token = _canonical_token(token)
     get_conn = _require_db()
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -257,6 +274,7 @@ def unseal(token: str, key: str) -> dict[str, Any]:
     exhausted payloads raise :class:`VaultGone`; unknown tokens raise
     :class:`VaultNotFound`. Returns ``{plaintext, reads_remaining, expires_at}``.
     """
+    token = _canonical_token(token)
     get_conn = _require_db()
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -270,6 +288,7 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                 raise VaultNotFound(f"No vault payload for token {token}")
             cipher, ciphertext, verifier, max_reads, reads_used, expires_at = row
             legacy = cipher == LEGACY_CIPHER_LABEL
+            legacy_key = legacy or cipher == MIGRATED_CIPHER_LABEL
 
             if _is_expired(expires_at):
                 raise VaultGone("Vault payload has expired")
@@ -277,7 +296,7 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                 raise VaultGone("Vault payload has no reads remaining")
 
             # A malformed key is rejected before an attempt is reserved.
-            _validate_key(key, legacy=legacy)
+            _validate_key(key, legacy=legacy_key)
 
             # Reserve a guess before checking the key so parallel attempts cannot
             # exceed the cap; a correct key resets the counter below. A lock older
@@ -304,11 +323,11 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                     # The verifier confirmed the key, so move the row to the current scheme.
                     cur.execute(
                         "UPDATE vault_payloads SET cipher = %s, ciphertext = %s, verifier = NULL WHERE token = %s",
-                        (CIPHER_LABEL, _encrypt(plaintext, key, token), token),
+                        (MIGRATED_CIPHER_LABEL, _encrypt(plaintext, _legacy_key(key), token), token),
                     )
             else:
                 try:
-                    plaintext = _decrypt(ciphertext, key, token)
+                    plaintext = _decrypt(ciphertext, _legacy_key(key) if legacy_key else key, token)
                 except VaultWrongKey:
                     raise VaultWrongKey(f"Key did not decrypt the payload ({left} attempts left)") from None
 
