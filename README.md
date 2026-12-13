@@ -288,3 +288,8 @@ Shared policies live in [nitsuah/.github](https://github.com/nitsuah/.github):
 ## License
 
 MIT. See `LICENSE`.
+
+
+## Screenshots & diagrams
+<!-- visual-docs:start -->
+<!-- visual-docs:end -->
