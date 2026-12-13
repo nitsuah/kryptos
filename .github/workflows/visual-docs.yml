@@ -68,9 +68,12 @@ jobs:
               # Install frontend dependencies first (playwright config imports @playwright/test from frontend/)
               if [ -f frontend/package.json ]; then
                 cd frontend && npm ci --no-audit --no-fund && cd ..
+                # Install browsers using the frontend's playwright version
+                npx --prefix frontend playwright install --with-deps chromium
+              else
+                # No frontend/ — fall back to root/global playwright
+                npx playwright install --with-deps chromium
               fi
-              # Install browsers using the frontend's playwright version
-              npx --prefix frontend playwright install --with-deps chromium
               if [[ "${CONFIGS[0]}" == config/* ]]; then
                 (cd config && npx playwright test -c "${CONFIGS[0]#config/}")
               else
