@@ -16,7 +16,10 @@ Security model:
   (:func:`kryptos.ciphers.vigenere_encrypt`) plus a plaintext verifier. They
   still unseal with their original key and are re-encrypted with the scheme
   above on their first successful unseal (only when a verifier confirmed the
-  key, so a wrong key can never be written back as the plaintext).
+  key, so a wrong key can never be written back as the plaintext). Migrated
+  rows get :data:`MIGRATED_CIPHER_LABEL` and derive their key from the legacy
+  normalized key (uppercase letters only), so every key that opened the
+  original row still opens it; new rows use the exact passphrase.
 - Wrong-key attempts are counted per payload and the payload locks after
   :data:`MAX_FAILED_ATTEMPTS`; the lock clears by itself after
   ``KRYPTOS_VAULT_LOCK_HOURS`` (default 1) without further attempts.
@@ -44,6 +47,7 @@ logger = logging.getLogger(__name__)
 
 CIPHER_LABEL = "aes256gcm-scrypt-v1"
 LEGACY_CIPHER_LABEL = "vigenere-keyed"
+MIGRATED_CIPHER_LABEL = "aes256gcm-scrypt-legacykey-v1"
 MAX_TTL_SECONDS = 30 * 24 * 3600  # 30 days
 MAX_READS_CAP = 1000
 MAX_PLAINTEXT_CHARS = 10_000
@@ -101,6 +105,11 @@ def _validate_key(key: str, legacy: bool = False) -> None:
         raise ValueError(f"key must be 1 to {MAX_KEY_CHARS} characters")
     if legacy:
         vigenere_decrypt("A" * len(key), key, preserve_non_alpha=True)
+
+
+def _legacy_key(key: str) -> str:
+    """The key as the legacy Vigenere cipher used it (uppercased, letters only)."""
+    return "".join(c for c in key.upper() if c.isalpha())
 
 
 def _derive_key(passphrase: str, salt: bytes) -> bytes:
@@ -258,6 +267,12 @@ def unseal(token: str, key: str) -> dict[str, Any]:
     :class:`VaultNotFound`. Returns ``{plaintext, reads_remaining, expires_at}``.
     """
     get_conn = _require_db()
+    # Canonical form (lowercase, hyphenated, as seal generates it): it is the row
+    # key and the AES-GCM associated data. A non-UUID is treated as unknown.
+    try:
+        token = str(uuid.UUID(token))
+    except (TypeError, ValueError):
+        raise VaultNotFound("No vault payload for that token") from None
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -270,6 +285,7 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                 raise VaultNotFound(f"No vault payload for token {token}")
             cipher, ciphertext, verifier, max_reads, reads_used, expires_at = row
             legacy = cipher == LEGACY_CIPHER_LABEL
+            migrated = cipher == MIGRATED_CIPHER_LABEL
 
             if _is_expired(expires_at):
                 raise VaultGone("Vault payload has expired")
@@ -277,7 +293,7 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                 raise VaultGone("Vault payload has no reads remaining")
 
             # A malformed key is rejected before an attempt is reserved.
-            _validate_key(key, legacy=legacy)
+            _validate_key(key, legacy=legacy or migrated)
 
             # Reserve a guess before checking the key so parallel attempts cannot
             # exceed the cap; a correct key resets the counter below. A lock older
@@ -301,14 +317,15 @@ def unseal(token: str, key: str) -> dict[str, Any]:
                 if verifier is not None and not _verifier_matches(plaintext, verifier):
                     raise VaultWrongKey(f"Key did not decrypt the payload ({left} attempts left)")
                 if verifier is not None:
-                    # The verifier confirmed the key, so move the row to the current scheme.
+                    # The verifier confirmed the key, so move the row to AES-GCM under the
+                    # legacy-normalized key: every key that opened the old row still works.
                     cur.execute(
                         "UPDATE vault_payloads SET cipher = %s, ciphertext = %s, verifier = NULL WHERE token = %s",
-                        (CIPHER_LABEL, _encrypt(plaintext, key, token), token),
+                        (MIGRATED_CIPHER_LABEL, _encrypt(plaintext, _legacy_key(key), token), token),
                     )
             else:
                 try:
-                    plaintext = _decrypt(ciphertext, key, token)
+                    plaintext = _decrypt(ciphertext, _legacy_key(key) if migrated else key, token)
                 except VaultWrongKey:
                     raise VaultWrongKey(f"Key did not decrypt the payload ({left} attempts left)") from None
 

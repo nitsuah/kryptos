@@ -321,7 +321,7 @@ def test_legacy_sha256_row_still_unseals_and_is_migrated(fake_vault):
         vault.unseal(token, "OTHER")
     assert fake_vault[token]["cipher"] == "vigenere-keyed"  # a wrong key must not migrate anything
     assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
-    assert fake_vault[token]["cipher"] == vault.CIPHER_LABEL
+    assert fake_vault[token]["cipher"] == vault.MIGRATED_CIPHER_LABEL
     assert fake_vault[token]["verifier"] is None
     assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"  # second read uses the new format
 
@@ -329,8 +329,44 @@ def test_legacy_sha256_row_still_unseals_and_is_migrated(fake_vault):
 def test_legacy_scrypt_verifier_row_is_migrated(fake_vault):
     token = _insert_legacy_row(fake_vault, "OLD ROW", "KEY", vault._verifier("OLD ROW"))
     assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
-    assert fake_vault[token]["cipher"] == vault.CIPHER_LABEL
+    assert fake_vault[token]["cipher"] == vault.MIGRATED_CIPHER_LABEL
     assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
+
+
+def test_migrated_legacy_row_keeps_legacy_key_semantics(fake_vault):
+    # Legacy keys were case-insensitive and ignored non-letters; migration must not narrow that.
+    token = _insert_legacy_row(fake_vault, "SECRET", "Key", vault._verifier("SECRET"), max_reads=4)
+    assert vault.unseal(token, "KEY")["plaintext"] == "SECRET"  # equivalent key migrates the row
+    assert fake_vault[token]["cipher"] == vault.MIGRATED_CIPHER_LABEL
+    assert vault.unseal(token, "Key")["plaintext"] == "SECRET"  # the original key still works
+    assert vault.unseal(token, "k-e-y")["plaintext"] == "SECRET"
+    with pytest.raises(vault.VaultWrongKey):
+        vault.unseal(token, "OTHER")
+
+
+def test_new_rows_keep_exact_passphrase_semantics(fake_vault):
+    token = vault.seal("SECRET", "Key", max_reads=2)["token"]
+    with pytest.raises(vault.VaultWrongKey):
+        vault.unseal(token, "KEY")
+    assert vault.unseal(token, "Key")["plaintext"] == "SECRET"
+
+
+def test_unseal_accepts_uppercase_token(fake_vault):
+    token = vault.seal("SECRET", "KEY", max_reads=2)["token"]
+    opened = vault.unseal(token.upper(), "KEY")
+    assert opened["plaintext"] == "SECRET"
+    assert opened["token"] == token
+    assert fake_vault[token]["failed_attempts"] == 0
+    assert vault.unseal(token, "KEY")["reads_remaining"] == 0
+    with pytest.raises(vault.VaultGone):
+        vault.unseal(token, "KEY")
+
+
+def test_unseal_non_uuid_token_is_not_found(fake_vault):
+    token = vault.seal("SECRET", "KEY")["token"]
+    with pytest.raises(vault.VaultNotFound):
+        vault.unseal("not-a-uuid", "KEY")
+    assert fake_vault[token]["failed_attempts"] == 0
 
 
 def test_legacy_row_without_verifier_is_never_migrated(fake_vault):
