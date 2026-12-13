@@ -45,9 +45,9 @@ jobs:
       - name: Capture screenshots
         run: |
           set -euo pipefail
-          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.['capture:screenshots'] ? 0 : 1)"; then
+          if [ -f frontend/package.json ] && node -e "process.exit(require('./frontend/package.json').scripts?.['capture:screenshots'] ? 0 : 1)"; then
             npx playwright install --with-deps chromium
-            npm run capture:screenshots
+            npm run capture:screenshots --prefix frontend
           else
             # Repository root and config/ only; nested projects are not ours to pick up.
             shopt -s nullglob
@@ -62,6 +62,10 @@ jobs:
               printf '%s\n' "${CONFIGS[@]}"
               exit 1
             else
+              # Install frontend dependencies first (playwright config imports @playwright/test from frontend/)
+              if [ -f frontend/package.json ]; then
+                cd frontend && npm ci --no-audit --no-fund && cd ..
+              fi
               npx playwright install --with-deps chromium
               if [[ "${CONFIGS[0]}" == config/* ]]; then
                 (cd config && npx playwright test -c "${CONFIGS[0]#config/}")
