@@ -68,7 +68,8 @@ jobs:
               if [ -f frontend/package.json ]; then
                 cd frontend && npm ci --no-audit --no-fund && cd ..
               fi
-              npx playwright install --with-deps chromium
+              # Install browsers using the frontend's playwright version
+              npx --prefix frontend playwright install --with-deps chromium
               if [[ "${CONFIGS[0]}" == config/* ]]; then
                 (cd config && npx playwright test -c "${CONFIGS[0]#config/}")
               else
