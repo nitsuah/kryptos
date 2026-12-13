@@ -62,6 +62,10 @@ jobs:
               printf '%s\n' "${CONFIGS[@]}"
               exit 1
             else
+              # Install frontend dependencies first (playwright config imports @playwright/test from frontend/)
+              if [ -f frontend/package.json ]; then
+                cd frontend && npm ci --no-audit --no-fund && cd ..
+              fi
               npx playwright install --with-deps chromium
               if [[ "${CONFIGS[0]}" == config/* ]]; then
                 (cd config && npx playwright test -c "${CONFIGS[0]#config/}")
