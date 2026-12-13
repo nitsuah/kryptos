@@ -17,7 +17,7 @@ from kryptos.api.security import require_api_token
 class SealRequest(BaseModel):
     plaintext: str = Field(..., min_length=1, max_length=vault.MAX_PLAINTEXT_CHARS, description="Secret to seal")
     key: str = Field(
-        ..., min_length=1, max_length=vault.MAX_KEY_CHARS, description="Keyed-alphabet Vigenère key"
+        ..., min_length=1, max_length=vault.MAX_KEY_CHARS, description="Passphrase used to derive the encryption key"
     )
     ttl_seconds: int = Field(86400, ge=0, le=vault.MAX_TTL_SECONDS, description="Lifetime in seconds; 0 = no expiry")
     max_reads: int = Field(1, ge=1, le=vault.MAX_READS_CAP, description="Server-enforced read limit")

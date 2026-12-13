@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ApiError, VaultPeekResponse, VaultSealResponse, VaultUnsealResponse, api } from "../api";
 
-// Vault: seal a secret under the keyed-alphabet Vigenère, share the opaque
+// Vault: seal a secret under AES-256-GCM (scrypt-derived key), share the opaque
 // token, and unseal it once with the key. Backend: kryptos.api.vault_routes.
 // Requires DATABASE_URL (else 503).
 
@@ -73,7 +73,7 @@ export function SealPanel() {
           />
         </div>
         <div className="field">
-          <label>Key (keyed-alphabet Vigenère)</label>
+          <label>Passphrase</label>
           <input value={key} onChange={(e) => setKey(e.target.value)} placeholder="e.g. PALIMPSEST" />
         </div>
         <div className="row">

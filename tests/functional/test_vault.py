@@ -5,6 +5,7 @@ real seal -> unseal -> peek logic (including expiry, exhaustion, wrong-key, and
 the atomic read-decrement) is exercised without Postgres.
 """
 
+import uuid
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
@@ -68,10 +69,17 @@ class _FakeCursor:
                 if row
                 else None
             )
-        elif s.startswith("SELECT ciphertext, verifier"):  # unseal load
+        elif s.startswith("SELECT cipher, ciphertext, verifier"):  # unseal load
             row = self._store.get(params[0])
             self._result = (
-                (row["ciphertext"], row["verifier"], row["max_reads"], row["reads_used"], row["expires_at"])
+                (
+                    row["cipher"],
+                    row["ciphertext"],
+                    row["verifier"],
+                    row["max_reads"],
+                    row["reads_used"],
+                    row["expires_at"],
+                )
                 if row
                 else None
             )
@@ -87,8 +95,10 @@ class _FakeCursor:
                 self._result = (row["failed_attempts"],)
             else:
                 self._result = None
-        elif s.startswith("UPDATE vault_payloads SET verifier"):
-            self._store[params[1]]["verifier"] = params[0]
+        elif s.startswith("UPDATE vault_payloads SET cipher"):  # legacy row upgrade
+            cipher, ciphertext, token = params
+            row = self._store[token]
+            row["cipher"], row["ciphertext"], row["verifier"] = cipher, ciphertext, None
             self._result = None
         elif s.startswith("UPDATE vault_payloads SET reads_used"):
             row = self._store.get(params[0])
@@ -247,26 +257,87 @@ def test_http_unavailable_503(monkeypatch, tmp_path):
 # --- Verifier, attempt limits, size caps -------------------------------------
 
 
-def test_verifier_is_salted_and_slow_not_plain_hash(fake_vault):
+def _insert_legacy_row(store, plaintext, key, verifier, max_reads=2):
+    """Insert a row exactly as pre-hardening versions stored it (Vigenere + verifier)."""
+    token = str(uuid.uuid4())
+    store[token] = {
+        "cipher": "vigenere-keyed",
+        "ciphertext": vigenere_encrypt(plaintext, key, preserve_non_alpha=True),
+        "verifier": verifier,
+        "max_reads": max_reads,
+        "reads_used": 0,
+        "failed_attempts": 0,
+        "last_failed_at": None,
+        "sealed_at": datetime.now(timezone.utc),
+        "expires_at": None,
+    }
+    return token
+
+
+def test_new_rows_use_authenticated_encryption_and_store_no_plaintext_verifier(fake_vault):
+    # GHSA-x5q8-wp3w-f5h6 (vault crypto hardening)
+    token = vault.seal("SAME TEXT", "KEY")["token"]
+    row = fake_vault[token]
+    assert row["cipher"] == vault.CIPHER_LABEL == "aes256gcm-scrypt-v1"
+    assert row["verifier"] is None
+    assert "SAME TEXT" not in row["ciphertext"]
+    assert row["ciphertext"] != vigenere_encrypt("SAME TEXT", "KEY", preserve_non_alpha=True)
+
+
+def test_same_plaintext_encrypts_differently_each_time(fake_vault):
     a = vault.seal("SAME TEXT", "KEY")["token"]
     b = vault.seal("SAME TEXT", "KEY")["token"]
-    va, vb = fake_vault[a]["verifier"], fake_vault[b]["verifier"]
-    assert va.startswith("scrypt$") and vb.startswith("scrypt$")
-    assert va != vb  # random salt
+    assert fake_vault[a]["ciphertext"] != fake_vault[b]["ciphertext"]  # random salt and nonce
+
+
+def test_tampered_ciphertext_is_rejected(fake_vault):
+    token = vault.seal("SECRET", "KEY", max_reads=2)["token"]
+    ct = fake_vault[token]["ciphertext"]
+    fake_vault[token]["ciphertext"] = ct[:-4] + ("AAAA" if not ct.endswith("AAAA") else "BBBB")
+    with pytest.raises(vault.VaultWrongKey):
+        vault.unseal(token, "KEY")
+    assert fake_vault[token]["reads_used"] == 0
+
+
+def test_ciphertext_is_bound_to_its_token(fake_vault):
+    first = vault.seal("SECRET", "KEY")["token"]
+    second = vault.seal("OTHER", "KEY")["token"]
+    fake_vault[second]["ciphertext"] = fake_vault[first]["ciphertext"]
+    with pytest.raises(vault.VaultWrongKey):
+        vault.unseal(second, "KEY")
+
+
+def test_passphrase_may_contain_any_characters(fake_vault):
+    token = vault.seal("SECRET", "correct horse 1234 battery!")["token"]
+    assert vault.unseal(token, "correct horse 1234 battery!")["plaintext"] == "SECRET"
+
+
+def test_legacy_sha256_row_still_unseals_and_is_migrated(fake_vault):
+    # GHSA-x5q8-wp3w-f5h6: existing Vigenere rows keep working and are re-encrypted on first good unseal.
     import hashlib
 
-    assert hashlib.sha256(b"SAME TEXT").hexdigest()[:16] not in va
-
-
-def test_legacy_verifier_still_works_and_is_upgraded(fake_vault):
-    import hashlib
-
-    token = vault.seal("OLD ROW", "KEY", max_reads=2)["token"]
-    fake_vault[token]["verifier"] = hashlib.sha256(b"OLD ROW").hexdigest()[:16]
+    token = _insert_legacy_row(fake_vault, "OLD ROW", "KEY", hashlib.sha256(b"OLD ROW").hexdigest()[:16])
     with pytest.raises(vault.VaultWrongKey):
         vault.unseal(token, "OTHER")
+    assert fake_vault[token]["cipher"] == "vigenere-keyed"  # a wrong key must not migrate anything
     assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
-    assert fake_vault[token]["verifier"].startswith("scrypt$")
+    assert fake_vault[token]["cipher"] == vault.CIPHER_LABEL
+    assert fake_vault[token]["verifier"] is None
+    assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"  # second read uses the new format
+
+
+def test_legacy_scrypt_verifier_row_is_migrated(fake_vault):
+    token = _insert_legacy_row(fake_vault, "OLD ROW", "KEY", vault._verifier("OLD ROW"))
+    assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
+    assert fake_vault[token]["cipher"] == vault.CIPHER_LABEL
+    assert vault.unseal(token, "KEY")["plaintext"] == "OLD ROW"
+
+
+def test_legacy_row_without_verifier_is_never_migrated(fake_vault):
+    # Without a verifier a wrong key cannot be detected, so re-encrypting would store garbage.
+    token = _insert_legacy_row(fake_vault, "OLD ROW", "KEY", None)
+    vault.unseal(token, "KEY")
+    assert fake_vault[token]["cipher"] == "vigenere-keyed"
 
 
 def test_payload_locks_after_failed_attempts(fake_vault):
@@ -321,7 +392,15 @@ def test_lock_cooldown_is_configurable(monkeypatch):
 
 def test_malformed_key_does_not_burn_an_attempt(fake_vault):
     token = vault.seal("SECRET", "RIGHTKEY")["token"]
-    for bad in ("1234", "é" * 3, "K" * (vault.MAX_KEY_CHARS + 1)):
+    for bad in ("", "K" * (vault.MAX_KEY_CHARS + 1)):
+        with pytest.raises(ValueError):
+            vault.unseal(token, bad)
+    assert fake_vault[token]["failed_attempts"] == 0
+
+
+def test_legacy_row_rejects_keys_the_old_cipher_cannot_use_without_burning_an_attempt(fake_vault):
+    token = _insert_legacy_row(fake_vault, "SECRET", "RIGHTKEY", vault._verifier("SECRET"))
+    for bad in ("1234", "é" * 3):
         with pytest.raises(ValueError):
             vault.unseal(token, bad)
     assert fake_vault[token]["failed_attempts"] == 0
