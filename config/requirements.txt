@@ -2,7 +2,7 @@ matplotlib
 numpy
 requests
 beautifulsoup4
-spacy>=3.8.18
+spacy>=3.8.21
 nltk>=3.10.4
 pyyaml>=6.0.4
 openai>=3.63.0  # Optional: for OpenAI LLM integration
