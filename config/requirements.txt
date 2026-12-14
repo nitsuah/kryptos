@@ -12,7 +12,7 @@ torch>=2.15.0  # Optional: for LINGUIST neural models; also backs kryptos.rag em
 sentence-transformers>=6.3.0  # Embeddings for kryptos.rag turbovec index (also used for LINGUIST)
 turbovec  # Compressed vector index for kryptos.rag (RAG over artifacts/)
 fastapi>=0.167.0  # `kryptos serve` API
-opentelemetry-api<1.47  # 1.46 changed get_logger, which breaks fastapi 0.165 telemetry
+opentelemetry-api<1.47  # 1.46.0 changed get_logger (broke fastapi telemetry); 1.46.1 restored positional args
 uvicorn[standard]>=0.56.0  # ASGI server for `kryptos serve`
 psycopg2-binary>=2.9.13  # PostgreSQL driver for kryptos.db (DATABASE_URL / Neon storage)
 cryptography>=51.0.1  # AES-256-GCM for the kryptos.vault payloads
