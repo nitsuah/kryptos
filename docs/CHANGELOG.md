@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor: move LEDGER data literal from `hypothesis_ledger.py` into new module `hypothesis_ledger_data.py` to separate data from logic (#487).
+
 - CI: linked visual-docs screenshots to features in promo/spots.json (6 features: vigen-re-cipher, hypothesis-ledger, crib-constraint-engine-p21, modules, responsive). Visual-docs workflow fix, README update, and diagram/screenshot capture are in main via PR #470, #471, #472.
 
 - Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
