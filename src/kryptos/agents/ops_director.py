@@ -11,58 +11,18 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field  # noqa: F401
 from datetime import datetime
-from enum import Enum
 from pathlib import Path
 from typing import Any
 
+from kryptos.agents.ops_director_types import (  # noqa: F401
+    AgentInsight,
+    AttackProgress,
+    StrategicDecision,
+    StrategyAction,
+)
 from kryptos.paths import get_artifacts_root
-
-
-class StrategyAction(Enum):
-    CONTINUE = "continue"
-    BOOST = "boost"
-    REDUCE = "reduce"
-    PIVOT = "pivot"
-    STOP = "stop"
-    START_NEW = "start_new"
-    EMERGENCY_STOP = "emergency_stop"
-
-
-@dataclass
-class AttackProgress:
-    attack_type: str
-    attempts: int
-    best_score: float
-    time_elapsed_hours: float
-    cpu_allocation: float
-    improvement_rate: float
-    last_improvement: datetime
-    confidence_trend: list[float]
-
-
-@dataclass
-class AgentInsight:
-    agent_name: str
-    timestamp: datetime
-    category: str
-    description: str
-    confidence: float
-    actionable: bool
-    metadata: dict[str, Any] = field(default_factory=dict)
-
-
-@dataclass
-class StrategicDecision:
-    timestamp: datetime
-    action: StrategyAction
-    reasoning: str
-    affected_attacks: list[str]
-    resource_changes: dict[str, float]
-    success_criteria: str
-    review_in_hours: float
-    confidence: float
 
 
 class OpsStrategicDirector:
