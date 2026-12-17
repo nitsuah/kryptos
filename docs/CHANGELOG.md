@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor: move letter-statistics helpers (`index_of_coincidence`, `vowel_ratio`, `letter_coverage`, `letter_entropy`, `repeating_bigram_fraction`) from `k4/scoring.py` into `k4/scoring_stats.py`, re-exported from scoring (#488).
+
 - Refactor: move LEDGER data literal from `hypothesis_ledger.py` into new module `hypothesis_ledger_data.py` to separate data from logic (#487).
 
 - CI: linked visual-docs screenshots to features in promo/spots.json (6 features: vigen-re-cipher, hypothesis-ledger, crib-constraint-engine-p21, modules, responsive). Visual-docs workflow fix, README update, and diagram/screenshot capture are in main via PR #470, #471, #472.
