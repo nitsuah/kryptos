@@ -184,14 +184,6 @@ def _verifier_matches(plaintext: str, stored: str) -> bool:
     return hmac.compare_digest(_scrypt(plaintext, salt), expected)
 
 
-def _migrate_legacy_verifier(plaintext: str) -> str:
-    """Create a strong scrypt verifier for legacy payloads being migrated.
-
-    This replaces the weak truncated SHA256 verifier with a proper scrypt hash.
-    """
-    return _verifier(plaintext)
-
-
 def _require_db():
     if not vault_enabled():
         raise VaultUnavailable("DATABASE_URL is not configured; the vault is unavailable")
