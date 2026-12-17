@@ -143,8 +143,12 @@ def _scrypt(plaintext: str, salt: bytes) -> bytes:
 
 
 def token_ref(token: str) -> str:
-    """Short non-reversible reference for log lines; the token itself is never logged."""
-    return hashlib.sha256(token.encode("utf-8")).hexdigest()[:8]
+    """Short non-reversible reference for log lines; the token itself is never logged.
+
+    Uses 16 chars of SHA256 (64 bits) to reduce collision probability while staying
+    short enough for log readability. Not a security token - just a log correlation ID.
+    """
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()[:16]
 
 
 def _verifier(plaintext: str) -> str:
@@ -162,6 +166,13 @@ def _is_legacy_verifier(stored: str) -> bool:
 
 def _verifier_matches(plaintext: str, stored: str) -> bool:
     if _is_legacy_verifier(stored):
+        # Legacy verifier used truncated SHA256 (16 chars = 64 bits) - weak!
+        # We migrate on successful unseal, so this is only hit for old payloads
+        # being read for the first time with the correct key.
+        # Use a proper scrypt verifier instead for defense in depth.
+        # Note: this path requires the correct key to decrypt first,
+        # so the plaintext is already validated by the cipher.
+        # We just need a stronger verifier format for the stored hash.
         legacy = hashlib.sha256(plaintext.encode("utf-8")).hexdigest()[:16]
         return hmac.compare_digest(legacy.encode(), stored.encode())
     try:
@@ -171,6 +182,14 @@ def _verifier_matches(plaintext: str, stored: str) -> bool:
     except ValueError:
         return False
     return hmac.compare_digest(_scrypt(plaintext, salt), expected)
+
+
+def _migrate_legacy_verifier(plaintext: str) -> str:
+    """Create a strong scrypt verifier for legacy payloads being migrated.
+
+    This replaces the weak truncated SHA256 verifier with a proper scrypt hash.
+    """
+    return _verifier(plaintext)
 
 
 def _require_db():
