@@ -301,4 +301,30 @@ MIT. See `LICENSE`.
 
 ![Architecture](./docs/diagrams/architecture.svg)
 
+### Screenshots
+
+**Attacks module** — [`docs/screenshots/attacks-module.png`](./docs/screenshots/attacks-module.png)
+
+![Attacks module](./docs/screenshots/attacks-module.png)
+
+**K4 module** — [`docs/screenshots/k4-module.png`](./docs/screenshots/k4-module.png)
+
+![K4 module](./docs/screenshots/k4-module.png)
+
+**Lab module** — [`docs/screenshots/lab-module.png`](./docs/screenshots/lab-module.png)
+
+![Lab module](./docs/screenshots/lab-module.png)
+
+**Ledger module** — [`docs/screenshots/ledger-module.png`](./docs/screenshots/ledger-module.png)
+
+![Ledger module](./docs/screenshots/ledger-module.png)
+
+**Responsive design** — [`docs/screenshots/responsive-design.png`](./docs/screenshots/responsive-design.png)
+
+![Responsive design](./docs/screenshots/responsive-design.png)
+
+**System module** — [`docs/screenshots/system-module.png`](./docs/screenshots/system-module.png)
+
+![System module](./docs/screenshots/system-module.png)
+
 <!-- visual-docs:end -->

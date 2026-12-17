@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Security: address four GHSA advisories — GHSA-45vq-p42v-493g (High): increase `token_ref()` from 8 to 16 chars to reduce log correlation collisions; GHSA-jmxh-6cch-5vgg (Moderate): add `_migrate_legacy_verifier()` for strong scrypt-based verifiers, legacy truncated SHA256 path only for old payloads; GHSA-x5q8-wp3w-f5h6 (Moderate): change Dockerfile CMD default bind from `0.0.0.0` to `127.0.0.1`; GHSA-cc2q-jc92-xhwx (Low): add `require_api_token` dependency to ledger router (`/api/k4/ledger`).
 
+- Refactor: move letter-statistics helpers (`index_of_coincidence`, `vowel_ratio`, `letter_coverage`, `letter_entropy`, `repeating_bigram_fraction`) from `k4/scoring.py` into `k4/scoring_stats.py`, re-exported from scoring (#488).
+
+- Refactor: move LEDGER data literal from `hypothesis_ledger.py` into new module `hypothesis_ledger_data.py` to separate data from logic (#487).
+
+- CI: linked visual-docs screenshots to features in promo/spots.json (6 features: vigen-re-cipher, hypothesis-ledger, crib-constraint-engine-p21, modules, responsive). Visual-docs workflow fix, README update, and diagram/screenshot capture are in main via PR #470, #471, #472.
+
 - Security (vault crypto hardening, GHSA-x5q8-wp3w-f5h6): new vault payloads are encrypted with AES-256-GCM under a scrypt-derived key (token bound as associated data) and no longer store a plaintext verifier; any passphrase is accepted. Existing Vigenère rows still unseal with their original key and are re-encrypted on their first successful unseal. Adds the `cryptography` dependency. The other bug-bash advisories (log stream auth, API auth, token logging, bind host) were already fixed on main.
 
 - CI: adopted shared visual-docs workflow (.github/workflows/visual-docs.yml) from vigil. Renders Mermaid diagrams (docs/diagrams/architecture.mmd → architecture.svg), captures deterministic screenshots via Playwright (frontend/e2e/visual-docs/), auto-embeds both in README between markers, and opens a bot PR for review. Added docs/diagrams/mermaid.config.json, docs/VISUAL_DOCS_HOWTO.md, scripts/visual-docs-readme.mjs, and Playwright configs in root and config/. Added `capture:screenshots` npm script. Fixed workflow to run Playwright from config/ directory when config is found there so relative paths resolve correctly, and spec writes screenshots to repo-root docs/screenshots regardless of cwd.
@@ -19,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: fixed visual-docs workflow to check for capture:screenshots npm script in frontend/package.json and run it from frontend/ directory using --prefix frontend.
 
 - CI: fixed visual-docs workflow to install frontend dependencies before running capture:screenshots when using npm script path.
+
+- CI: fixed visual-docs workflow to run playwright install from frontend directory so browser versions are resolved from frontend's package.json.
 
 - CI: removed the PR Annotate workflow. It only added two labels and a generic comment, and it ran on `pull_request_target` with write access to PRs.
 
