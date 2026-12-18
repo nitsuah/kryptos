@@ -8,11 +8,12 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from kryptos.agents.ops_director import OpsStrategicDirector
 from kryptos.agents.ops_director_types import AgentInsight
 
 
 def demo_ops_director():
+    from kryptos.agents.ops_director import OpsStrategicDirector
+
     print("=" * 80)
     print("OPS v2.0 STRATEGIC DIRECTOR DEMO")
     print("=" * 80)
