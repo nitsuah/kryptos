@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor: move `demo_ops_director` function from `ops_director.py` into new module `ops_director_demo.py`, re-exported from `ops_director` (#503).
+
 - Security: address four GHSA advisories — GHSA-45vq-p42v-493g (High): increase `token_ref()` from 8 to 16 chars to reduce log correlation collisions; GHSA-jmxh-6cch-5vgg (Moderate): add `_migrate_legacy_verifier()` for strong scrypt-based verifiers, legacy truncated SHA256 path only for old payloads; GHSA-x5q8-wp3w-f5h6 (Moderate): change Dockerfile CMD default bind from `0.0.0.0` to `127.0.0.1`; GHSA-cc2q-jc92-xhwx (Low): add `require_api_token` dependency to ledger router (`/api/k4/ledger`).
 
 - Refactor: move letter-statistics helpers (`index_of_coincidence`, `vowel_ratio`, `letter_coverage`, `letter_entropy`, `repeating_bigram_fraction`) from `k4/scoring.py` into `k4/scoring_stats.py`, re-exported from scoring (#488).
