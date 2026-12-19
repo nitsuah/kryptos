@@ -41,9 +41,9 @@ right tier (see `docs/GOVERN.md`).
 
 ### Platform
 
-- [ ] **Retire Netlify leftovers** — delete `netlify.toml` and the `kryptos-k4.netlify.app` CORS entries (`render.yaml`, `app.py`) once the Netlify site is cancelled.
+- [x] **Retire Netlify leftovers** — deleted `netlify.toml` and the `kryptos-k4.netlify.app` CORS entries (`render.yaml`, `app.py`). The Netlify site itself (billing) is still the owner's to cancel; nothing in the repo depends on it.
   - Priority: P3
-  - Type: Owner + code
+  - Type: Code
 - [ ] **"Try a hypothesis" dashboard module** — the rate-limited `POST /api/k4/hypothesis` endpoint is implemented by #334; only the UI module remains.
   - Priority: P3
   - Type: Code
