@@ -15,7 +15,7 @@ services:
       - key: HF_HOME
         value: /tmp/hf_cache
       - key: KRYPTOS_CORS_ORIGINS
-        value: https://kryptos.nitsuah.io,https://kryptos-k4.pages.dev,https://kryptos-k4.netlify.app
+        value: https://kryptos.nitsuah.io,https://kryptos-k4.pages.dev
       # Optional: set DATABASE_URL to a Neon/Postgres connection string to enable
       # the dashboard DB features. Leave unset for db_enabled:false (graceful).
       # - key: DATABASE_URL
