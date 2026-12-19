@@ -13,8 +13,8 @@ from kryptos.agents.ops_director import (
     OpsStrategicDirector,
     StrategicDecision,
     StrategyAction,
-    demo_ops_director,
 )
+from kryptos.agents.ops_director_demo import demo_ops_director
 from kryptos.analysis.strategic_coverage import (
     CoverageTrend,
     SaturationAnalysis,
