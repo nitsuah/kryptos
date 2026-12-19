@@ -1,5 +1,7 @@
 # K4 candidate submission policy
 
+> 🧭 [kryptos](../README.md) · [Index](./INDEX.md) · [Features](./FEATURES.md) · [Roadmap](./ROADMAP.md) · [Tasks](./TASKS.md) · [Changelog](./CHANGELOG.md) · [Metrics](./METRICS.md) <!-- nav -->
+
 > **Status: DRAFT, awaiting owner approval.** Until the owner approves this file (a comment on #332 or a
 > merge that removes this banner), the gate stays closed: no automatic submission, and no agent submits
 > a guess to Paradigm's checker.
