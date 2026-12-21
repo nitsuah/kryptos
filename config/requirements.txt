@@ -8,7 +8,7 @@ pyyaml>=6.0.4
 openai>=3.73.0  # Optional: for OpenAI LLM integration
 transformers>=5.27.0  # Optional: for LINGUIST neural validation
 anthropic>=2.22.0  # Optional: Anthropic SDK v2 messages API integration
-torch>=2.15.0  # Optional: for LINGUIST neural models; also backs kryptos.rag embeddings
+torch>=2.16.0  # Optional: for LINGUIST neural models; also backs kryptos.rag embeddings
 sentence-transformers>=6.3.0  # Embeddings for kryptos.rag turbovec index (also used for LINGUIST)
 turbovec  # Compressed vector index for kryptos.rag (RAG over artifacts/)
 fastapi>=0.167.0  # `kryptos serve` API
