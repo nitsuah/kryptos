@@ -230,7 +230,7 @@ jobs:
             exit 1
           fi
       - name: Open or update PR
-        uses: peter-evans/create-pull-request@b7e12f4cd17744801df77793f3a957539f56fe2c
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
         with:
           branch: bot/visual-docs
           delete-branch: true
