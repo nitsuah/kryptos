@@ -7,20 +7,23 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
+from kryptos.api.security import require_api_token
 from kryptos.k4.hypothesis_ledger import TIERS, ledger, ledger_summary
 
 
 def create_ledger_router() -> APIRouter:
     """Build the ``/api/k4/ledger`` router."""
-    router = APIRouter(prefix="/api/k4/ledger", tags=["k4-ledger"])
+    router = APIRouter(prefix="/api/k4/ledger", tags=["k4-ledger"], dependencies=[Depends(require_api_token)])
 
     @router.get("")
     def get_ledger(
-        tier: str | None = Query(None, description="eliminated | statistical | sampled_null | open"),
+        tier: Literal["eliminated", "statistical", "sampled_null", "open"] | None = Query(
+            None, description="eliminated | statistical | sampled_null | open"
+        ),
     ) -> dict[str, Any]:
         """Return the full ledger summary, or one tier's entries when ``tier`` is given (422 if unknown)."""
         if tier is None:

@@ -41,14 +41,14 @@ right tier (see `docs/GOVERN.md`).
 
 ### Platform
 
-- [ ] **Retire Netlify leftovers** — delete `netlify.toml` and the `kryptos-k4.netlify.app` CORS entries (`render.yaml`, `app.py`) once the Netlify site is cancelled.
+- [x] **Retire Netlify leftovers** — deleted `netlify.toml` and the `kryptos-k4.netlify.app` CORS entries (`render.yaml`, `app.py`). The Netlify site itself (billing) is still the owner's to cancel; nothing in the repo depends on it.
   - Priority: P3
-  - Type: Owner + code
+  - Type: Code
 - [ ] **"Try a hypothesis" dashboard module** — the rate-limited `POST /api/k4/hypothesis` endpoint is implemented by #334; only the UI module remains.
   - Priority: P3
   - Type: Code
 - [ ] **Candidate submission gate** — before any $1 Paradigm guess, run every crib and ledger check and require the candidate to reproduce from its stated method. Also needs a written policy from the owner.
-  - Done: length, crib and reproduction checks (#346). Remaining: ledger checks and the owner policy.
+  - Done: length, crib and reproduction checks (#346); policy drafted in `docs/SUBMISSION_POLICY.md`. Remaining: owner approval of the policy, and the ledger checks.
   - Priority: P3
   - Type: Code + policy
 - [ ] **Re-score stored candidates** — anything in `candidates` ranked before 2026-09-28 used the placeholder n-gram tables.

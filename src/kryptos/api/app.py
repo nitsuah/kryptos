@@ -159,11 +159,11 @@ def create_app(index: ArtifactIndex | None = None) -> FastAPI:
 
     # CORS: allow the Cloudflare Pages–hosted SPA to call this backend cross-origin.
     # Configure via KRYPTOS_CORS_ORIGINS (comma-separated); defaults to the
-    # production custom domain, Pages preview host, and legacy Netlify origin.
+    # production custom domain and the Pages preview host.
     # "*" disables origin checks (dev only).
     cors_origins = os.environ.get(
         "KRYPTOS_CORS_ORIGINS",
-        "https://kryptos.nitsuah.io,https://kryptos-k4.pages.dev,https://kryptos-k4.netlify.app",
+        "https://kryptos.nitsuah.io,https://kryptos-k4.pages.dev",
     )
     app.add_middleware(
         CORSMiddleware,

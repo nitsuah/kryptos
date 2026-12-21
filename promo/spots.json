@@ -8,7 +8,9 @@
       "id": "vigen-re-cipher",
       "title": "Vigenère Cipher",
       "category": "Cipher Implementations",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/k4-module.png"
+      ],
       "spots": []
     },
     {
@@ -254,7 +256,9 @@
       "id": "crib-constraint-engine-p21",
       "title": "Crib-Constraint Engine (P21)",
       "category": "Specialized K4 Modules",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/attacks-module.png"
+      ],
       "spots": []
     },
     {
@@ -285,7 +289,9 @@
       "id": "hypothesis-ledger",
       "title": "Hypothesis Ledger",
       "category": "Specialized K4 Modules",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/ledger-module.png"
+      ],
       "spots": []
     },
     {
@@ -516,14 +522,22 @@
       "id": "modules",
       "title": "Modules",
       "category": "React SPA (single page, Ghost in the Shell style)",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/k4-module.png",
+        "docs/screenshots/ledger-module.png",
+        "docs/screenshots/attacks-module.png",
+        "docs/screenshots/lab-module.png",
+        "docs/screenshots/system-module.png"
+      ],
       "spots": []
     },
     {
       "id": "responsive",
       "title": "Responsive",
       "category": "React SPA (single page, Ghost in the Shell style)",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/responsive-design.png"
+      ],
       "spots": []
     },
     {

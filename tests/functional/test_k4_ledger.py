@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from kryptos.api.app import create_app
 from kryptos.k4.hypothesis_ledger import LEDGER, TIERS
+from kryptos.k4.hypothesis_ledger_data import LEDGER as DATA_LEDGER
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -100,3 +101,9 @@ def test_keyed_columnar_frontier_is_registered_as_sampled_null():
     assert entry["tier"] == "sampled_null"
     assert entry["test"] == "tests/functional/test_k4_keyed_columnar_frontier.py"
     assert "widths 15–26" in entry["scope"]
+
+
+def test_ledger_data_module_exports_same_object():
+    """LEDGER from hypothesis_ledger_data is the same object re-exported by hypothesis_ledger."""
+    assert DATA_LEDGER is LEDGER
+    assert len(DATA_LEDGER) == 46  # count before the move
