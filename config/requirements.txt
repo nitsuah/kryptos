@@ -4,7 +4,7 @@ requests
 beautifulsoup4
 spacy>=3.8.21
 nltk>=3.10.4
-pyyaml>=6.0.4
+pyyaml>=6.0.5
 openai>=3.73.0  # Optional: for OpenAI LLM integration
 transformers>=5.27.1  # Optional: for LINGUIST neural validation
 anthropic>=2.22.0  # Optional: Anthropic SDK v2 messages API integration
