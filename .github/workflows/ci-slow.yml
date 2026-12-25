@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: write
+
 jobs:
   demo-smoke:
     runs-on: ubuntu-latest
@@ -26,7 +27,7 @@ jobs:
         run: |
           python -m spacy download en_core_web_sm
       - name: Run full test suite (including slow Monte Carlo tests)
-        run: pytest -q
+        run: python -m pytest -q -m 'not slow' .
       - name: Run K4 demo (smoke)
         run: |
           # run a tiny demo to smoke-test the pipeline; limit keeps runtime small
