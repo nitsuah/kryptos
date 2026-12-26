@@ -10,6 +10,7 @@ def test_checked_rows_have_excerpts():
     text = DOC.read_text(encoding="utf-8")
     checked = set(re.findall(r"^\| (\d+) \|.*\| Checked \|", text, re.MULTILINE))
     section = text.split("## Primary-source checks", 1)[1].split("## Sources", 1)[0]
+
     excerpts = set(re.findall(r'^- Row (\d+): ".+"$', section, re.MULTILINE))
 
     assert checked

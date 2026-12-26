@@ -5,7 +5,7 @@
 **Last Updated:** 2026-09-28
 **Purpose:** One cited list of what Jim Sanborn (and Ed Scheidt) have said publicly about K4, so hypotheses start from the record instead of paraphrase. `SANBORN.md` is the research checklist; this is the evidence it points to.
 
-**Sourcing note.** Compiled 2026-09-28 from web-search results. Direct page fetches from these news sites were blocked in the environment used, so each entry records where it was reported rather than a page quote checked in full. The tiers are **Quote** (verbatim wording, reported by the cited outlet) and **Reported** (paraphrase of what he said). Upgrade an entry to "checked" only after reading the primary page. **Checked** rows were read on the cited page; see "Primary-source checks".
+**Sourcing note.** Compiled 2026-12-26 from web-search results. Direct page fetches from these news sites were blocked in the environment used, so each entry records where it was reported rather than a page quote checked in full. The tiers are **Quote** (verbatim wording, reported by the cited outlet) and **Reported** (paraphrase of what he said). Upgrade an entry to "checked" only after reading the primary page. **Checked** rows were read on the cited page; see "Primary-source checks". **Checked** rows were read on the cited page.
 
 ---
 
