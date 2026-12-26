@@ -91,6 +91,15 @@ def test_executed_sql_is_read_only(monkeypatch, capsys):
         assert keyword not in sql
 
 
+def test_query_counts_per_cipher_and_filters_on_expiry(monkeypatch, capsys):
+    executed = _fake_db(monkeypatch, _ROWS)
+    cli_main(["vault-legacy-report"])
+    capsys.readouterr()
+    assert "COUNT(*) FILTER (WHERE expires_at IS NULL)" in executed[0]
+    assert "MIN(sealed_at)" in executed[0]
+    assert "GROUP BY cipher" in executed[0]
+
+
 def test_output_contains_no_ciphertext(monkeypatch, capsys):
     # The fake table carries a ciphertext sentinel; the report query must never select it.
     rows = [("aes-gcm-v1", 1, 1, None)]
