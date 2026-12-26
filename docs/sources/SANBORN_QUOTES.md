@@ -13,8 +13,8 @@
 
 | # | Statement | Tier | Where reported | What it implies for this repo |
 |---|-----------|------|----------------|-------------------------------|
-| 1 | "Who says it is even a math solution?" | Checked | Wikipedia "Kryptos"; PBS NOVA Q&A | Don't assume a purely algebraic cipher. Masking or physical steps are on the table. |
-| 2 | "I was fortunate not to understand mathematics, probably in my ability to make the code." | Checked | Wikipedia "Kryptos" / PBS NOVA | The method is hand-executable by a non-mathematician. |
+| 1 | "Who says it is even a math solution?" | Checked | Scientific American (checked); Wikipedia "Kryptos" | Don't assume a purely algebraic cipher. Masking or physical steps are on the table. |
+| 2 | "I was fortunate not to understand mathematics, probably in my ability to make the code." | Checked | Scientific American (checked); Wikipedia "Kryptos" | The method is hand-executable by a non-mathematician. |
 | 3 | Scheidt and Sanborn worked for months in 1989 and settled on "old-school, artisanal" cryptography; in K4, Scheidt deliberately masked the advantage of frequency analysis. | Reported | Wired (2005), as summarised in search results | Consistent with K4's near-random IC (0.0361). Also a reason to test with error tolerance (`crib_constraints.tolerance_study`). |
 | 4 | Sanborn used "five or six techniques" across the sculpture. | Quote | Wired, 2005 (already cited in `K4_ACTIVE_RESEARCH.md`) | Multi-layer, but K1–K3 used one or two each. |
 | 5 | Both Sanborn and Scheidt have referred to masking in K4 more than once. | Reported | kryptosfan.wordpress.com summaries; Wikipedia | See the `nulls_between_cribs` ledger entry and the open masking items. |
@@ -37,7 +37,7 @@ Positions above are 1-indexed as published; the repo uses 0-indexed (`keystream_
 | # | Statement | Tier | Where reported |
 |---|-----------|------|----------------|
 | 12 | Two events shaped the plaintext he wrote in 1988: his second trip to Egypt (late 1986) and the fall of the Berlin Wall. | Reported | Open letter to the Kryptos community; Scientific American "final clues" |
-| 13 | The codes are about "delivering a message". | Checked | Scientific American; Wikipedia |
+| 13 | The codes are about "delivering a message". | Checked | Scientific American (checked); Wikipedia |
 | 14 | Asked whether you must be on CIA grounds to solve it: "No." He added that the text refers to something he did at the agency and a location on the grounds, which you would find after deciphering. | Quote + reported | NPR interview transcript; cryptography mailing-list archive |
 
 ## On the 2025 archive find
