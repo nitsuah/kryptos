@@ -89,6 +89,7 @@ def test_executed_sql_is_read_only(monkeypatch, capsys):
     assert sql.startswith("SELECT ")
     for keyword in ("UPDATE", "DELETE", "INSERT"):
         assert keyword not in sql
+        assert "COUNT(*) FILTER (WHERE expires_at IS NULL)" in sql
 
 
 def test_output_contains_no_ciphertext(monkeypatch, capsys):
