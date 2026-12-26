@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Feature: add read-only `vault-legacy-report` CLI command that prints per-cipher vault row counts, rows with no expiry, and the oldest `sealed_at` (#511).
+
 - Chore: retire Netlify leftovers; delete `netlify.toml` and drop the `kryptos-k4.netlify.app` origin from the default CORS list (`app.py`, `render.yaml`). The frontend is on Cloudflare Pages.
 
 - Docs: add a draft K4 candidate submission policy (`docs/SUBMISSION_POLICY.md`) for owner approval.

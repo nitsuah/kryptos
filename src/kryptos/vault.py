@@ -268,6 +268,30 @@ def peek(token: str) -> dict[str, Any]:
     }
 
 
+def legacy_report() -> list[dict[str, Any]]:
+    """Read-only: row counts per cipher label. Never returns tokens, ciphertext or verifiers.
+
+    Raises :class:`VaultUnavailable` if no database is configured.
+    """
+    get_conn = _require_db()
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT cipher, COUNT(*), COUNT(*) FILTER (WHERE expires_at IS NULL), MIN(sealed_at)"
+                " FROM vault_payloads GROUP BY cipher ORDER BY cipher"
+            )
+            rows = cur.fetchall()
+    return [
+        {
+            "cipher": r[0],
+            "rows": r[1],
+            "no_expiry": r[2],
+            "oldest_sealed_at": r[3].isoformat() if r[3] else None,
+        }
+        for r in rows
+    ]
+
+
 def unseal(token: str, key: str) -> dict[str, Any]:
     """Decrypt a payload with ``key`` and consume one read.
 

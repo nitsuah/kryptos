@@ -21,6 +21,8 @@ from kryptos.sections import SECTIONS
 from kryptos.spy import extract as spy_module_extract
 from kryptos.tuning import spy_eval
 
+from .vault_legacy_report import cmd_vault_legacy_report
+
 
 def _print_sections(logger: logging.Logger, emit_log: bool = True, emit_print: bool = True) -> None:
     for name in SECTIONS:
@@ -317,6 +319,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_db_init = sub.add_parser("db-init", help="Create kryptos Postgres/Neon tables (requires DATABASE_URL)")
     sp_db_init.set_defaults(func=cmd_db_init)
+
+    sp_vault_legacy = sub.add_parser(
+        "vault-legacy-report", help="Read-only per-cipher vault row counts (needs DATABASE_URL)"
+    )
+    sp_vault_legacy.set_defaults(func=cmd_vault_legacy_report)
 
     sp_benchmark = sub.add_parser("benchmark", help="Run K4 attack-sweep benchmarks (writes results.json/csv)")
     sp_benchmark.add_argument("--cases", type=str, default="", help="Comma-separated case names (default: all)")
