@@ -5,7 +5,7 @@
 **Last Updated:** 2026-09-28
 **Purpose:** One cited list of what Jim Sanborn (and Ed Scheidt) have said publicly about K4, so hypotheses start from the record instead of paraphrase. `SANBORN.md` is the research checklist; this is the evidence it points to.
 
-**Sourcing note.** Compiled 2026-09-28 from web-search results. Direct page fetches from these news sites were blocked in the environment used, so each entry records where it was reported rather than a page quote checked in full. The tiers are **Quote** (verbatim wording, reported by the cited outlet) and **Reported** (paraphrase of what he said). Upgrade an entry to "checked" only after reading the primary page. **Checked** rows were read on the cited page; see "Primary-source checks".
+**Sourcing note.** Compiled 2026-09-28 from web-search results. Direct page fetches from these news sites were blocked in the environment used, so each entry records where it was reported rather than a page quote checked in full. The tiers are **Quote** (verbatim wording, reported by the cited outlet) and **Reported** (paraphrase of what he said). Upgrade an entry to "checked" only after reading the primary page. **Checked** rows were read on the cited page; see "Primary-source checks". **Checked** rows were read on the cited page; see "Primary-source checks".
 
 ---
 
@@ -13,8 +13,8 @@
 
 | # | Statement | Tier | Where reported | What it implies for this repo |
 |---|-----------|------|----------------|-------------------------------|
-| 1 | "Who says it is even a math solution?" | Checked | Wikipedia "Kryptos"; PBS NOVA Q&A | Don't assume a purely algebraic cipher. Masking or physical steps are on the table. |
-| 2 | "I was fortunate not to understand mathematics, probably in my ability to make the code." | Checked | Wikipedia "Kryptos" / PBS NOVA | The method is hand-executable by a non-mathematician. |
+| 1 | "Who says it is even a math solution?" | Checked | Scientific American; Wikipedia "Kryptos"; PBS NOVA Q&A | Don't assume a purely algebraic cipher. Masking or physical steps are on the table. |
+| 2 | "I was fortunate not to understand mathematics, probably in my ability to make the code." | Checked | Scientific American; Wikipedia "Kryptos" / PBS NOVA | The method is hand-executable by a non-mathematician. |
 | 3 | Scheidt and Sanborn worked for months in 1989 and settled on "old-school, artisanal" cryptography; in K4, Scheidt deliberately masked the advantage of frequency analysis. | Reported | Wired (2005), as summarised in search results | Consistent with K4's near-random IC (0.0361). Also a reason to test with error tolerance (`crib_constraints.tolerance_study`). |
 | 4 | Sanborn used "five or six techniques" across the sculpture. | Quote | Wired, 2005 (already cited in `K4_ACTIVE_RESEARCH.md`) | Multi-layer, but K1–K3 used one or two each. |
 | 5 | Both Sanborn and Scheidt have referred to masking in K4 more than once. | Reported | kryptosfan.wordpress.com summaries; Wikipedia | See the `nulls_between_cribs` ledger entry and the open masking items. |
@@ -71,6 +71,24 @@ Not upgraded:
 
 ---
 
+## Primary-source checks
+
+Pages fetched and read on 2026-12-26. Excerpts are verbatim from the page text.
+
+[Scientific American, final clues](https://www.scientificamerican.com/article/cia-kryptos-puzzle-creator-releases-final-clues/) (Dan Vergano, published 2025-11-12):
+
+- Row 1: "Who says it is even a math solution?"
+- Row 2: "I was fortunate not to understand mathematics, probably in my ability to make the code."
+- Row 13: "delivering a message"
+
+Not upgraded:
+
+- Row 12: the same page reports the Egypt trip and the Berlin Wall, but the open letter itself has not been read.
+- Row 14: the NPR transcript returned HTTP 403. The [PBS NOVA Q&A](https://www.pbs.org/wgbh/nova/article/sanborn-puzzle/) asks a related question (whether people without access to the CIA grounds have enough information) and Sanborn answers "Yes."
+- Smithsonian Magazine (NORTHEAST clue) returned HTTP 403.
+- The math-solution and mathematics wording of rows 1 and 2 was not found in the PBS NOVA Q&A text.
+
+---
 ## Sources
 
 - [Wikipedia: Kryptos](https://en.wikipedia.org/wiki/Kryptos)
