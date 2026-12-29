@@ -59,6 +59,7 @@ This is the traversal map for humans and AI agents.
 - [docs/sources/SANBORN.md](sources/SANBORN.md) - Sanborn research checklist and artist-clue strategy
 - [docs/sources/SANBORN_QUOTES.md](sources/SANBORN_QUOTES.md) - Sanborn's public statements on K4, with citations and a confidence tier for each
 - [docs/sources/CLOCK.md](sources/CLOCK.md) - World Clock / Berlin Clock geographic and cryptographic interpretation
+- [docs/sources/WELTZEITUHR_PRE1997.md](sources/WELTZEITUHR_PRE1997.md) - Photo evidence for the World Clock's city names before the 1997 renovation
 
 > **DB-backed sources** (query via `source_chunks`, `sanborn_timeline`, `discovered_cribs` tables):
 > Smithsonian 2009 oral history transcript, Sanborn public statement timeline, crib candidates with provenance.
