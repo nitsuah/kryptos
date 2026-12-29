@@ -1,0 +1,128 @@
+/* ---------- fixed-height module layouts ---------- */
+
+.fit {
+  height: 100%;
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--pane);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px 3px 10px 3px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.pane > h3,
+.form-block > h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.pane > h3::after,
+.form-block > h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.pane > h3 .link-button {
+  order: 2;
+}
+
+.rows,
+.scroll-y {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* K4 overview */
+.ov-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "cipher cipher clock"
+    "ledger open clock";
+}
+
+.ov-cipher { grid-area: cipher; overflow: hidden; }
+.ov-ledger { grid-area: ledger; }
+.ov-open { grid-area: open; }
+.ov-clock { grid-area: clock; overflow: hidden; }
+
+/* ledger */
+.ledger-layout {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.ledger-list { overflow: hidden; }
+
+/* attacks */
+.attacks-layout {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "list detail"
+    "list jobs";
+}
+
+.attacks-list { grid-area: list; overflow: hidden; }
+.attacks-detail { grid-area: detail; }
+.attacks-jobs { grid-area: jobs; overflow: hidden; }
+
+/* lab */
+.lab-layout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+/* system */
+.system-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "conn log"
+    "runs pivot";
+}
+
+.sys-conn { grid-area: conn; overflow: hidden; }
+.sys-log { grid-area: log; overflow: hidden; }
+.sys-runs { grid-area: runs; overflow: hidden; }
+.sys-pivot { grid-area: pivot; overflow: hidden; }
+
+.pivot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  flex: 1;
+}
+

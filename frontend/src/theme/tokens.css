@@ -1,0 +1,137 @@
+/*
+ * KRYPTOS dashboard — Ghost in the Shell interface style.
+ * Pale paper, lavender linework, black barcodes, orange labels, a green
+ * ONLINE arc and yellow/black CAUTION tags. Content sits on white "screens"
+ * framed in lavender (dark chassis: near-black screens). The app is one
+ * fixed-height page: panels scroll inside themselves when a list is long,
+ * the page never does. Design notes: docs/reference/DASHBOARD.md.
+ */
+
+:root {
+  /* chassis */
+  --paper: #f5f3fb;
+  --paper-2: #ece8f8;
+  --line: #ad9de4;
+  --line-soft: #dcd3f5;
+  --ink: #16151c;
+  --ink-muted: #5c5874;
+  --orange: #c96f00;
+  --online: #1f9d4b;
+  --offline: #cc3434;
+  --caution: #f2c200;
+  --caution-ink: #111;
+  --shadow: 0 18px 50px rgba(64, 44, 130, 0.14);
+
+  /* screens */
+  --screen: #fdfcff;
+  --pane: #ffffff;
+  --text: #16151c;
+  --text-muted: #625e7a;
+  --accent: #1c8f45;
+  --highlight: #5b41c9;
+  --warning: #b86500;
+  --danger: #c42f2f;
+  --border: #e3dcf6;
+  --border-strong: #c9bdf0;
+  --bg: #ffffff;
+  --hover: #f3effd;
+  --selected: #ebe4ff;
+
+  /* tier and crib colours */
+  --t-eliminated: #1c8f45;
+  --t-statistical: #1f78bd;
+  --t-sampled: #b86500;
+  --t-open: #c93a6c;
+  --c-a: #1c8f45;
+  --c-b: #5b41c9;
+  --c-c: #b86500;
+  --c-d: #c93a3a;
+
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 5px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d0c12;
+    --paper-2: #16141f;
+    --line: #6353a6;
+    --line-soft: #2a2544;
+    --ink: #ebe8f6;
+    --ink-muted: #9f9aba;
+    --orange: #ff9d2e;
+    --online: #3ed27a;
+    --offline: #ff5b5b;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    --screen: #121019;
+    --pane: #17151f;
+    --text: #ebe8f6;
+    --text-muted: #a39fbd;
+    --accent: #3ed27a;
+    --highlight: #b8a8ff;
+    --warning: #ffae42;
+    --danger: #ff6b6b;
+    --border: #2c2745;
+    --border-strong: #463c72;
+    --bg: #0f0d15;
+    --hover: #1f1c2b;
+    --selected: #2a2440;
+    --t-eliminated: #3ed27a;
+    --t-statistical: #6cc6ff;
+    --t-sampled: #ffae42;
+    --t-open: #ff7fa8;
+    --c-a: #3ed27a;
+    --c-b: #b8a8ff;
+    --c-c: #ffae42;
+    --c-d: #ff8a7a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0d0c12;
+  --paper-2: #16141f;
+  --line: #6353a6;
+  --line-soft: #2a2544;
+  --ink: #ebe8f6;
+  --ink-muted: #9f9aba;
+  --orange: #ff9d2e;
+  --online: #3ed27a;
+  --offline: #ff5b5b;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --screen: #121019;
+  --pane: #17151f;
+  --text: #ebe8f6;
+  --text-muted: #a39fbd;
+  --accent: #3ed27a;
+  --highlight: #b8a8ff;
+  --warning: #ffae42;
+  --danger: #ff6b6b;
+  --border: #2c2745;
+  --border-strong: #463c72;
+  --bg: #0f0d15;
+  --hover: #1f1c2b;
+  --selected: #2a2440;
+  --t-eliminated: #3ed27a;
+  --t-statistical: #6cc6ff;
+  --t-sampled: #ffae42;
+  --t-open: #ff7fa8;
+  --c-a: #3ed27a;
+  --c-b: #b8a8ff;
+  --c-c: #ffae42;
+  --c-d: #ff8a7a;
+  color-scheme: dark;
+}
+
+.tier-eliminated { --tier: var(--t-eliminated); }
+.tier-statistical { --tier: var(--t-statistical); }
+.tier-sampled_null { --tier: var(--t-sampled); }
+.tier-open { --tier: var(--t-open); }
+.tone-a { --tone: var(--c-a); }
+.tone-b { --tone: var(--c-b); }
+.tone-c { --tone: var(--c-c); }
+.tone-d { --tone: var(--c-d); }
+
