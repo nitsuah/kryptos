@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Docs: add a draft K4 candidate submission policy (`docs/SUBMISSION_POLICY.md`) for owner approval.
 
+- Docs: read more of the sources behind `docs/sources/SANBORN_QUOTES.md`; rows 6, 7, 11, 12, 18 and 19 are now Checked with verbatim excerpts, and pages that do not support an upgrade or could not be read are listed (#383).
+
 - Refactor: move `demo_ops_director` function from `ops_director.py` into new module `ops_director_demo.py`, re-exported from `ops_director` (#503).
 
 - Security: address four GHSA advisories — GHSA-45vq-p42v-493g (High): increase `token_ref()` from 8 to 16 chars to reduce log correlation collisions; GHSA-jmxh-6cch-5vgg (Moderate): add `_migrate_legacy_verifier()` for strong scrypt-based verifiers, legacy truncated SHA256 path only for old payloads; GHSA-x5q8-wp3w-f5h6 (Moderate): change Dockerfile CMD default bind from `0.0.0.0` to `127.0.0.1`; GHSA-cc2q-jc92-xhwx (Low): add `require_api_token` dependency to ledger router (`/api/k4/ledger`).
