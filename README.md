@@ -309,6 +309,10 @@ MIT. See `LICENSE`.
 
 ![Attacks module](./docs/screenshots/attacks-module.png)
 
+**K4 grid** — [`docs/screenshots/k4-grid.png`](./docs/screenshots/k4-grid.png)
+
+![K4 grid](./docs/screenshots/k4-grid.png)
+
 **K4 module** — [`docs/screenshots/k4-module.png`](./docs/screenshots/k4-module.png)
 
 ![K4 module](./docs/screenshots/k4-module.png)
