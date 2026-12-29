@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Docs: add a K4 grid hero to the README, re-shoot the share image with no clipped panels, and stop the first-visit dialog covering the README screenshots (#360).
 
+- Fix: K4 grid cells no longer print the position number over the letter; plaintext and position now sit in a strip above the cipher letter.
+
 - Chore: retire Netlify leftovers; delete `netlify.toml` and drop the `kryptos-k4.netlify.app` origin from the default CORS list (`app.py`, `render.yaml`). The frontend is on Cloudflare Pages.
 
 - Docs: add a draft K4 candidate submission policy (`docs/SUBMISSION_POLICY.md`) for owner approval.
