@@ -2,19 +2,29 @@
 
 from __future__ import annotations
 
-import json
-import math
 import os
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from functools import lru_cache
-from pathlib import Path
 
+from kryptos.k4.scoring_loaders import (  # noqa: F401
+    _FALLBACK_LETTER_FREQ,
+    _FALLBACK_WORDS,
+    _dictionary_words,
+    _load_config_cribs,
+    _load_letter_freq,
+    _load_ngrams,
+    _load_wordlist,
+    _ngram_floor,
+    load_cribs_from_file,
+)
 from kryptos.k4.scoring_stats import (  # noqa: F401
+    bigram_gap_variance,
     index_of_coincidence,
     letter_coverage,
     letter_entropy,
     repeating_bigram_fraction,
+    trigram_entropy,
     vowel_ratio,
 )
 from kryptos.paths import get_repo_root
@@ -23,68 +33,6 @@ ROOT_DIR = str(get_repo_root())
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 NGRAMS_DIR = os.path.join(DATA_DIR, "ngrams")
 CONFIG_PATH = os.path.join(ROOT_DIR, "config", "config.json")
-
-
-def _load_letter_freq(path: str) -> dict[str, float]:
-    freq: dict[str, float] = {}
-    try:
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
-                parts = line.split("\t")
-                if len(parts) != 2:
-                    continue
-                letter, val = parts
-                if len(letter) == 1 and letter.isalpha():
-                    freq[letter.upper()] = float(val)
-    except FileNotFoundError:
-        pass
-    return freq
-
-
-def _load_ngrams(path: str) -> dict[str, float]:
-    grams: dict[str, float] = {}
-    try:
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
-                parts = line.split("\t")
-                if len(parts) != 2:
-                    continue
-                gram, val = parts
-                gram = gram.upper()
-                if gram.isalpha():
-                    grams[gram] = float(val)
-    except FileNotFoundError:
-        return {}
-    return grams
-
-
-def _load_config_cribs(path: str) -> list[str]:
-    try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-            cribs = data.get("cribs", [])
-            return [c.upper() for c in cribs if isinstance(c, str)]
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
-
-
-def _load_wordlist(path: str) -> set[str]:
-    words: set[str] = set()
-    try:
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                w = line.strip().upper()
-                if len(w) >= 3 and w.isalpha():
-                    words.add(w)
-    except FileNotFoundError:
-        pass
-    return words
 
 
 LETTER_FREQ: dict[str, float] = _load_letter_freq(os.path.join(NGRAMS_DIR, "letter_freq.tsv"))
@@ -104,71 +52,7 @@ _promoted_cribs_cache: dict[str, tuple[float, set[str]]] = {}
 BERLIN_CLOCK_TERMS = {"BERLIN", "CLOCK"}
 
 if not LETTER_FREQ:
-    LETTER_FREQ = {
-        "E": 12.702,
-        "T": 9.056,
-        "A": 8.167,
-        "O": 7.507,
-        "N": 6.749,
-        "I": 6.966,
-        "S": 6.327,
-        "R": 5.987,
-        "H": 6.094,
-        "L": 4.025,
-        "D": 4.253,
-        "C": 2.782,
-        "U": 2.758,
-        "M": 2.406,
-        "F": 2.228,
-        "Y": 1.974,
-        "W": 2.360,
-        "G": 2.015,
-        "P": 1.929,
-        "B": 1.492,
-        "V": 0.978,
-        "K": 0.772,
-        "X": 0.150,
-        "J": 0.153,
-        "Q": 0.095,
-        "Z": 0.074,
-    }
-
-_FALLBACK_WORDS: set[str] = {
-    "THE",
-    "AND",
-    "YOU",
-    "THAT",
-    "FOR",
-    "WITH",
-    "HAVE",
-    "THIS",
-    "FROM",
-    "CLOCK",
-    "BERLIN",
-    "TIME",
-    "CODE",
-    "DATA",
-    "NEXT",
-    "OVER",
-    "PART",
-    "TEXT",
-}
-
-
-def _dictionary_words(min_len: int = 4) -> set[str]:
-    """English words of ``min_len``+ letters from the MIT ``english-words`` package, if installed.
-
-    ``data/wordlist.txt`` has never existed in this repo, so until 2026-09-28 ``WORDLIST``
-    was only the 18 fallback words above. Calibrated on K1-K3 plaintext against
-    frequency-matched random text (97-letter windows): English/random separation of
-    ``wordlist_hit_rate`` is 1.55 with the 18 words, 1.85 with all 3+ letter words
-    (too many obscure 3-letter words hit random text) and 1.91 with 4+ letter words.
-    """
-    try:
-        from english_words import get_english_words_set
-    except ImportError:
-        return set()
-    return {w.upper() for w in get_english_words_set(["web2", "gcide"], alpha=True) if len(w) >= min_len}
+    LETTER_FREQ = dict(_FALLBACK_LETTER_FREQ)
 
 
 if not WORDLIST:
@@ -180,17 +64,6 @@ else:
 _UNKNOWN_BIGRAM = -2.0
 _UNKNOWN_TRIGRAM = -2.5
 _UNKNOWN_QUADGRAM = -4.0
-
-
-def _ngram_floor(path: str) -> float | None:
-    try:
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                if line.startswith("# floor"):
-                    return float(line.split("\t")[1])
-    except (FileNotFoundError, ValueError, IndexError):
-        return None
-    return None
 
 
 # Real English n-gram tables (log10 probabilities from ~8.9M letters of public-domain text,
@@ -396,43 +269,6 @@ def wordlist_hit_rate(text: str, min_len: int = 3, max_len: int = 8) -> float:
     return hits / total if total else 0.0
 
 
-def trigram_entropy(text: str) -> float:
-    seq = "".join(c for c in text.upper() if c.isalpha())
-    if len(seq) < 3:
-        return 0.0
-    trigrams = [seq[i : i + 3] for i in range(len(seq) - 3 + 1)]
-    counts = Counter(trigrams)
-    n = sum(counts.values())
-    ent = 0.0
-    for v in counts.values():
-        p = v / n
-        ent -= p * math.log2(p)
-    return ent
-
-
-def bigram_gap_variance(text: str) -> float:
-    seq = "".join(c for c in text.upper() if c.isalpha())
-    if len(seq) < 4:
-        return 0.0
-    positions: dict[str, list[int]] = {}
-    for i in range(len(seq) - 2 + 1):
-        gram = seq[i : i + 2]
-        positions.setdefault(gram, []).append(i)
-    gap_vars: list[float] = []
-    for _gram, pos_list in positions.items():
-        if len(pos_list) < 2:
-            continue
-        gaps = [pos_list[i + 1] - pos_list[i] for i in range(len(pos_list) - 1)]
-        if not gaps:
-            continue
-        mean_gap = sum(gaps) / len(gaps)
-        var = sum((g - mean_gap) ** 2 for g in gaps) / len(gaps)
-        gap_vars.append(var)
-    if not gap_vars:
-        return 0.0
-    return sum(gap_vars) / len(gap_vars)
-
-
 def baseline_stats(text: str) -> dict[str, float]:
     stats = {
         "chi_square": chi_square_stat(text),
@@ -495,29 +331,6 @@ def combined_plaintext_score_with_positions(text: str, positional: dict[str, Seq
     base = combined_plaintext_score(text)
     pos_bonus = positional_crib_bonus(text, positional, window)
     return base + pos_bonus
-
-
-def load_cribs_from_file(path: str | Path) -> list[str]:
-    try:
-        p = Path(path)
-    except (TypeError, ValueError):
-        return []
-    if not p.exists():
-        return []
-    cribs: list[str] = []
-    try:
-        with p.open("r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
-                parts = line.split("\t")
-                token = parts[0].strip().upper() if parts else ""
-                if token.isalpha() and len(token) >= 3:
-                    cribs.append(token)
-    except (OSError, UnicodeDecodeError):
-        return []
-    return cribs
 
 
 def combined_plaintext_score_with_external_cribs(
