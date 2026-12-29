@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor: split `autonomous_coordinator.py`, `vigenere_key_recovery.py`, `attack_generator.py`, `ops_director.py` and `three_layer_composite.py` to under 500 lines each, no behaviour change (#385).
+
 - Feature: add read-only `vault-legacy-report` CLI command that prints per-cipher vault row counts, rows with no expiry, and the oldest `sealed_at` (#511).
 
 - Chore: retire Netlify leftovers; delete `netlify.toml` and drop the `kryptos-k4.netlify.app` origin from the default CORS list (`app.py`, `render.yaml`). The frontend is on Cloudflare Pages.

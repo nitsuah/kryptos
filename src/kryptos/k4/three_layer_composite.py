@@ -21,7 +21,6 @@ from itertools import permutations
 from pathlib import Path
 from typing import Any
 
-from .berlin_clock import enumerate_clock_shift_sequences, full_berlin_clock_shifts
 from .eureka import EurekaSignal, write_breakthrough_snapshot
 from .geometry24 import CORE_LEN, apply_inverse
 from .geometry_combined_sweep import (
@@ -38,12 +37,12 @@ from .inverse_transposition_sweep import K4_GRID_GEOMETRIES
 from .physical_grid import K4
 from .quagmire_sweep import positional_crib_hits
 from .scoring_instructional import combined_instructional_score
+from .three_layer_steps import STANDARD, _build_clock_sequence, _mono_subst_decrypt, _vigenere_decrypt_std  # noqa: F401
 from .transposition_analysis import apply_columnar_permutation_reverse
 from .validation import validate_candidate
 from .vigenere_key_recovery import KNOWN_KEYED_ALPHABETS
 
 logger = logging.getLogger(__name__)
-STANDARD = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 _NULL_ARTIFACT_PATH = "K4_3LAYER_NULL.json"
 _EUREKA_WORDS: frozenset[str] = frozenset({"EAST", "NORTHEAST", "BERLIN", "CLOCK"})
 
@@ -69,31 +68,6 @@ BERLIN_WALL_PRIORITY_TIMES = [
 ]
 
 
-def _mono_subst_decrypt(text: str, alphabet: str) -> str:
-    """Undo a monoalphabetic substitution that encrypted standard→alphabet."""
-    out: list[str] = []
-    for c in text.upper():
-        if c.isalpha() and c in alphabet:
-            out.append(STANDARD[alphabet.index(c)])
-        else:
-            out.append(c)
-    return "".join(out)
-
-
-def _vigenere_decrypt_std(text: str, shifts: list[int]) -> str:
-    """Standard Vigenère decrypt: subtract clock shifts mod 26."""
-    out: list[str] = []
-    pos = 0
-    n = len(shifts)
-    for c in text.upper():
-        if c.isalpha():
-            out.append(STANDARD[(STANDARD.index(c) - shifts[pos % n]) % 26])
-            pos += 1
-        else:
-            out.append(c)
-    return "".join(out)
-
-
 def _keyword_hits(text: str) -> int:
     upper = text.upper()
     return sum(1 for w in _EUREKA_WORDS if w in upper)
@@ -110,29 +84,6 @@ def _decrypt_three_layer(
     step1 = apply_columnar_permutation_reverse(ciphertext, n_cols, list(perm))
     step2 = _vigenere_decrypt_std(step1, clock_shifts)
     return _mono_subst_decrypt(step2, subst_alphabet)
-
-
-def _build_clock_sequence(
-    priority_times: list[str],
-    clock_step_seconds: int,
-) -> list[dict[str, Any]]:
-    """Priority CIA timestamps first, then remaining hourly states (no duplicates)."""
-    from datetime import time as dtime
-
-    def _parse(ts: str) -> dict[str, Any]:
-        h, m, s = (int(x) for x in ts.split(":"))
-        t = dtime(h, m, s)
-        shifts = full_berlin_clock_shifts(t)
-        return {"time": ts, "shifts": shifts, "priority": True}
-
-    priority = [_parse(ts) for ts in priority_times]
-    priority_set = {ts for ts in priority_times}
-
-    full = enumerate_clock_shift_sequences(step_seconds=clock_step_seconds)
-    rest = [
-        {"time": e["time"], "shifts": e["shifts"], "priority": False} for e in full if e["time"] not in priority_set
-    ]
-    return priority + rest
 
 
 def run_three_layer_composite(
