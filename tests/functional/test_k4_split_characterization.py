@@ -5,7 +5,7 @@ Covers ``frontier_checks``, ``crib_constraints``, ``transposition_analysis`` and
 this file against the code *before* it was moved; none is written by hand. To re-record
 (only ever from a commit whose behaviour you trust)::
 
-    python tests/functional/test_k4_split_characterization.py
+    python -m tests.functional.test_k4_split_characterization
 
 Each case calls the code through the original module path, so it also checks that the
 old imports still work and that patching a name on the original module still takes effect.
@@ -13,16 +13,12 @@ old imports still work and that patching a name on the original module still tak
 
 from __future__ import annotations
 
-import contextlib
-import dataclasses
 import inspect
-import io
 import json
 import math
 import random
 import sys
 import types
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -34,65 +30,22 @@ from kryptos.k4 import frontier_checks as fc
 from kryptos.k4 import hypotheses as hyp
 from kryptos.k4 import transposition_analysis as ta
 from kryptos.k4.solver_config import SolverConfig
+from tests.functional import k4_split_cases_hypotheses  # noqa: F401 - registers the hypotheses cases
+from tests.functional.k4_split_support import (
+    CASES,
+    PLAIN,
+    _canonical,
+    _few_cribs,
+    _raises,
+    _stdout,
+    case,
+)
 
 EXPECTED_PATH = Path(__file__).with_name("k4_split_expected.json")
 MODULES = {"frontier_checks": fc, "crib_constraints": cc, "transposition_analysis": ta, "hypotheses": hyp}
-CASES: dict[str, Callable[[pytest.MonkeyPatch], Any]] = {}
 
-PLAIN = "THEUNITEDSTATESINTELLIGENCECOMMUNITYDISCOVEREDTHEHIDDENMESSAGECONCEALEDWITHINTHESCULPTUREATLANGLEY"
 CT = fc.K4
 WORDS = ["KRYPTOS", "PALIMPSEST", "ABSCISSA", "BERLIN", "CLOCK", "SHADOW", "SANBORN", "COMPASS", "URANIA", "EAST"]
-
-
-def case(fn: Callable[[pytest.MonkeyPatch], Any]) -> Callable[[pytest.MonkeyPatch], Any]:
-    CASES[fn.__name__] = fn
-    return fn
-
-
-def _plain_value(x: Any) -> Any:
-    """Turn a result into JSON-compatible data without losing structure."""
-    if dataclasses.is_dataclass(x) and not isinstance(x, type):
-        return {
-            "__class__": type(x).__name__,
-            **{f.name: _plain_value(getattr(x, f.name)) for f in dataclasses.fields(x)},
-        }
-    if isinstance(x, dict):
-        return {str(k): _plain_value(v) for k, v in x.items()}
-    if isinstance(x, (list, tuple)):
-        return [_plain_value(v) for v in x]
-    if isinstance(x, (set, frozenset)):
-        return sorted(_plain_value(v) for v in x)
-    if isinstance(x, np.ndarray):
-        return _plain_value(x.tolist())
-    if isinstance(x, np.generic):
-        return x.item()
-    if isinstance(x, float):
-        return round(x, 6)
-    return x
-
-
-def _canonical(x: Any) -> Any:
-    """Results are stored whole, so float tolerance applies and a mismatch names its field."""
-    return json.loads(json.dumps(_plain_value(x), sort_keys=True))
-
-
-def _raises(fn: Callable[[], Any]) -> str:
-    try:
-        fn()
-    except Exception as exc:  # noqa: BLE001 - the type and message are the recorded behaviour
-        return f"{type(exc).__name__}: {exc}"
-    return "no error"
-
-
-def _stdout(fn: Callable[[], Any]) -> str:
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        fn()
-    return buf.getvalue()
-
-
-def _few_cribs(n: int) -> dict[int, str]:
-    return dict(enumerate(PLAIN[:n]))
 
 
 # ── frontier_checks ────────────────────────────────────────────────────────
@@ -547,128 +500,6 @@ def ta_patched_collaborators(mp):
         ta.score_bigrams("ABAB"),
         ta.detect_period_by_brute_force("ABCDEFGH", min_period=2, max_period=3),
         ta.solve_columnar_permutation_simulated_annealing_multi_start("ABCDEFGH", 3, num_restarts=2),
-    ]
-
-
-# ── hypotheses ─────────────────────────────────────────────────────────────
-
-HCT = fc.K4
-KEYS_2X2 = [[[a, b], [c, 1]] for a in (1, 3, 5) for b in (0, 2, 4) for c in (0, 2, 6)]
-
-
-def _small_hill(mp):
-    mp.setattr(hyp, "invertible_2x2_keys", lambda: KEYS_2X2)
-
-
-@case
-def hyp_simple_ciphers(mp):
-    return [
-        _canonical(hyp.SimpleSubstitutionHypothesis().generate_candidates(HCT, limit=30)),
-        hyp.SimpleSubstitutionHypothesis().generate_candidates(HCT, limit=2),
-        _canonical(hyp.VigenereHypothesis(max_key_length=8, explicit_keywords=["berlin"]).generate_candidates(HCT, 40)),
-        hyp.VigenereHypothesis()._find_best_keys_for_length(HCT, 7),
-        _canonical(hyp.AutokeyHypothesis().generate_candidates(HCT, limit=10)),
-        _canonical(hyp.BerlinClockVigenereHypothesis().generate_candidates(HCT, limit=24)),
-    ]
-
-
-@case
-def hyp_polygraphic(mp):
-    pf = hyp.PlayfairHypothesis()
-    return [
-        _canonical(pf.generate_candidates(HCT, limit=10)),
-        pf._build_playfair_grid("KRYPTOS"),
-        pf._playfair_decrypt("JABBA", "BERLIN"),
-        _canonical(hyp.FourSquareHypothesis().generate_candidates(HCT, limit=10)),
-        _canonical(hyp.BifidHypothesis().generate_candidates(HCT, limit=16)),
-        hyp.BifidHypothesis(keyword="CLOCK", periods=[7]).generate_candidates("JABBERWOCKY", limit=1),
-    ]
-
-
-@case
-def hyp_hill(mp):
-    _small_hill(mp)
-    random.seed(31)
-    np.random.seed(31)
-    genetic = hyp.HillCipher3x3GeneticHypothesis(population_size=12, generations=2).generate_candidates(HCT, limit=3)
-    return [hyp.HillCipher2x2Hypothesis().generate_candidates(HCT, limit=4), genetic]
-
-
-@case
-def hyp_transposition(mp):
-    h = hyp.BerlinClockTranspositionHypothesis(widths=[5, 6], max_perms=40, prune=False)
-    return [
-        h.generate_candidates(HCT, limit=6),
-        hyp.BerlinClockTranspositionHypothesis().widths,
-        hyp.BerlinClockTranspositionHypothesis(widths=[7], max_perms=60).generate_candidates(HCT, limit=3),
-    ]
-
-
-@case
-def hyp_composites(mp):
-    _small_hill(mp)
-    kw = {"transposition_widths": [5], "transposition_limit": 12}
-    built = {
-        "sub": hyp.SubstitutionThenTranspositionHypothesis(**kw),
-        "hill": hyp.HillThenTranspositionHypothesis(hill_candidates=3, **kw),
-        "autokey": hyp.AutokeyThenTranspositionHypothesis(autokey_candidates=3, **kw),
-        "playfair": hyp.PlayfairThenTranspositionHypothesis(playfair_candidates=3, **kw),
-        "vig": hyp.VigenereThenTranspositionHypothesis(vigenere_candidates=3, vigenere_max_key_length=3, **kw),
-        "double": hyp.DoubleTranspositionHypothesis(
-            stage1_candidates=2, stage2_limit=8, stage1_widths=[5], stage2_widths=[6]
-        ),
-        "trans_hill": hyp.TranspositionThenHillHypothesis(
-            transposition_candidates=2, hill_limit=3, transposition_widths=[5]
-        ),
-        "vig_hill": hyp.VigenereThenHillHypothesis(vigenere_candidates=2, hill_limit=3, vigenere_max_key_length=2),
-    }
-    out = {}
-    for name, h in built.items():
-        cands = h.generate_candidates(PLAIN[:60], limit=4)
-        out[name] = [
-            type(h.stage1).__name__,
-            type(h.stage2).__name__,
-            h.stage1_candidates,
-            len(cands),
-            _canonical(cands),
-        ]
-    return out
-
-
-@case
-def hyp_patched_globals(mp):
-    mp.setattr(
-        hyp, "search_columnar", lambda ct, **k: [{"text": "T", "score": 1.0, "cols": k["min_cols"], "perm": [0]}]
-    )
-    mp.setattr(hyp, "invertible_2x2_keys", lambda: ["k"])
-    mp.setattr(hyp, "score_decryptions", lambda ct, keys, limit: [{"key": [[1, 2], [3, 4]], "text": "H", "score": 1.5}])
-    mp.setattr(hyp, "genetic_algorithm_hill3x3", lambda ct, **k: [([[1, 0, 0], [0, 1, 0], [0, 0, 1]], 2.5, "G")])
-    mp.setattr("kryptos.k4.scoring.combined_plaintext_score", lambda text: float(len(text)))
-    return [
-        hyp.BerlinClockTranspositionHypothesis(widths=[5]).generate_candidates("ABC"),
-        hyp.HillCipher2x2Hypothesis().generate_candidates("ABC"),
-        hyp.HillCipher3x3GeneticHypothesis().generate_candidates("ABC"),
-        hyp.TranspositionThenHillHypothesis(transposition_widths=[5]).generate_candidates("ABC", limit=2),
-        hyp.BerlinClockVigenereHypothesis(hours=[1]).generate_candidates("ABC"),
-    ]
-
-
-@case
-def hyp_patched_classes(mp):
-    """Replacing a class on the facade must affect the composites that build it."""
-
-    class FakeStage:
-        def __init__(self, *a, **k):
-            self.kwargs = sorted(k)
-
-        def generate_candidates(self, ciphertext, limit=10):
-            return [hyp.Candidate(id="fake", plaintext=ciphertext, key_info={}, score=float(limit))]
-
-    for name in ("BerlinClockTranspositionHypothesis", "HillCipher2x2Hypothesis", "VigenereHypothesis"):
-        mp.setattr(hyp, name, FakeStage)
-    return [
-        hyp.DoubleTranspositionHypothesis().generate_candidates("ABC", limit=2),
-        hyp.VigenereThenHillHypothesis(hill_limit=7).generate_candidates("ABC", limit=2),
     ]
 
 
