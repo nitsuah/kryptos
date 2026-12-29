@@ -99,7 +99,7 @@ right tier (see `docs/GOVERN.md`).
   > [Your name and contact information]
   - Priority: P3
   - Type: Research
-- [ ] **Source the Weltzeituhr's pre-1997 faces and physical orientation** — the 2017 top/bottom transcription is now captured as provisional data in `kryptos.k4.world_clock_faces_2017`, but the clock was renovated in 1997 and the 1990 city names/zone assignments are not established. Find pre-1997 photos (look for LENINGRAD, ALMA ATA and BRATISLAVA), complete the physical ring order, and document the relevant orientation. The wind-rose mosaic's bearing is also still unmeasured.
+- [ ] **Source the Weltzeituhr's pre-1997 faces and physical orientation** — the 2017 top/bottom transcription is now captured as provisional data in `kryptos.k4.world_clock_faces_2017`, but the clock was renovated in 1997 and the 1990 city names/zone assignments are not established. Find pre-1997 photos (look for LENINGRAD, ALMA ATA and BRATISLAVA), complete the physical ring order, and document the relevant orientation. The wind-rose mosaic's bearing is also still unmeasured. Progress: `docs/sources/WELTZEITUHR_PRE1997.md` transcribes eight faces from a 1970 photo and lists unread 1989/1990 photos.
   - Priority: P2
   - Type: Research (physical)
 - [ ] **Check Sanborn's quotes against the primary pages** — `docs/sources/SANBORN_QUOTES.md` gives each quote a confidence tier; several source pages blocked automated fetches. A manual read of those pages would firm up the "masking" and "not a math solution" statements the open fronts lean on.
