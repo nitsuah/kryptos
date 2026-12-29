@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Feature: add read-only `vault-legacy-report` CLI command that prints per-cipher vault row counts, rows with no expiry, and the oldest `sealed_at` (#511).
 
+- Refactor: split `frontend/src/theme.css` into eight files under `frontend/src/theme/`, imported in the original order; the built CSS is byte-identical (#385).
+
 - Docs: add a K4 grid hero to the README, re-shoot the share image with no clipped panels, and stop the first-visit dialog covering the README screenshots (#360).
 
 - Fix: K4 grid cells no longer print the position number over the letter; plaintext and position now sit in a strip above the cipher letter.

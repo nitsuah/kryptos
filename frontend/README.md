@@ -30,7 +30,8 @@ src/
   components/*.tsx     shared pieces (cipher matrix, World Clock, tier gauge, run panel, log tail, …)
   k4.ts                K4 ciphertext, crib positions, tier labels
   worldclock.ts        Weltzeituhr panels: UTC offsets and engraved city names
-  theme.css            all styling; tokens at the top
+  theme.css            stylesheet entry: ordered @imports of theme/
+  theme/               all styling, in cascade order; tokens.css first
 ```
 
 To add a module, write the component under `modules/` and add an entry to `MODULES` in `modules/registry.tsx`. The
