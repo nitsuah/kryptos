@@ -7,6 +7,8 @@
 [![CI (slow)](https://github.com/nitsuah/kryptos/actions/workflows/ci-slow.yml/badge.svg)](https://github.com/nitsuah/kryptos/actions)
 [![Frontend](https://img.shields.io/badge/frontend-Cloudflare%20Pages-F38020)](https://kryptos.nitsuah.io)
 
+[![The 97 letters of K4, with the four known words EAST, NORTHEAST, BERLIN and CLOCK highlighted](./docs/screenshots/k4-grid.png)](https://kryptos.nitsuah.io)
+
 Inspired by *The Unexplained* with William Shatner, I set out to solve Kryptos using Python.
 
 Kryptos is the copper sculpture Jim Sanborn installed at CIA headquarters in 1990. Three of its four passages (K1–K3)
