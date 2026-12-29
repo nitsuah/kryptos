@@ -33,8 +33,15 @@ async function stubApi(page: Page): Promise<void> {
     if (path === "/api/k4/ledger") {
       return route.fulfill({
         json: {
-          counts: { eliminated: 26, statistical: 0, sampled_null: 0, open: 4 },
-          entries: [],
+          // Matches hypothesis_ledger.ledger_summary() as of 2026-12-29 (open entries only).
+          counts: { eliminated: 26, statistical: 7, sampled_null: 8, open: 5 },
+          entries: [
+            "Hill 6x6 and larger",
+            "Long keys from other generation rules",
+            "Masking that is not letter-for-letter",
+            "Per-letter keys from a lookup rather than a steady dial",
+            "The compass-rose bearing as a key seed",
+          ].map((family, i) => ({ id: `open-${i}`, family, tier: "open", scope: "", evidence: "", module: "", test: "" })),
           latest_run: null,
         },
       });
@@ -55,6 +62,8 @@ async function shoot(page: Page, name: string) {
 
 test.beforeEach(async ({ page }) => {
   await stubApi(page);
+  // Mark the first-visit "What is Kryptos?" dialog as seen so it does not cover the shots.
+  await page.addInitScript(() => localStorage.setItem("kryptos-welcome-seen", "1"));
 });
 
 test("k4-module", async ({ page }) => {
@@ -62,6 +71,14 @@ test("k4-module", async ({ page }) => {
   // Wait for the K4 grid to render (97 cells with 24 crib labels)
   await expect(page.locator("ul.cm-grid button.cm-cell")).toHaveCount(97, { timeout: 30_000 });
   await shoot(page, "k4-module");
+});
+
+// README hero: the ciphertext panel alone, so no stubbed demo counts appear in it.
+test("k4-grid", async ({ page }) => {
+  await page.goto("/#k4");
+  await expect(page.locator("ul.cm-grid button.cm-cell")).toHaveCount(97, { timeout: 30_000 });
+  const panel = page.locator("section.face.is-active .ov-cipher");
+  await panel.screenshot({ path: `${OUT}/k4-grid.png`, animations: "disabled" });
 });
 
 test("ledger-module", async ({ page }) => {
