@@ -449,9 +449,9 @@
      "status": "untested"
     },
     "GEOMETRIC_POSITIONAL_TRANSFORM->SUBSTITUTION_LAYER": {
-     "evidence": "/tmp/pytest-of-root/pytest-4/test_null_result_artifact0/sector_null.json",
+     "evidence": "/tmp/pytest-of-root/pytest-11/popen-gw1/test_null_result_artifact0/sector_null.json",
      "status": "null",
-     "updated": "2026-12-29T07:15:27.877267Z"
+     "updated": "2026-12-30T10:48:30.787654Z"
     },
     "GRID_4X24_PLUS_1->GEOMETRIC_POSITIONAL_TRANSFORM": {
      "evidence": "",
@@ -504,10 +504,10 @@
  },
  "/api/k4/ledger": {
   "counts": {
-   "eliminated": 26,
+   "eliminated": 27,
    "open": 5,
    "sampled_null": 8,
-   "statistical": 7
+   "statistical": 9
   },
   "entries": [
    {
@@ -857,7 +857,7 @@
     "family": "Columnar transposition plus a running key from any English text (key applied first)",
     "id": "columnar_running_key_unknown_english",
     "module": "kryptos.k4.frontier_checks.transposition_running_key_english",
-    "scope": "widths 2-8, every column order, five families",
+    "scope": "widths 2-9, every column order, five families",
     "test": "tests/functional/test_k4_frontier_checks.py",
     "tier": "statistical"
    },
@@ -880,11 +880,38 @@
     "tier": "sampled_null"
    },
    {
+    "evidence": "zero survivors",
+    "family": "Myszkowski transposition (tied keyword columns) composed with a periodic key, either order",
+    "id": "myszkowski_periodic",
+    "module": "kryptos.k4.frontier_scoped.myszkowski_scan",
+    "scope": "widths 3-8, every column pattern with a tie, periods 1-22, five families",
+    "test": "tests/functional/test_k4_frontier_scoped.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "best alignments reproduce 10-12 of 24 crib key values; shuffled sources reach 10-11; an exact key needs 24",
+    "family": "K1-K3 ciphertexts, K0 Morse, Cyrillic Projector keywords or two 2017 Weltzeituhr traversals as a running key with a transposition, either order",
+    "id": "named_running_key_transposition",
+    "module": "kryptos.k4.frontier_scoped.named_running_key_scan",
+    "scope": "7,680 geometric mappings and every column order of widths 7-8, sources forward and reversed, any constant offset",
+    "test": "tests/functional/test_k4_frontier_scoped.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "25 survivors, all at lags 69-70 where only about four crib letters constrain the key; none reads English",
+    "family": "Ciphertext autokey applied before a width-8 columnar transposition",
+    "id": "columnar_autokey_width8",
+    "module": "kryptos.k4.structural_checks.transposition_autokey_scan",
+    "scope": "every column order, every lag with 4+ constraints, five families",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "statistical"
+   },
+   {
     "evidence": "",
     "family": "Hill 6x6 and larger",
     "id": "hill_large",
     "module": "kryptos.k4.frontier_checks.hill_exhaustive",
-    "scope": "too few full crib blocks per alignment; needs a transposition hypothesis or partial blocks",
+    "scope": "cannot be tested from the 24 crib letters: at most 3 full blocks give 3 equations for 6 or more unknowns per row, and a transposition does not add any",
     "test": "",
     "tier": "open"
    },
@@ -902,7 +929,7 @@
     "family": "Masking that is not letter-for-letter (inserted or dropped letters inside words, respellings that change length)",
     "id": "masking_other_forms",
     "module": "",
-    "scope": "letter-for-letter masking is covered by mixed_alphabet_periodic; nulls between the cribs by nulls_between_cribs",
+    "scope": "letters inserted or dropped between the two crib blocks shift the key alike and are covered to period 23 by nulls_between_cribs; a change inside a crib word would contradict the published positions; with a transposition it is untested",
     "test": "",
     "tier": "open"
    },
@@ -911,7 +938,7 @@
     "family": "Per-letter keys from a lookup rather than a steady dial (e.g. a Weltzeituhr city or time zone per letter)",
     "id": "procedural_per_position_keys",
     "module": "",
-    "scope": "needs the Weltzeituhr plate order and a reading-to-key rule",
+    "scope": "city initials and city counts of the 2017 transcription are tested as running keys (named_running_key_transposition); any other reading-to-key rule has to be declared before it can be tested",
     "test": "",
     "tier": "open"
    },

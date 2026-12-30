@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import importlib
+import json
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from kryptos.api.app import create_app
-from kryptos.k4.hypothesis_ledger import LEDGER, TIERS
+from kryptos.k4.hypothesis_ledger import LEDGER, TIERS, ledger_summary
 from kryptos.k4.hypothesis_ledger_data import LEDGER as DATA_LEDGER
 
 REPO = Path(__file__).resolve().parents[2]
@@ -107,3 +108,11 @@ def test_ledger_data_module_exports_same_object():
     """LEDGER from hypothesis_ledger_data is the same object re-exported by hypothesis_ledger."""
     assert DATA_LEDGER is LEDGER
     assert len(DATA_LEDGER) == 49
+
+
+def test_screenshot_fixtures_match_the_ledger():
+    """The README screenshots are captured from fixtures.json; a ledger change must rebuild it."""
+    path = REPO / "frontend/e2e/visual-docs/fixtures.json"
+    fixture = json.loads(path.read_text(encoding="utf-8"))["/api/k4/ledger"]
+    current = {**ledger_summary(), "latest_run": None}
+    assert fixture == current, "Run: python frontend/e2e/visual-docs/build_fixtures.py"
