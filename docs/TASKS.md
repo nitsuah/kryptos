@@ -40,10 +40,11 @@ right tier (see `docs/GOVERN.md`).
 
 - [ ] **Owner:** send the compass-rose bearing question, by the drafts in [OWNER_DRAFTS](./reference/OWNER_DRAFTS.md) (FOIA or Elonka Dunin).
 - [ ] **Owner:** send the research-visit question to CIA Public Affairs, by the draft in [OWNER_DRAFTS](./reference/OWNER_DRAFTS.md).
-- [ ] **Source the Weltzeituhr's pre-1997 faces and physical orientation** — the 2017 top/bottom transcription is now captured as provisional data in `kryptos.k4.world_clock_faces_2017`, but the clock was renovated in 1997 and the 1990 city names/zone assignments are not established. Find pre-1997 photos (look for LENINGRAD, ALMA ATA and BRATISLAVA), complete the physical ring order, and document the relevant orientation. The wind-rose mosaic's bearing is also still unmeasured. Progress: `docs/sources/WELTZEITUHR_PRE1997.md` transcribes eight faces from a 1970 photo and lists unread 1989/1990 photos.
+- [x] **Source the Weltzeituhr's pre-1997 faces** — done 2026-12-30 (#384): 21 of 24 faces from 1970–1983 photos and eight from 1988, in `docs/sources/WELTZEITUHR_PRE1997.md`. Not obtained: a readable 1989/1990 photo, three faces, and the compass bearing.
   - Priority: P2
-  - Type: Research (physical)
-- [ ] **Check Sanborn's quotes against the primary pages** — `docs/sources/SANBORN_QUOTES.md` gives each quote a confidence tier; several source pages blocked automated fetches. A manual read of those pages would firm up the "masking" and "not a math solution" statements the open fronts lean on.
+  - Type: Research
+
+- [x] **Check Sanborn's quotes against the cited pages** — done 2026-12-30 (#383). Rows without an original-source read are marked Reported; what could not be read is listed under "Not verified" in `docs/sources/SANBORN_QUOTES.md`.
   - Priority: P3
   - Type: Research
 

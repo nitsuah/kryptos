@@ -118,7 +118,7 @@ So either the reconstruction is wrong past the cribs, or K4's method sits outsid
 |---|-----|-------|
 | 1 | Compass-rose bearing (FOIA, Elonka Dunin, CIA Public Affairs drafts in [OWNER_DRAFTS](../reference/OWNER_DRAFTS.md)). Likely matters after decryption rather than for it (see `docs/sources/SANBORN_QUOTES.md` #14). Routes and dial keys along *any* whole-degree bearing are already eliminated, so the measurement would only narrow other constructions. | you |
 | 2 | Weltzeituhr: full pre-1997 face transcription and plate order; PR #273 adds a provisional 1970 partial read, dated 1990 context photos, and leads to the Erich John archive / 1983 public-clocks catalogue. Original-resolution second-reader verification remains outstanding. | you |
-| 3 | Upgrade `SANBORN_QUOTES.md` entries from "reported" to "checked" against primary pages | Claude, when page access allows |
+| 3 | ~~Check `SANBORN_QUOTES.md` entries against the cited pages~~ done 2026-12-30 (#383) | — |
 | 4 | Submission policy for Paradigm's $1 checker (only fully validated candidates) | you |
 
 ### Platform

@@ -12,7 +12,10 @@ def test_checked_rows_have_excerpts():
     section = text.split("## Primary-source checks", 1)[1].split("## Sources", 1)[0]
     excerpts = set(re.findall(r'^- Row (\d+): ".+"$', section, re.MULTILINE))
 
+    rows = set(re.findall(r"^\| (\d+) \|.*\| (?:Checked|Reported|Quote) \|", text, re.MULTILINE))
+
     assert checked
-    assert checked == excerpts
+    assert checked <= excerpts  # Reported rows may also quote what was read
+    assert excerpts <= rows
     assert "https://" in section
     assert re.search(r"\d{4}-\d{2}-\d{2}", section)
