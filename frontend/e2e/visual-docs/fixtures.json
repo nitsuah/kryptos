@@ -1,0 +1,1053 @@
+{
+ "/api/attack-vectors": {
+  "vectors": [
+   {
+    "artifact": "K4_CLOCK_HILL_NULL.json",
+    "description": "Berlin Clock state seeds a 2×2 Hill cipher matrix — null result.",
+    "name": "Clock → Hill 2×2 Invertibility",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_CLOCK_VIG_NULL.json",
+    "description": "4-character clock-derived key for Vigenère decryption — null result.",
+    "name": "4-char Clock Key → Vigenère",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_CLOCK_SUBROW_NULL.json",
+    "description": "Non-standard clock lamp groupings as keystream generators — null result.",
+    "name": "Non-standard Berlin Clock Sub-row",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_CLOCK_TRANS_NULL.json",
+    "description": "Lamp counts as column widths for transposition — null result.",
+    "name": "Berlin Clock → Columnar Transposition",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_BEAUFORT_NULL.json",
+    "description": "Common keywords via Beaufort cipher — null result.",
+    "name": "Beaufort Cipher Sweep",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_QUAGMIRE_NULL.json",
+    "description": "All four Quagmire variants with common keywords — null result.",
+    "name": "Quagmire I-IV Sweep",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_PHYSICAL_GRID_NULL.json",
+    "description": "108 reading routes on physical grid tableau — null result.",
+    "name": "Physical-Grid Tableau-Walk",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": "K4_COMPOSITE_SWEEP_NULL.json",
+    "description": "All 2-layer combos: clock-Vigenère × columnar × 3 alphabets — null result.",
+    "name": "2-Layer Composite (Clock/Grid/Alphabet)",
+    "status": "Ruled Out"
+   },
+   {
+    "artifact": null,
+    "description": "keyed-alphabet substitution → clock-Vigenère → columnar transposition. CIA timestamp states (13:00 EST, 19:00 Berlin) tested first, then full 24-state sweep. ~51,840 combos at 6-col grid across 3 alphabets.",
+    "name": "P1 — 3-Layer Composite",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "8 null-character masking variants (stride-2/3/4, block-8, clock-shadow, arc-fraction) applied as Layer 0 before the P1 chain. Recalculates crib positions in each residue.",
+    "name": "P2 — Shadow / Null Masking",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "K2 plaintext WGS-84 coordinates read as HH:MM clock times: 14:57, 06:05, 17:08, 08:44, 13:57. Each tested as Berlin Clock state for P1.",
+    "name": "P3 — K2 Coordinate Clock Timestamps",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Berlin (CET=UTC+1) vs CIA Langley (EST=UTC−5) is a 6-hour gap. Doubles any clock sweep by testing ±6h shifted state alongside base state.",
+    "name": "P4 — ±6-Hour Berlin/CIA Timezone Offset",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Relaxes Eureka threshold from 4 to 2 (BERLIN+CLOCK at positions 63-73). Surfaces near-misses where the transposition is right but substitution key wrong.",
+    "name": "P5 — BERLIN+CLOCK 2-Crib Soft Filter",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "First 97 chars of K3 plaintext (SLOWLYDESPARATLYSLOWLY...) as Vigenère running key. 4 variants: standard/KRYPTOS alphabet × direct/reversed key.",
+    "name": "P6 — K3 Running Key",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Vigenère with decimal digit key (0-9 shifts). K2 coordinate digit keys: 385765, 770844, 385706577, 3857. Implemented in kryptos.k4.gronsfeld.",
+    "name": "P7 — Gronsfeld Cipher",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Great-circle bearing from CIA HQ to Berlin ≈ 50.7°. Tests: (1) Caesar shift 50 mod 26 = 24 (Y); (2) bearing as clock-minute offset on CIA timestamps; (3) Vigenère key cycle shifted by bearing positions.",
+    "name": "P14 — CIA→Berlin Bearing",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "At CIA HQ (38.957°N, 77.145°W) on Nov 3 1990, IGRF magnetic declination ≈ −9.9° west. Applied to a 12-hour clock face: 9.9° ÷ 360° × 720 min ≈ 20-minute offset. Tests CIA+K2 base times shifted ±20 min (14 states total).",
+    "name": "P13 — Magnetic Declination Clock Offset",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "K1 IQLUSION (I≡L) and K3 DESPARATLY (A≡E) may define partial K4 alphabet constraints. Tests 9 alphabets: KRYPTOS/PALIMPSEST/ABSCISSA × {I↔L swap, A↔E swap, both swaps}.",
+    "name": "P12 — Misspelling-Derived Alphabets",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Tests 11 sculptor/location/crib-derived keywords (SANBORN, LANGLEY, SCHEIDT, WENDELL, NORTHEAST, BERLIN, CLOCK, SHADOW, BETWEEN, COMPASS, DIGETAL) as keyed-alphabet seeds in the 3-layer composite sweep. CIA timestamps tested first.",
+    "name": "P11 — Alternative Keyed-Alphabet Keywords",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Constraint satisfaction over the 24 known (position, shift) pairs from all 4 crib windows. For key lengths 2–20, checks if any period is consistent with EAST/NORTHEAST/BERLIN/CLOCK shifts. Consistent lengths have their partial key completed via exhaustive enumeration.",
+    "name": "P18 — Repeating-Key CSP",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Tests whole cipher families against the 24 crib letters instead of sampling keys: ciphertext/plaintext autokey (every lag), linear keys, Gronsfeld digit keys, running keys over the sculpture corpus, and periodic keys composed with every columnar transposition (widths 2-9) and the phase 6-7 geometric permutations, in both layer orders.",
+    "name": "P21 — Crib-Constraint Engine",
+    "status": "Complete"
+   },
+   {
+    "artifact": null,
+    "description": "Covers the gaps P21 left open: linear-recurrence keys, periodic keys with an arbitrary mixed alphabet (letter-swap masking), dial keys (clock, 24-hour ring, compass degrees), routes along every compass bearing, Hill 4x4 and 5x5, running keys from any English text, and the published full-plaintext reconstruction tested against every family.",
+    "name": "P22 — Frontier Checks",
+    "status": "Complete"
+   },
+   {
+    "artifact": null,
+    "description": "K2 coordinate digits 3,8,5,7,6,5 (N) and 7,7,8,4,4 (W) as row-header indices in a straddling checkerboard. Tests 6 row-header pairs × 3 letter orderings × 2 digit-stream converters. Checks encoding distribution and decoding for crib matches.",
+    "name": "P15 — K2 Coordinate Straddling Checkerboard",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Loads all K4_*_NULL.json artifacts, extracts candidate_text from each, and runs a sliding-window n-gram frequency analysis over positions 0-21 (before EAST crib). Flags English fragments recurring in >3% of candidates as partial-plaintext anchors.",
+    "name": "P16 — Candidate Corpus Fragment Mining",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Tests 9 name-derived keyed alphabets: SCHEIDT (most important — designed cipher with Sanborn), WEBSTER, STUDEMAN, KERR, SANBORN, LANGLEY, ELONKA, OSHEA, KRYPTOS. Same 3-layer composite sweep as P11, CIA timestamps first.",
+    "name": "P19 — Sanborn Advisory Names as Keywords",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Sanborn's UNC Cyrillic Projector (1997) encodes a KGB recruitment manual. 16 transliterated KGB keywords (AGENT, REZIDENT, RAZVEDKA, SLUZHBA, ...) tested as keyed-alphabet seeds in the 3-layer composite sweep.",
+    "name": "P20 — Cyrillic Projector KGB Keywords",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Repeated-letter keywords (ABSCISSA, PALIMPSEST) produce non-standard columnar groupings. KRYPTOS has no repeated letters so cannot be used here. Run 2026-08-29 behind the geometric front-end (kryptos.k4.myszkowski): null. Not wired to the dashboard.",
+    "name": "P8 — Myszkowski Transposition",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "27-letter cube fractionation cipher. Run 2026-08-29 over 6 keywords x 13 periods (kryptos.k4.trifid): null. Not wired to the dashboard.",
+    "name": "P9 — Trifid Cipher",
+    "status": "Null"
+   },
+   {
+    "artifact": null,
+    "description": "Variable-length encoding expansion cipher (kryptos.k4.straddling_checkerboard). Run against K4 with K2 coordinate digits as row headers under P15: null.",
+    "name": "P10 — Straddle Checkerboard",
+    "status": "Null"
+   }
+  ]
+ },
+ "/api/candidates": {
+  "candidates": [],
+  "count": 0,
+  "db_enabled": true
+ },
+ "/api/k4/attacks/frontier": {
+  "vectors": [
+   {
+    "combo_estimate": 51840,
+    "description": "keyed-alphabet substitution → clock-Vigenère → columnar transposition. CIA timestamp states (13:00 EST, 19:00 Berlin) tested first, then full 24-state sweep. ~51,840 combos at 6-col grid across 3 alphabets.",
+    "id": "p1_three_layer",
+    "layer_count": 3,
+    "name": "P1 — 3-Layer Composite",
+    "priority": 1,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 8,
+    "description": "8 null-character masking variants (stride-2/3/4, block-8, clock-shadow, arc-fraction) applied as Layer 0 before the P1 chain. Recalculates crib positions in each residue.",
+    "id": "p2_shadow_masking",
+    "layer_count": 4,
+    "name": "P2 — Shadow / Null Masking",
+    "priority": 2,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 5,
+    "description": "K2 plaintext WGS-84 coordinates read as HH:MM clock times: 14:57, 06:05, 17:08, 08:44, 13:57. Each tested as Berlin Clock state for P1.",
+    "id": "p3_k2_coord_clock",
+    "layer_count": 2,
+    "name": "P3 — K2 Coordinate Clock Timestamps",
+    "priority": 3,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 10,
+    "description": "Berlin (CET=UTC+1) vs CIA Langley (EST=UTC−5) is a 6-hour gap. Doubles any clock sweep by testing ±6h shifted state alongside base state.",
+    "id": "p4_timezone_offset",
+    "layer_count": 2,
+    "name": "P4 — ±6-Hour Berlin/CIA Timezone Offset",
+    "priority": 4,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 51840,
+    "description": "Relaxes Eureka threshold from 4 to 2 (BERLIN+CLOCK at positions 63-73). Surfaces near-misses where the transposition is right but substitution key wrong.",
+    "id": "p5_two_crib_filter",
+    "layer_count": 2,
+    "name": "P5 — BERLIN+CLOCK 2-Crib Soft Filter",
+    "priority": 5,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 4,
+    "description": "First 97 chars of K3 plaintext (SLOWLYDESPARATLYSLOWLY...) as Vigenère running key. 4 variants: standard/KRYPTOS alphabet × direct/reversed key.",
+    "id": "p6_k3_running_key",
+    "layer_count": 2,
+    "name": "P6 — K3 Running Key",
+    "priority": 6,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 20,
+    "description": "Vigenère with decimal digit key (0-9 shifts). K2 coordinate digit keys: 385765, 770844, 385706577, 3857. Implemented in kryptos.k4.gronsfeld.",
+    "id": "p7_gronsfeld",
+    "layer_count": 1,
+    "name": "P7 — Gronsfeld Cipher",
+    "priority": 7,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 50,
+    "description": "Great-circle bearing from CIA HQ to Berlin ≈ 50.7°. Tests: (1) Caesar shift 50 mod 26 = 24 (Y); (2) bearing as clock-minute offset on CIA timestamps; (3) Vigenère key cycle shifted by bearing positions.",
+    "id": "p14_bearing",
+    "layer_count": 1,
+    "name": "P14 — CIA→Berlin Bearing",
+    "priority": 14,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 14,
+    "description": "At CIA HQ (38.957°N, 77.145°W) on Nov 3 1990, IGRF magnetic declination ≈ −9.9° west. Applied to a 12-hour clock face: 9.9° ÷ 360° × 720 min ≈ 20-minute offset. Tests CIA+K2 base times shifted ±20 min (14 states total).",
+    "id": "p13_magnetic_declination",
+    "layer_count": 2,
+    "name": "P13 — Magnetic Declination Clock Offset",
+    "priority": 13,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 12960,
+    "description": "K1 IQLUSION (I≡L) and K3 DESPARATLY (A≡E) may define partial K4 alphabet constraints. Tests 9 alphabets: KRYPTOS/PALIMPSEST/ABSCISSA × {I↔L swap, A↔E swap, both swaps}.",
+    "id": "p12_misspelling",
+    "layer_count": 3,
+    "name": "P12 — Misspelling-Derived Alphabets",
+    "priority": 12,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 15840,
+    "description": "Tests 11 sculptor/location/crib-derived keywords (SANBORN, LANGLEY, SCHEIDT, WENDELL, NORTHEAST, BERLIN, CLOCK, SHADOW, BETWEEN, COMPASS, DIGETAL) as keyed-alphabet seeds in the 3-layer composite sweep. CIA timestamps tested first.",
+    "id": "p11_alt_keywords",
+    "layer_count": 3,
+    "name": "P11 — Alternative Keyed-Alphabet Keywords",
+    "priority": 11,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 19,
+    "description": "Constraint satisfaction over the 24 known (position, shift) pairs from all 4 crib windows. For key lengths 2–20, checks if any period is consistent with EAST/NORTHEAST/BERLIN/CLOCK shifts. Consistent lengths have their partial key completed via exhaustive enumeration.",
+    "id": "p18_key_csp",
+    "layer_count": 1,
+    "name": "P18 — Repeating-Key CSP",
+    "priority": 18,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 46232,
+    "description": "Tests whole cipher families against the 24 crib letters instead of sampling keys: ciphertext/plaintext autokey (every lag), linear keys, Gronsfeld digit keys, running keys over the sculpture corpus, and periodic keys composed with every columnar transposition (widths 2-9) and the phase 6-7 geometric permutations, in both layer orders.",
+    "id": "p21_crib_constraints",
+    "layer_count": 2,
+    "name": "P21 — Crib-Constraint Engine",
+    "priority": 21,
+    "runnable": true,
+    "status": "Complete"
+   },
+   {
+    "combo_estimate": 11900000,
+    "description": "Covers the gaps P21 left open: linear-recurrence keys, periodic keys with an arbitrary mixed alphabet (letter-swap masking), dial keys (clock, 24-hour ring, compass degrees), routes along every compass bearing, Hill 4x4 and 5x5, running keys from any English text, and the published full-plaintext reconstruction tested against every family.",
+    "id": "p22_frontier_checks",
+    "layer_count": 2,
+    "name": "P22 — Frontier Checks",
+    "priority": 22,
+    "runnable": true,
+    "status": "Complete"
+   },
+   {
+    "combo_estimate": 36,
+    "description": "K2 coordinate digits 3,8,5,7,6,5 (N) and 7,7,8,4,4 (W) as row-header indices in a straddling checkerboard. Tests 6 row-header pairs × 3 letter orderings × 2 digit-stream converters. Checks encoding distribution and decoding for crib matches.",
+    "id": "p15_straddling_checkerboard",
+    "layer_count": 1,
+    "name": "P15 — K2 Coordinate Straddling Checkerboard",
+    "priority": 15,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 1,
+    "description": "Loads all K4_*_NULL.json artifacts, extracts candidate_text from each, and runs a sliding-window n-gram frequency analysis over positions 0-21 (before EAST crib). Flags English fragments recurring in >3% of candidates as partial-plaintext anchors.",
+    "id": "p16_corpus_miner",
+    "layer_count": 0,
+    "name": "P16 — Candidate Corpus Fragment Mining",
+    "priority": 16,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 18,
+    "description": "Tests 9 name-derived keyed alphabets: SCHEIDT (most important — designed cipher with Sanborn), WEBSTER, STUDEMAN, KERR, SANBORN, LANGLEY, ELONKA, OSHEA, KRYPTOS. Same 3-layer composite sweep as P11, CIA timestamps first.",
+    "id": "p19_advisory_keywords",
+    "layer_count": 3,
+    "name": "P19 — Sanborn Advisory Names as Keywords",
+    "priority": 19,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": 32,
+    "description": "Sanborn's UNC Cyrillic Projector (1997) encodes a KGB recruitment manual. 16 transliterated KGB keywords (AGENT, REZIDENT, RAZVEDKA, SLUZHBA, ...) tested as keyed-alphabet seeds in the 3-layer composite sweep.",
+    "id": "p20_cyrillic_projector",
+    "layer_count": 3,
+    "name": "P20 — Cyrillic Projector KGB Keywords",
+    "priority": 20,
+    "runnable": true,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": null,
+    "description": "Repeated-letter keywords (ABSCISSA, PALIMPSEST) produce non-standard columnar groupings. KRYPTOS has no repeated letters so cannot be used here. Run 2026-08-29 behind the geometric front-end (kryptos.k4.myszkowski): null. Not wired to the dashboard.",
+    "id": "p8_myszkowski",
+    "layer_count": 1,
+    "name": "P8 — Myszkowski Transposition",
+    "priority": 8,
+    "runnable": false,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": null,
+    "description": "27-letter cube fractionation cipher. Run 2026-08-29 over 6 keywords x 13 periods (kryptos.k4.trifid): null. Not wired to the dashboard.",
+    "id": "p9_trifid",
+    "layer_count": 1,
+    "name": "P9 — Trifid Cipher",
+    "priority": 9,
+    "runnable": false,
+    "status": "Null"
+   },
+   {
+    "combo_estimate": null,
+    "description": "Variable-length encoding expansion cipher (kryptos.k4.straddling_checkerboard). Run against K4 with K2 coordinate digits as row headers under P15: null.",
+    "id": "p10_straddle",
+    "layer_count": 1,
+    "name": "P10 — Straddle Checkerboard",
+    "priority": 10,
+    "runnable": false,
+    "status": "Null"
+   }
+  ]
+ },
+ "/api/k4/attacks/jobs": {
+  "jobs": []
+ },
+ "/api/k4/attacks/pivot-status": {
+  "bearings": {
+   "cia_berlin_geodesic": {
+    "back_azimuth_deg": 296.58995049087963,
+    "distance_ft": 22081769.9558033,
+    "distance_m": 6730523.4825557675,
+    "forward_azimuth_deg": 44.449987911754555,
+    "note": null,
+    "source": "kryptos.k4.geodesy (WGS84 geodesic, geographiclib)"
+   },
+   "cia_berlin_spherical": {
+    "back_azimuth_deg": null,
+    "distance_ft": 0.0,
+    "distance_m": 0.0,
+    "forward_azimuth_deg": 44.426368349289646,
+    "note": "rounded to 44 deg for the Caesar-shift/clock-offset attacks",
+    "source": "bearing_attack.great_circle_bearing (spherical approximation)"
+   },
+   "kryptos_lodestone_deflection": {
+    "back_azimuth_deg": null,
+    "distance_ft": 0.0,
+    "distance_m": 0.0,
+    "forward_azimuth_deg": 0.0,
+    "note": "Explicitly unmeasured per elonka.com's own Kryptos measurement wish list as of this research pass — do not treat as a precise figure.",
+    "source": "community reporting (unverified)"
+   }
+  },
+  "hypothesis_graph": {
+   "edges": {
+    "BERLIN_WORLD_CLOCK->COORD_SYSTEM_24": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "CLOCK_VIGENERE_LAYER->THREE_LAYER_GEOMETRIC_COMPOSITE": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "COORD_SYSTEM_24->GRID_4X24_PLUS_1": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "DIRECTIONAL_TRAVERSAL->BERLIN_WORLD_CLOCK": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "EASTNORTHEAST->DIRECTIONAL_TRAVERSAL": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "GEOMETRIC_POSITIONAL_TRANSFORM->SUBSTITUTION_LAYER": {
+     "evidence": "/tmp/pytest-of-root/pytest-4/test_null_result_artifact0/sector_null.json",
+     "status": "null",
+     "updated": "2026-12-29T07:15:27.877267Z"
+    },
+    "GRID_4X24_PLUS_1->GEOMETRIC_POSITIONAL_TRANSFORM": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "K4_CIPHERTEXT->EASTNORTHEAST": {
+     "evidence": "Sanborn-confirmed crib; kryptos.k4.keystream_validator.K4_CRIBS",
+     "status": "confirmed"
+    },
+    "KRYPTOS_PHYSICAL_STRUCTURE->COMPASS_LODESTONE": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "KRYPTOS_PHYSICAL_STRUCTURE->FRONT_BACK_LAYERS": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "KRYPTOS_PHYSICAL_STRUCTURE->K4_CIPHERTEXT": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "KRYPTOS_PHYSICAL_STRUCTURE->VIGENERE_TABLEAU_REVERSE": {
+     "evidence": "",
+     "status": "untested"
+    },
+    "SUBSTITUTION_LAYER->CLOCK_VIGENERE_LAYER": {
+     "evidence": "",
+     "status": "untested"
+    }
+   },
+   "nodes": [
+    "KRYPTOS_PHYSICAL_STRUCTURE",
+    "COMPASS_LODESTONE",
+    "FRONT_BACK_LAYERS",
+    "VIGENERE_TABLEAU_REVERSE",
+    "K4_CIPHERTEXT",
+    "EASTNORTHEAST",
+    "DIRECTIONAL_TRAVERSAL",
+    "BERLIN_WORLD_CLOCK",
+    "COORD_SYSTEM_24",
+    "GRID_4X24_PLUS_1",
+    "GEOMETRIC_POSITIONAL_TRANSFORM",
+    "SUBSTITUTION_LAYER",
+    "CLOCK_VIGENERE_LAYER",
+    "THREE_LAYER_GEOMETRIC_COMPOSITE"
+   ]
+  },
+  "hypothesis_graph_mermaid": "flowchart TD\n    KRYPTOS_PHYSICAL_STRUCTURE -.-> COMPASS_LODESTONE\n    KRYPTOS_PHYSICAL_STRUCTURE -.-> FRONT_BACK_LAYERS\n    KRYPTOS_PHYSICAL_STRUCTURE -.-> VIGENERE_TABLEAU_REVERSE\n    KRYPTOS_PHYSICAL_STRUCTURE -.-> K4_CIPHERTEXT\n    K4_CIPHERTEXT ==> EASTNORTHEAST\n    EASTNORTHEAST -.-> DIRECTIONAL_TRAVERSAL\n    DIRECTIONAL_TRAVERSAL -.-> BERLIN_WORLD_CLOCK\n    BERLIN_WORLD_CLOCK -.-> COORD_SYSTEM_24\n    COORD_SYSTEM_24 -.-> GRID_4X24_PLUS_1\n    GRID_4X24_PLUS_1 -.-> GEOMETRIC_POSITIONAL_TRANSFORM\n    GEOMETRIC_POSITIONAL_TRANSFORM -- null --> SUBSTITUTION_LAYER\n    SUBSTITUTION_LAYER -.-> CLOCK_VIGENERE_LAYER\n    CLOCK_VIGENERE_LAYER -.-> THREE_LAYER_GEOMETRIC_COMPOSITE",
+  "total_candidates_tested": 556992
+ },
+ "/api/k4/ledger": {
+  "counts": {
+   "eliminated": 26,
+   "open": 5,
+   "sampled_null": 8,
+   "statistical": 7
+  },
+  "entries": [
+   {
+    "evidence": "8 of 9 plaintext letters that repeat within the cribs map to different ciphertext letters; a fixed substitution cannot do that",
+    "family": "Monoalphabetic substitution, no transposition",
+    "id": "monoalphabetic_direct",
+    "module": "kryptos.k4.crib_constraints.monoalphabetic_conflicts",
+    "scope": "any alphabet",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "IC is unchanged by both steps, so English plaintext would give ~0.066; K4 gives 0.0361. Strong statistical evidence, not an exhaustive proof, because a transposition moves the crib positions",
+    "family": "Monoalphabetic substitution combined with a transposition",
+    "id": "monoalphabetic_with_transposition",
+    "module": "kryptos.k4.ic_profile",
+    "scope": "any alphabet, any transposition",
+    "test": "tests/functional/test_k4_documented_facts.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "every period has at least one crib pair in the same key slot with different key values",
+    "family": "Periodic polyalphabetic, no transposition (Vigenère, Beaufort, Variant, Quagmire III KRYPTOS)",
+    "id": "direct_periodic",
+    "module": "kryptos.k4.key_csp.periodic_family_consistency",
+    "scope": "periods 1-26",
+    "test": "tests/functional/test_k4_documented_facts.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors below period 26 (period 26 applies one constraint and passes by chance)",
+    "family": "Quagmire I / II / III with any dictionary word as the alphabet keyword",
+    "id": "dictionary_quagmire",
+    "module": "kryptos.k4.crib_constraints.keyword_alphabet_scan",
+    "scope": "231,933 distinct keyed alphabets (web2 + GCIDE), periods 1-25",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no consistent constant offset at any tested lag",
+    "family": "Ciphertext autokey (key = earlier ciphertext letter + constant)",
+    "id": "ciphertext_autokey",
+    "module": "kryptos.k4.crib_constraints.ciphertext_autokey",
+    "scope": "lags 1-71, five families; lag 72 survives on two constraints (chance level)",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no consistent constant offset",
+    "family": "Plaintext autokey (key = earlier plaintext letter + constant)",
+    "id": "plaintext_autokey",
+    "module": "kryptos.k4.crib_constraints.plaintext_autokey",
+    "scope": "lags 1-11 and 31-51; lags 12, 30, 52 have one crib pair and 13-29, 53-96 have none, so those stay untestable",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no parameter set reproduces the 24 crib key values",
+    "family": "Linear (a*i + b) and progressive (K[i mod p] + d*floor(i/p)) keys",
+    "id": "arithmetic_keys",
+    "module": "kryptos.k4.crib_constraints.linear_key / progressive_key",
+    "scope": "all a, b; periods 1-26 with every step d; five families",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "every alphabet needs a crib shift of 23 or more",
+    "family": "Gronsfeld / Gromark digit keys (0-9) on a keyed alphabet",
+    "id": "digit_keys",
+    "module": "kryptos.k4.crib_constraints.digit_key",
+    "scope": "15 Kryptos-related keyword alphabets, both directions",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "best alignment agrees on 7-8 of 24, the same as a shuffled-text control",
+    "family": "Running key from sculpture texts",
+    "id": "sculpture_running_key",
+    "module": "kryptos.k4.crib_constraints.running_key_scan",
+    "scope": "K1-K3 plaintexts and ciphertexts, K1-K4 ciphertext, KRYPTOS tableau rows, K0 Morse words, Weltzeituhr cities; forward and reversed; every alignment; any constant offset",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors; the few at periods 23-26 are chance-level and decrypt to noise",
+    "family": "Columnar transposition composed with a periodic key, either order",
+    "id": "columnar_plus_periodic",
+    "module": "kryptos.k4.crib_constraints.columnar_period_scan",
+    "scope": "widths 2-9 (all column orders; the default suite run), periods 1-22, five families; width 10 checked to period 20",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors",
+    "family": "Phase 6-7 24-column geometric permutations composed with a periodic key, either order",
+    "id": "geometry_plus_periodic",
+    "module": "kryptos.k4.crib_constraints.geometry_period_scan",
+    "scope": "7,680 mappings (20 routes x 8 reflections x 24 rotations x 2 remainder modes), periods 1-22",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "the 24 crib key values give a linear system with no solution over GF(2) or GF(13)",
+    "family": "Sum of two periodic keys (e.g. PALIMPSEST + ABSCISSA), any keywords",
+    "id": "double_periodic",
+    "module": "kryptos.k4.crib_constraints.double_periodic_consistency",
+    "scope": "every pair of periods with p1 + p2 <= 24, five families (pairs with p1 + p2 >= 25 have more unknowns than crib equations and stay untestable)",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors",
+    "family": "Quagmire IV with one keyword from Kryptos vocabulary and the other from the dictionary",
+    "id": "quagmire4_anchor_dictionary",
+    "module": "kryptos.k4.crib_constraints.quagmire4_scan",
+    "scope": "43 vocabulary words x 231,933 dictionary alphabets, both roles, periods 1-22",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "near-miss counts sit inside the range of 15 shuffled-ciphertext controls: columnar 368 vs 206-563 (6 of 15 controls at or above it), geometric 325 vs 250-449 (12 of 15 at or above); nothing below period 16 gets within 2 errors",
+    "family": "Columnar / geometric transposition + periodic key, allowing up to 2 wrong crib letters",
+    "id": "periodic_transposition_with_errors",
+    "module": "kryptos.k4.crib_constraints.tolerance_study",
+    "scope": "widths 2-9 and 7,680 geometric mappings, periods 1-22, five families",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "K4 contains all 26 letters; these ciphers emit at most 25 (or 5-6), and transposition cannot change the letter set",
+    "family": "Playfair, Two-Square, Four-Square, 5x5 Bifid, Polybius, ADFGX, ADFGVX as the last layer",
+    "id": "short_output_alphabet",
+    "module": "kryptos.k4.structural_checks.output_alphabet_eliminations",
+    "scope": "any key, with or without a transposition",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no null count and period reproduce the crib key values",
+    "family": "Periodic key with null letters inserted between the two crib blocks (masking)",
+    "id": "nulls_between_cribs",
+    "module": "kryptos.k4.structural_checks.null_gap_periodic",
+    "scope": "1-29 nulls, periods 1-23, five families",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "the crib blocks give an unsolvable linear system over GF(2) or GF(13)",
+    "family": "Hill 2x2 and 3x3, no transposition",
+    "id": "hill_small",
+    "module": "kryptos.k4.structural_checks.hill_consistency",
+    "scope": "every block alignment, both directions; 4x4 and up have too few crib blocks to test",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors",
+    "family": "K3-style double rotational transposition + periodic key, either order",
+    "id": "k3_double_rotation",
+    "module": "kryptos.k4.structural_checks.double_rotation_period_scan",
+    "scope": "0-11 null pads (end or start), all divisor widths, 6 rotation types per stage (21,096 layouts), periods 1-22, five families",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors",
+    "family": "Ciphertext autokey applied before a columnar transposition",
+    "id": "columnar_autokey",
+    "module": "kryptos.k4.structural_checks.transposition_autokey_scan",
+    "scope": "widths 2-7, every column order, every lag with 4+ constraints, every offset, five families",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "best alignments reproduce 7-10 of 24 crib key values, the same as shuffled-text controls (an exact key would reproduce all 24)",
+    "family": "Columnar transposition composed with a running key from sculpture texts, either order",
+    "id": "transposition_plus_running_key",
+    "module": "kryptos.k4.structural_checks.transposition_running_key_scan",
+    "scope": "widths 2-6 (all column orders), 22 corpus texts, every alignment and offset, five families",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "exact difference-vector index over same-slot crib pairs; zero survivors at every other period",
+    "family": "Quagmire IV with both keywords from the full dictionary",
+    "id": "quagmire4_dictionary_pairs",
+    "module": "kryptos.k4.crib_constraints.quagmire4_dictionary_scan",
+    "scope": "231,933 x 231,933 keyed alphabets (~5.4e10 pairs), periods 1-22; period 16 applies only 8 constraints and leaves 5 chance pairs, which decrypt to noise",
+    "test": "tests/functional/test_k4_crib_constraints.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "crib shifts reach 17-25, above the clock's maximum row value of 11; Sanborn says BERLIN CLOCK means the Weltzeituhr",
+    "family": "Mengenlehreuhr (Set Theory Clock) lamp states as keys, alone or in composites",
+    "id": "berlin_clock_keys",
+    "module": "kryptos.k4.composite_sweep, kryptos.k4.three_layer_composite",
+    "scope": "720 states single-layer; priority timestamps in 2- and 3-layer composites",
+    "test": "tests/functional/test_k4_three_layer_composite.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "no candidate matched a positional crib",
+    "family": "Geometric permutations with keystreams read off the KRYPTOS tableau",
+    "id": "geometric_tableau_sweeps",
+    "module": "kryptos.k4.geometry_combined_sweep",
+    "scope": "~2.4M candidates across phases 6-7",
+    "test": "tests/functional/test_k4_geometry_combined_sweep.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "no crib hits",
+    "family": "ADFGVX, Nihilist, Trifid, Bifid, Playfair, Four-Square, straddling checkerboard",
+    "id": "fractionating",
+    "module": "kryptos.k4.classical_cipher_sweep and per-cipher modules",
+    "scope": "Kryptos-related keywords only",
+    "test": "tests/functional/test_k4_classical_cipher_sweep.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "no consistent matrix produced readable text",
+    "family": "Hill cipher",
+    "id": "hill",
+    "module": "kryptos.k4.hill_constraints, kryptos.k4.clock_hill_attack",
+    "scope": "2x2 and 3x3 keys derived from BERLIN/CLOCK crib pairs and clock states",
+    "test": "tests/functional/test_k4_clock_hill_attack.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "no crib hits",
+    "family": "Keyed alphabets from World Clock cities, K0 Morse, advisory names, Cyrillic Projector words",
+    "id": "keyword_seeded_composites",
+    "module": "kryptos.k4.world_clock_cities, k0_morse_keywords, advisory_keywords, cyrillic_projector",
+    "scope": "hand-assembled keyword lists inside 3-layer composites",
+    "test": "tests/functional/",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "no crib hits",
+    "family": "Shadow angles, solar azimuth, topper rotation, bearings as route directions",
+    "id": "physical_readings",
+    "module": "kryptos.k4.solar_geometry, clock_rotation, bearing_attack",
+    "scope": "computed angles and sourced timestamps",
+    "test": "tests/functional/",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "best pair matches 5 of 24 crib letters; implementation reproduces Byrne's published example",
+    "family": "Chaocipher (self-modifying alphabets)",
+    "id": "chaocipher",
+    "module": "kryptos.k4.structural_checks.chaocipher_scan",
+    "scope": "1,936 ordered pairs of keyed starting alphabets from Kryptos vocabulary",
+    "test": "tests/functional/test_k4_structural_checks.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "alignments 1 and 2: no matrix fits the five crib blocks; alignments 0 and 3: the only matrices that fit are not invertible mod 26, so they cannot be a Hill key",
+    "family": "Hill 4x4, no transposition",
+    "id": "hill_4x4",
+    "module": "kryptos.k4.frontier_checks.hill_exhaustive",
+    "scope": "all four block alignments, every matrix",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "the linear system from consecutive crib key values has no solution over GF(2) or GF(13)",
+    "family": "Keys from a linear recurrence K[i] = c1*K[i-1] + ... + cn*K[i-n] + d (Gromark / Fibonacci style)",
+    "id": "recurrence_keys",
+    "module": "kryptos.k4.frontier_checks.recurrence_key",
+    "scope": "orders 1-7, any coefficients and primer, five families",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "difference equations mod 26 solved exactly (union-find); random ciphertexts pass 0% of the time at period 12, so the check has teeth over this range",
+    "family": "Periodic key plus an arbitrary (not keyword-built) alphabet on one side; covers letter-for-letter masking such as letter swaps",
+    "id": "mixed_alphabet_periodic",
+    "module": "kryptos.k4.frontier_checks.general_alphabet_periodic",
+    "scope": "mixed plaintext alphabet: periods 1-12; mixed ciphertext alphabet: periods 1-15",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no parameter set reproduces the 24 crib key values",
+    "family": "Key read per letter from a dial advancing a fixed step (clock face, 24-hour ring, compass degrees)",
+    "id": "dial_keys",
+    "module": "kryptos.k4.frontier_checks.dial_key_scan",
+    "scope": "dials of 12, 24, 60, 360, 720 and 1440 positions; every start, step and offset; scaled and mod-26 readings; five families",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "zero survivors; covers the route construction for whatever the compass-rose bearing turns out to be",
+    "family": "Text read off a grid along a compass bearing, plus a periodic key, either order",
+    "id": "bearing_routes",
+    "module": "kryptos.k4.frontier_checks.bearing_route_scan",
+    "scope": "every whole-degree bearing, grid widths 4-24 (9,111 distinct routes), periods 1-22",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "no family and no key turns the reconstructed text into K4; its implied running keys score as random, not English",
+    "family": "The solvekryptos.com reconstruction (all 97 letters) as the plaintext of any tested family",
+    "id": "reconstruction_as_plaintext",
+    "module": "kryptos.k4.frontier_checks.reconstruction_suite",
+    "scope": "periodic, progressive and double-periodic keys to period 48; autokey; linear; recurrence to order 40; mixed alphabets to period 48; Hill 2x2-9x9; dial keys; Quagmire I-IV with dictionary keywords; columnar widths 2-9, the geometric mappings, double rotation and bearing routes, each with a periodic key to period 48",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "exact depth-first search over column orders: no column order fits the cribs in this scope",
+    "family": "Columnar transposition widths 10-14 (10! to 14! column orders) + periodic key, either order",
+    "id": "wide_columnar_plus_periodic",
+    "module": "kryptos.k4.frontier_checks.wide_columnar_scan",
+    "scope": "key applied first: periods 1-22 except 17 (widths 12-14) and 18 (width 14); transposition first: periods 1-17",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "every surviving order was decrypted under every key the cribs allow (up to two free key slots enumerated); the best English score is 0.16, where English scores about 1 and a planted solution is recovered",
+    "family": "Columnar widths 12-14 + periodic key: the column orders that do fit the cribs",
+    "id": "wide_columnar_crib_survivors",
+    "module": "kryptos.k4.frontier_checks.wide_columnar_scan",
+    "scope": "key first, period 17 (widths 12-14: 46 orders) and period 18 (width 14: 196 orders); transposition first, period 18 (width 14: 91 orders)",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "no phrase reproduces the 24 crib key values",
+    "family": "Long periodic keys spelled from Kryptos words (e.g. PALIMPSESTABSCISSAKRYPTOS), no transposition",
+    "id": "vocabulary_phrase_keys",
+    "module": "kryptos.k4.frontier_checks.vocabulary_phrase_keys",
+    "scope": "24,696 ordered phrases of 2-3 words from the 43-word Kryptos vocabulary, 27-60 letters, every starting offset, five families",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "eliminated"
+   },
+   {
+    "evidence": "the key letters over the two crib runs score as random under an English n-gram model; fewer than 1 in 2,000 real English fragment pairs score that low",
+    "family": "Running key taken from any English text (not a known one), no transposition",
+    "id": "running_key_unknown_english",
+    "module": "kryptos.k4.frontier_checks.running_key_english",
+    "scope": "five families",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "K4's best key-fragment score sits inside the range of shuffled-ciphertext controls",
+    "family": "Columnar transposition plus a running key from any English text (key applied first)",
+    "id": "columnar_running_key_unknown_english",
+    "module": "kryptos.k4.frontier_checks.transposition_running_key_english",
+    "scope": "widths 2-8, every column order, five families",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "alignments 2 and 3: no matrix fits the cribs; alignment 4: all 11.9M fitting matrices scored, best 0.36 on the English scale (planted key 0.93); alignments 0-1: a row-by-row beam search finds 0.67 and 0.48, inside the 0.50-0.72 it finds on random ciphertexts (planted key 0.94)",
+    "family": "Hill 5x5, no transposition",
+    "id": "hill_5x5",
+    "module": "kryptos.k4.frontier_checks.hill_rowspace_search / hill_beam_search",
+    "scope": "all five alignments",
+    "test": "tests/functional/test_k4_frontier_checks.py",
+    "tier": "statistical"
+   },
+   {
+    "evidence": "no sufficiently constrained K4 crib-consistent hit in this finite candidate set; underconstrained matches are reported separately; a planted positive control recovers a known order",
+    "family": "Long World Clock city-derived keyed columnar orders combined with periodic substitution",
+    "id": "keyed_columnar_frontier",
+    "module": "kryptos.k4.keyed_columnar_frontier.run_keyed_columnar_frontier",
+    "scope": "widths 15–26; transcribed city labels and city+KRYPTOS/PALIMPSEST/ABSCISSA in both orders; periods 1–22; three keyed-alphabet seeds; five substitution families; both layer orders",
+    "test": "tests/functional/test_k4_keyed_columnar_frontier.py",
+    "tier": "sampled_null"
+   },
+   {
+    "evidence": "",
+    "family": "Hill 6x6 and larger",
+    "id": "hill_large",
+    "module": "kryptos.k4.frontier_checks.hill_exhaustive",
+    "scope": "too few full crib blocks per alignment; needs a transposition hypothesis or partial blocks",
+    "test": "",
+    "tier": "open"
+   },
+   {
+    "evidence": "",
+    "family": "Long keys from other generation rules; running keys from a non-English or unknown-language text",
+    "id": "keys_beyond_crib_reach",
+    "module": "",
+    "scope": "recurrence, dial, progressive and English running keys are now covered; any other rule has to be named before it can be tested",
+    "test": "",
+    "tier": "open"
+   },
+   {
+    "evidence": "",
+    "family": "Masking that is not letter-for-letter (inserted or dropped letters inside words, respellings that change length)",
+    "id": "masking_other_forms",
+    "module": "",
+    "scope": "letter-for-letter masking is covered by mixed_alphabet_periodic; nulls between the cribs by nulls_between_cribs",
+    "test": "",
+    "tier": "open"
+   },
+   {
+    "evidence": "",
+    "family": "Per-letter keys from a lookup rather than a steady dial (e.g. a Weltzeituhr city or time zone per letter)",
+    "id": "procedural_per_position_keys",
+    "module": "",
+    "scope": "needs the Weltzeituhr plate order and a reading-to-key rule",
+    "test": "",
+    "tier": "open"
+   },
+   {
+    "evidence": "",
+    "family": "The compass-rose bearing as a key seed in constructions other than a route or a dial",
+    "id": "compass_rose_bearing",
+    "module": "kryptos.k4.physical_geometry",
+    "scope": "routes along any whole-degree bearing and dial keys are eliminated; the measured bearing would still narrow other constructions",
+    "test": "",
+    "tier": "open"
+   }
+  ],
+  "latest_run": null
+ },
+ "/api/k4/world-clock/hypothesis": {
+  "ciphertext_length": 97,
+  "delimiter": "X",
+  "delimiter_count": 5,
+  "delimiter_positions_zero_based": [
+   20,
+   36,
+   48,
+   58,
+   74
+  ],
+  "historical_baseline": {
+   "difference_letters_minus_city_names": 12,
+   "interpretation": "The 92 non-delimiter letters do not map one-to-one to the documented 80 original city names without an additional, independently justified rule.",
+   "original_city_names": 80,
+   "segment_letters_total": 92,
+   "source": "Official Urania World Clock history page; original display described as 80 city names across 24 time zones.",
+   "source_url": "https://www.weltzeituhr-berlin.de/en/urania-worldtimeclock"
+  },
+  "hypothesis_id": "world_clock_keyed_relabel_x_delimiters_v1",
+  "keyed_alphabet": "KRYPTOSABCDEFGHIJLMNQUVWXZ",
+  "limitations": [
+   "The inverse keyed-alphabet relabeling and X delimiter choice are a specified candidate, not an established K4 mechanism.",
+   "The segment lengths are not a match to the documented 80-city original display.",
+   "No physical plate order, UTC assignment, clock orientation, or plaintext is inferred.",
+   "A crib-conditioned fit is not independent validation; rotation and shuffled controls are descriptive only and do not account for hypothesis-selection bias."
+  ],
+  "matches_recorded_segment_lengths": true,
+  "rotation_control": {
+   "interpretation": "Circular-alignment sensitivity check only. The target segment lengths were observed from this same stream, so this is not an independent significance test.",
+   "offsets_matching_recorded_segment_lengths": [
+    0
+   ],
+   "tested_circular_offsets": 97,
+   "unique_segment_length_signatures": 97
+  },
+  "segment_lengths": [
+   20,
+   15,
+   11,
+   9,
+   15,
+   22
+  ],
+  "segments": [
+   {
+    "index": 0,
+    "length": 20,
+    "text": "FIABVFYFNOVRIGFRPMII"
+   },
+   {
+    "index": 1,
+    "length": 15,
+    "text": "MRBWUUDBTNAGGFE"
+   },
+   {
+    "index": 2,
+    "length": 11,
+    "text": "EUGQUGGLAZZ"
+   },
+   {
+    "index": 3,
+    "length": 9,
+    "text": "HEQARVKPH"
+   },
+   {
+    "index": 4,
+    "length": 15,
+    "text": "PTMITCDWEESZMDA"
+   },
+   {
+    "index": 5,
+    "length": 22,
+    "text": "NKAZYEQJKPNAVOVHVLAJHB"
+   }
+  ],
+  "shuffled_control": {
+   "character_multiset_preserved": true,
+   "exact_signature_hits": 0,
+   "input_delimiter_count": 5,
+   "interpretation": "Descriptive conditional control only, not a p-value or independent evidence. The target signature was observed after inspecting this stream, and selection across delimiters, alphabets, transformations, orientations, and other patterns is not accounted for.",
+   "method": "uniform random permutation of stream characters; exact character multiset preserved",
+   "observed_hit_rate": 0.0,
+   "sample_size": 5000,
+   "seed": 20261015,
+   "target_segment_lengths": [
+    20,
+    15,
+    11,
+    9,
+    15,
+    22
+   ]
+  },
+  "status": "diagnostic_only",
+  "transformation": "inverse keyed-alphabet index relabeling: keyed alphabet letter -> A-Z at same index",
+  "transformed_stream": "FIABVFYFNOVRIGFRPMIIXMRBWUUDBTNAGGFEXEUGQUGGLAZZXHEQARVKPHXPTMITCDWEESZMDAXNKAZYEQJKPNAVOVHVLAJHB"
+ },
+ "/api/runs": {
+  "count": 0,
+  "db_enabled": true,
+  "runs": []
+ },
+ "/api/status": {
+  "db_enabled": true,
+  "latest_run": null,
+  "table_counts": {
+   "campaign_runs": 0,
+   "candidates": 0,
+   "strategy_kb": 0,
+   "vault_payloads": 0
+  }
+ },
+ "cli": {
+  "ledger": {
+   "command": "kryptos ledger | head -n 8",
+   "output": "### Eliminated (exhaustive, with a positive control)\n\n| Family | Scope | Evidence | Module |\n|---|---|---|---|\n| Monoalphabetic substitution, no transposition | any alphabet | 8 of 9 plaintext letters that repeat within the cribs map to different ciphertext letters; a fixed substitution cannot do that | `kryptos.k4.crib_constraints.monoalphabetic_conflicts` |\n| Periodic polyalphabetic, no transposition (Vigenère, Beaufort, Variant, Quagmire III KRYPTOS) | periods 1-26 | every period has at least one crib pair in the same key slot with different key values | `kryptos.k4.key_csp.periodic_family_consistency` |\n| Quagmire I / II / III with any dictionary word as the alphabet keyword | 231,933 distinct keyed alphabets (web2 + GCIDE), periods 1-25 | zero survivors below period 26 (period 26 applies one constraint and passes by chance) | `kryptos.k4.crib_constraints.keyword_alphabet_scan` |\n| Ciphertext autokey (key = earlier ciphertext letter + constant) | lags 1-71, five families; lag 72 survives on two constraints (chance level) | no consistent constant offset at any tested lag | `kryptos.k4.crib_constraints.ciphertext_autokey` |"
+  },
+  "sections-decrypt": {
+   "command": "kryptos sections-decrypt --section K3",
+   "output": "{\n  \"section\": \"K3\",\n  \"plaintext\": \"SLOWLYDESPARATLYSLOWLYTHEREMAINSOFPASSAGEDEBRISTHATENCUMBEREDTHELOWERPARTOFTHEDOORWAYWASREMOVEDWITHTREMBLINGHANDSIMADEATINYBREACHINTHEUPPERLEFTHANDCORNERANDTHENWIDENINGTHEHOLEALITTLEIINSERTEDTHECANDLEANDPEEREDINTHEHOTAIRESCAPINGFROMTHECHAMBERCAUSEDTHEFLAMETOFLICKERBUTPRESENTLYDETAILSOFTHEROOMWITHINEMERGEDFROMTHEMISTXCANYOUSEEANYTHINGQ\"\n}"
+  }
+ }
+}

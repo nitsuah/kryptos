@@ -1,0 +1,8 @@
+%% How a cipher family gets its ledger verdict (src/kryptos/k4/hypothesis_ledger.py)
+flowchart LR
+  F["Cipher family"] --> C{"Positive control:<br/>does the check find a<br/>planted key?"}
+  C -- no --> X["The check is broken<br/>and settles nothing"]
+  C -- yes --> K["Try every key in the<br/>stated range"]
+  K --> M{"Does any key fit the<br/>24 known letters?"}
+  M -- none --> E["Eliminated,<br/>for that range only"]
+  M -- some --> S["Survivors are candidates<br/>to examine, not a solution"]

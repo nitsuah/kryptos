@@ -9,6 +9,8 @@
 
 [![The 97 letters of K4, with the four known words EAST, NORTHEAST, BERLIN and CLOCK highlighted](./docs/screenshots/k4-grid.png)](https://kryptos.nitsuah.io)
 
+[Watch the 20-second tour](./docs/launch/kryptos-launch.mp4), recorded from the app.
+
 Inspired by *The Unexplained* with William Shatner, I set out to solve Kryptos using Python.
 
 Kryptos is the copper sculpture Jim Sanborn installed at CIA headquarters in 1990. Three of its four passages (K1–K3)
@@ -303,11 +305,23 @@ MIT. See `LICENSE`.
 
 ![Architecture](./docs/diagrams/architecture.svg)
 
+**Elimination** — [`docs/diagrams/elimination.svg`](./docs/diagrams/elimination.svg) · source [`docs/diagrams/elimination.mmd`](./docs/diagrams/elimination.mmd)
+
+![Elimination](./docs/diagrams/elimination.svg)
+
 ### Screenshots
 
 **Attacks module** — [`docs/screenshots/attacks-module.png`](./docs/screenshots/attacks-module.png)
 
 ![Attacks module](./docs/screenshots/attacks-module.png)
+
+**Cli ledger** — [`docs/screenshots/cli-ledger.png`](./docs/screenshots/cli-ledger.png)
+
+![Cli ledger](./docs/screenshots/cli-ledger.png)
+
+**Cli sections decrypt** — [`docs/screenshots/cli-sections-decrypt.png`](./docs/screenshots/cli-sections-decrypt.png)
+
+![Cli sections decrypt](./docs/screenshots/cli-sections-decrypt.png)
 
 **K4 grid** — [`docs/screenshots/k4-grid.png`](./docs/screenshots/k4-grid.png)
 
@@ -332,5 +346,9 @@ MIT. See `LICENSE`.
 **System module** — [`docs/screenshots/system-module.png`](./docs/screenshots/system-module.png)
 
 ![System module](./docs/screenshots/system-module.png)
+
+**World clock** — [`docs/screenshots/world-clock.png`](./docs/screenshots/world-clock.png)
+
+![World clock](./docs/screenshots/world-clock.png)
 
 <!-- visual-docs:end -->
