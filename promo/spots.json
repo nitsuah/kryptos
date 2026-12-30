@@ -9,6 +9,7 @@
       "title": "Vigenère Cipher",
       "category": "Cipher Implementations",
       "screenshots": [
+        "docs/screenshots/k4-grid.png",
         "docs/screenshots/k4-module.png"
       ],
       "spots": []
@@ -168,9 +169,10 @@
       "id": "berlin-clock-hypothesis",
       "title": "Berlin Clock Hypothesis",
       "category": "Specialized K4 Modules",
-      "screenshots": [],
-      "spots": [],
-      "visual": "none"
+      "screenshots": [
+        "docs/screenshots/world-clock.png"
+      ],
+      "spots": []
     },
     {
       "id": "composite-parameter-sweep",
@@ -592,17 +594,19 @@
       "id": "k4-hypothesis-ledger",
       "title": "K4 hypothesis ledger",
       "category": "HTTP API (FastAPI)",
-      "screenshots": [],
-      "spots": [],
-      "visual": "none"
+      "screenshots": [
+        "docs/screenshots/ledger-module.png"
+      ],
+      "spots": []
     },
     {
       "id": "k4-attack-jobs",
       "title": "K4 attack jobs",
       "category": "HTTP API (FastAPI)",
-      "screenshots": [],
-      "spots": [],
-      "visual": "none"
+      "screenshots": [
+        "docs/screenshots/attacks-module.png"
+      ],
+      "spots": []
     },
     {
       "id": "health",
@@ -640,7 +644,10 @@
       "id": "cli-interface",
       "title": "CLI Interface",
       "category": "Development Tools",
-      "screenshots": [],
+      "screenshots": [
+        "docs/screenshots/cli-ledger.png",
+        "docs/screenshots/cli-sections-decrypt.png"
+      ],
       "spots": []
     },
     {
@@ -695,17 +702,19 @@
       "id": "k1-k2-vigen-re",
       "title": "K1/K2 Vigenère",
       "category": "Test Coverage & Reliability",
-      "screenshots": [],
-      "spots": [],
-      "visual": "none"
+      "screenshots": [
+        "docs/screenshots/lab-module.png"
+      ],
+      "spots": []
     },
     {
       "id": "k3-transposition",
       "title": "K3 Transposition",
       "category": "Test Coverage & Reliability",
-      "screenshots": [],
-      "spots": [],
-      "visual": "none"
+      "screenshots": [
+        "docs/screenshots/cli-sections-decrypt.png"
+      ],
+      "spots": []
     },
     {
       "id": "test-suite",
