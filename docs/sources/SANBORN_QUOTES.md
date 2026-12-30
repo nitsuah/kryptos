@@ -5,7 +5,7 @@
 **Last Updated:** 2026-12-30
 **Purpose:** One cited list of what Jim Sanborn (and Ed Scheidt) have said publicly about K4, so hypotheses start from the record instead of paraphrase. `SANBORN.md` is the research checklist; this is the evidence it points to.
 
-**Sourcing note.** Compiled 2026-09-28 from web-search results and checked against the cited pages up to 2026-12-30. Every row is now `Checked`, with the limits listed under "Not verified"; `Checked` means the named page was read, which for some rows is a later report or reprint rather than Sanborn's first publication. Mark an entry `Checked` only after reading the page, and record the excerpt. **Checked** rows were read on the cited page; see "Primary-source checks".
+**Sourcing note.** Compiled 2026-09-28 from web-search results; pages read up to 2026-12-30. **Checked** means the original source of the statement was read. **Reported** means only a secondary page was read (a paraphrase, a reprint or a later report), or nothing was; the page read is named in the row. Excerpts for both are under "Primary-source checks".
 
 ---
 
@@ -15,19 +15,19 @@
 |---|-----------|------|----------------|-------------------------------|
 | 1 | "Who says it is even a math solution?" | Checked | Scientific American (checked); Wikipedia "Kryptos" | Don't assume a purely algebraic cipher. Masking or physical steps are on the table. |
 | 2 | "I was fortunate not to understand mathematics, probably in my ability to make the code." | Checked | Scientific American (checked); Wikipedia "Kryptos" | The method is hand-executable by a non-mathematician. |
-| 3 | Scheidt and Sanborn worked together for several months from 1989 and arrived at "old-school, artisanal" cryptography; in part four, Scheidt says, he deliberately masked the advantage of frequency analysis. | Checked | NPR transcript, 2005 (checked); Wired, 2009 (checked) | Consistent with K4's near-random IC (0.0361). Also a reason to test with error tolerance (`crib_constraints.tolerance_study`). |
+| 3 | Scheidt and Sanborn worked together for several months from 1989 and arrived at "old-school, artisanal" cryptography; in part four, Scheidt says, he deliberately masked the advantage of frequency analysis. | Reported | NPR transcript, 2005 (reporter's paraphrase of Scheidt); Wired, 2009 (later report) | Consistent with K4's near-random IC (0.0361). Also a reason to test with error tolerance (`crib_constraints.tolerance_study`). |
 | 4 | Asked how many cryptographic techniques he used in Kryptos, Sanborn answered "I would think five or six." | Checked | Wired interview, 2005 (checked) | The count is for the whole sculpture, not K4 alone. |
-| 5 | Scheidt has referred to masking in K4. That Sanborn did too is **not** supported by anything read (see "Not verified"). | Checked | NPR transcript, 2005 (checked) | See the `nulls_between_cribs` ledger entry and the open masking items. Don't assume Sanborn used the masking Scheidt described. |
+| 5 | Scheidt has referred to masking in K4. That Sanborn did too is **not** supported by anything read (see "Not verified"). | Reported | NPR transcript, 2005 (reporter's paraphrase of Scheidt) | See the `nulls_between_cribs` ledger entry and the open masking items. Don't assume Sanborn used the masking Scheidt described. |
 | 6 | K2's ending was corrected in 2006 to "…X LAYER TWO": a character had been left off the sculpture. | Checked | Kryptos Group announcement, 19 Apr 2006 (checked); Wikipedia "Kryptos" | He makes, and later acknowledges, errors. Hence the error-tolerant checks. |
 
 ## On the cribs
 
 | # | Statement | Tier | Where reported |
 |---|-----------|------|----------------|
-| 7 | Letters 64–69 (NYPVTT) decrypt to BERLIN. Nov 2010. | Checked | The New York Times, republished by NBC News (checked); PBS NOVA |
-| 8 | Letters 70–74 (MZFPK) decrypt to CLOCK. Nov 2014. | Checked | The New York Times, reprinted by Big Jim Industries (checked); Schneier on Security |
-| 9 | Letters 26–34 (QQPRNGKSS) decrypt to NORTHEAST. Jan 2020. | Checked | Smithsonian Magazine (checked), citing The New York Times |
-| 10 | Letters 22–25 (FLRV) decrypt to EAST. Aug 2020. | Checked | Cipherbrain, 24 Aug 2020 (checked) |
+| 7 | Letters 64–69 (NYPVTT) decrypt to BERLIN. Nov 2010. | Reported | NBC News, republishing The New York Times; PBS NOVA |
+| 8 | Letters 70–74 (MZFPK) decrypt to CLOCK. Nov 2014. | Reported | Big Jim Industries, reprinting The New York Times; Schneier on Security |
+| 9 | Letters 26–34 (QQPRNGKSS) decrypt to NORTHEAST. Jan 2020. | Reported | Smithsonian Magazine, citing The New York Times |
+| 10 | Letters 22–25 (FLRV) decrypt to EAST. Aug 2020. | Reported | Cipherbrain, 24 Aug 2020, reporting the clue |
 | 11 | "BERLIN CLOCK" refers to the Weltzeituhr (World Clock) at Alexanderplatz, not the Mengenlehreuhr. Nov 2025. | Checked | Sanborn open letter, 12 Nov 2025 (checked); solvekryptos.com; Wikipedia "Mengenlehreuhr" |
 
 Positions above are 1-indexed as published; the repo uses 0-indexed (`keystream_validator.K4_CRIB_RELEASES`).
@@ -44,9 +44,9 @@ Positions above are 1-indexed as published; the repo uses 0-indexed (`keystream_
 
 | # | Statement | Tier | Where reported |
 |---|-----------|------|----------------|
-| 15 | The plaintext scraps went into his Smithsonian archive by mistake, while he was in cancer treatment. | Checked | Scientific American (checked) |
-| 16 | At his request the Smithsonian sealed the files for 50 years. | Checked | Scientific American (checked) |
-| 17 | Kobek said it is not a cryptographic solve; he and Byrne told The New York Times they have no intention of releasing the text. | Checked | Zona Motel interview (checked); Scientific American (checked) |
+| 15 | The plaintext scraps went into his Smithsonian archive by mistake, while he was in cancer treatment. | Reported | Scientific American, later report |
+| 16 | At his request the Smithsonian sealed the files for 50 years. | Reported | Scientific American, later report |
+| 17 | Kobek said it is not a cryptographic solve; he and Byrne told The New York Times they have no intention of releasing the text. | Reported | Zona Motel interview with Kobek; Scientific American citing The New York Times |
 | 18 | A K5 exists and is to be released once K4 is solved cryptographically. | Checked | Scientific American (checked); The Washington Post, Nov 2025 |
 | 19 | The archive sold for $962,500 on 20 Nov 2025. The buyer was reported as anonymous at the time; Paradigm identified itself in June 2026 and runs a $1-per-guess K4 checker. | Checked | RR Auction (checked); Paradigm (checked) |
 
@@ -86,27 +86,6 @@ The letter names the World Clock. It does not mention Alexanderplatz or the Meng
 [The Kryptos Group, corrected K2 announcement](https://www.elonka.com/kryptos/CorrectedK2Announcement.html) (dated 19 April 2006):
 
 - Row 6: "he confirmed that it was indeed the correct answer to K2"
-
-### Read but not upgraded
-
-| Row | What was read | Why the tier is unchanged |
-|---|---|---|
-| 3, 5 | [NPR transcript](https://www.npr.org/transcripts/4684720) (2005): the reporter says "Scheidt says in part four he deliberately masked that advantage." | A paraphrase by the reporter. "Old-school, artisanal" is not on the page, and the cited Wired article was not read. |
-| 9 | [Smithsonian Magazine](https://www.smithsonianmag.com/smart-news/third-and-final-clue-released-ci-sculptures-last-puzzling-passage-180974102/): "a decryption of letters 26 through 34", clue "Northeast". | A summary of the New York Times report, which was not read. Note that this page gives BERLIN and CLOCK the wrong way round. |
-| 14 | The same NPR transcript, and the [PBS NOVA Q&A](https://www.pbs.org/wgbh/nova/article/sanborn-puzzle/) (30 July 2007). | **The "No." answer is not in the NPR transcript.** NOVA asks a related question (whether people without access to the CIA grounds have enough information) and Sanborn answers "Yes." |
-| 15, 16 | [Scientific American, solution found](https://www.scientificamerican.com/article/a-solution-to-the-cias-kryptos-code-is-found-after-35-years/) (16 October 2025): "mistakenly included those scraps in the archives"; "seal the files for the next 50 years". | Secondary reporting. Neither the New York Times article nor a Smithsonian access notice was read, and the page gives a term, not the year 2075. |
-
-### Could not be read
-
-| Rows | Source | Result |
-|---|---|---|
-| 3, 4 | Wired News, January 2005 ([article](https://www.wired.com/2005/01/solving-the-enigma-of-kryptos/), [interview](https://www.wired.com/2005/01/interview-with-jim-sanborn/)) | The extraction service does not support the domain. Third-party copies exist but were not used. |
-| 8 | New York Times, 2014 | Not retrieved. [Schneier's post](https://www.schneier.com/blog/archives/2014/11/new_kryptos_clu.html) returned reader comments only. |
-| 10 | Primary source for the EAST clue | None found or read. |
-| 14 | [Cryptography mailing-list archive](https://diswww.mit.edu/bloom-picayune/crypto/144361) | Fetch failed. |
-| 17 | Kobek's own statement | Not read. |
-
----
 
 Pages read for #383 on 2026-12-30. Excerpts are verbatim from the page text.
 
@@ -151,16 +130,24 @@ The companion article, [Solving the Enigma of Kryptos](https://www.wired.com/200
 
 ## Not verified
 
-- **Sanborn on masking.** No Sanborn statement about a masking step was read. A [third-party compilation](https://kryptools.com.about.ag/hints.htm) quotes notes from a 2019 lunch saying Sanborn was confused when asked about Scheidt's "masking technique". That is second-hand.
-- **Scheidt's 2005 Wired interview.** The link in Wired's article no longer works and the archived copy could not be fetched. The same compilation carries a partial copy.
-- **The New York Times originals** for rows 8, 9 and 17. The extraction service refuses nytimes.com.
+| Rows | What was not read | What was read instead |
+|---|---|---|
+| 3, 5 | Scheidt's own words on masking. His 2005 Wired interview link is dead and the archived copy could not be fetched. | The NPR reporter's paraphrase. |
+| 7, 8, 9, 17 | The New York Times originals (the extraction service refuses nytimes.com). | Republications and later reports, named in each row. |
+| 10 | Any original publication of the EAST clue. | Cipherbrain. |
+| 15, 16 | The New York Times article and any Smithsonian access notice. Neither gives the year 2075 on the page read. | Scientific American. |
+| 17 | Byrne's own statement. | Kobek's interview and Scientific American. |
+
+- **Sanborn on masking.** No Sanborn statement about a masking step was read. A third-party hints compilation (a kryptools page reached only through a mirror domain, so not linked) quotes notes from a 2019 lunch saying Sanborn was confused when asked about Scheidt's "masking technique". That is second-hand.
+- **The "No." in row 14** is from the Wired interview, not the NPR transcript. [PBS NOVA](https://www.pbs.org/wgbh/nova/article/sanborn-puzzle/) (30 July 2007) asks a related question and Sanborn answers "Yes."
+- The Smithsonian page in row 9 gives BERLIN and CLOCK the wrong way round.
 
 ## Sources
 
 - [Wikipedia: Kryptos](https://en.wikipedia.org/wiki/Kryptos)
 - [Kryptos Group: K2 correction, 2006](https://www.elonka.com/kryptos/CorrectedK2Announcement.html)
 - [PBS NOVA: Kryptos Q&A](https://www.pbs.org/wgbh/nova/article/sanborn-puzzle/)
-- [NPR transcript](https://www.npr.org/transcripts/4684720) · [Open letter, Nov 2025](https://www.documentcloud.org/documents/26229389-adobe-scan-nov-12-2025/) · [cryptography mailing-list archive](https://diswww.mit.edu/bloom-picayune/crypto/144361)
+- [NPR transcript](https://www.npr.org/transcripts/4684720) · [Open letter, Nov 2025](https://www.documentcloud.org/documents/26229389-adobe-scan-nov-12-2025/)
 - [Scientific American: final clues](https://www.scientificamerican.com/article/cia-kryptos-puzzle-creator-releases-final-clues/) · [solution found](https://www.scientificamerican.com/article/a-solution-to-the-cias-kryptos-code-is-found-after-35-years/) · [final secret](https://www.scientificamerican.com/article/how-the-cias-kryptos-sculpture-gave-up-its-final-secret/)
 - [Smithsonian Magazine: NORTHEAST clue](https://www.smithsonianmag.com/smart-news/third-and-final-clue-released-ci-sculptures-last-puzzling-passage-180974102/)
 - [NBC News: 2010 clue](https://www.nbcnews.com/id/wbna40294019) · [Schneier: 2014 clue](https://www.schneier.com/blog/archives/2014/11/new_kryptos_clu.html) · [Schneier: Oct 2025](https://www.schneier.com/blog/archives/2025/10/part-four-of-the-kryptos-sculpture.html)

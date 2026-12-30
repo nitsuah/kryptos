@@ -99,11 +99,11 @@ right tier (see `docs/GOVERN.md`).
   > [Your name and contact information]
   - Priority: P3
   - Type: Research
-- [x] **Source the Weltzeituhr's pre-1997 faces** — done 2026-12-30 (#384): 21 of 24 faces from 1970–1983 photos and nine from 1988, in `docs/sources/WELTZEITUHR_PRE1997.md`. Not obtained: a readable 1989/1990 photo, three faces, and the compass bearing.
+- [x] **Source the Weltzeituhr's pre-1997 faces** — done 2026-12-30 (#384): 21 of 24 faces from 1970–1983 photos and eight from 1988, in `docs/sources/WELTZEITUHR_PRE1997.md`. Not obtained: a readable 1989/1990 photo, three faces, and the compass bearing.
   - Priority: P2
   - Type: Research
 
-- [x] **Check Sanborn's quotes against the cited pages** — done 2026-12-30 (#383). What could not be read is listed under "Not verified" in `docs/sources/SANBORN_QUOTES.md`.
+- [x] **Check Sanborn's quotes against the cited pages** — done 2026-12-30 (#383). Rows without an original-source read are marked Reported; what could not be read is listed under "Not verified" in `docs/sources/SANBORN_QUOTES.md`.
   - Priority: P3
   - Type: Research
 

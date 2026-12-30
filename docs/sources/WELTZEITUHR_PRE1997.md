@@ -5,7 +5,7 @@
 **Last Updated:** 2026-12-30
 **Purpose:** Evidence for the city names and face order of the Alexanderplatz World Clock before 1997 (#384). The 2017 transcription in `kryptos.k4.world_clock_faces_2017` is a different state of the clock.
 
-**Summary.** Dated photographs from 1970 to 1988 were read. Together the 1970–1983 pictures give **21 of the 24 faces**, in order. The plates were changed at least twice before 1997, so no single list is "the pre-1997 clock". The 1988 photograph, the closest to Kryptos' 1990 installation, shows nine faces and differs from the earlier ones. **No 1989 or 1990 photograph with readable plates was found**, three faces were not read in any year, and the compass orientation was not measured.
+**Summary.** Dated photographs from 1970 to 1988 were read. Together the 1970–1983 pictures give **21 of the 24 faces**, in order. The plates were changed at least twice before 1997, so no single list is "the pre-1997 clock". The 1988 photograph, the closest to Kryptos' 1990 installation, shows eight faces, two of them only partly, and differs from the earlier ones. **No 1989 or 1990 photograph with readable plates was found**, three faces were not read in any year, and the compass orientation was not measured.
 
 ---
 
