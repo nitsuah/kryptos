@@ -19,9 +19,9 @@ rare and already well supported. Each guess costs money and may be visible to th
 2. **Eligibility checks (all required).**
    - Passes `kryptos.k4.candidate_checks.check_candidate` with `all_checks_pass: true`: exactly 97 letters,
      all known cribs agree, and the stated family and key reproduce the plaintext from the K4 ciphertext.
-   - Has an entry in the attempt ledger (`/api/k4/ledger`) that records the method, parameters and the
-     control run, so the result can be repeated.
-   - Is not already in the ledger as submitted or rejected (no duplicate guesses).
+   - Has an attempt record that gives the method, parameters and the control run, so the result can be
+     repeated.
+   - Is not already recorded as submitted or rejected (no duplicate guesses).
    - The score used to rank it is not from the placeholder n-gram tables (rows ranked before 2026-09-28
      must be re-scored first; see the re-score item in `docs/TASKS.md`).
 3. **Explanation required.** A derivation that explains how the visible ciphertext becomes the plaintext
@@ -29,15 +29,16 @@ rare and already well supported. Each guess costs money and may be visible to th
 4. **Budget.** At most 3 submissions per calendar month and $10 in total per quarter, unless the owner
    raises the cap in writing on #332.
 5. **Record.** After a submission the owner records the date, the candidate hash (not the plaintext, until
-   the result is known) and the verifier response in the ledger.
+   the result is known) and the verifier response in the attempt records.
 6. **Disclosure.** Any claimed solve is published only after the owner decides; follow Paradigm's rules
    for the CTF.
 
 ## Open items for the owner
 
 - Confirm or change the budget in rule 4.
-- Confirm that the ledger check in rule 2 should block on "already rejected" only, or on any prior attempt.
+- Confirm that the duplicate check in rule 2 should block on "submitted" or "rejected" only, not on any prior attempt.
 - Approve, or reply with edits, on #332.
 
-The ledger checks in rule 2 are not implemented yet; that is the remaining code part of the
-"Candidate submission gate" item in `docs/TASKS.md`.
+Rule 2's checks are in `kryptos.k4.candidate_checks`. They read attempt records from `config/k4_attempts.json`
+(a list of `candidate_sha256`, `method`, `parameters`, `control`, `status`), block on "submitted" or "rejected" only, and
+also refuse a key that an eliminated ledger entry already covers. The re-score condition is not checked in code.

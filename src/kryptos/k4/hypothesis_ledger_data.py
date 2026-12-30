@@ -381,7 +381,7 @@ LEDGER: list[dict[str, Any]] = [
         "id": "columnar_running_key_unknown_english",
         "family": "Columnar transposition plus a running key from any English text (key applied first)",
         "tier": "statistical",
-        "scope": "widths 2-8, every column order, five families",
+        "scope": "widths 2-9, every column order, five families",
         "evidence": "K4's best key-fragment score sits inside the range of shuffled-ciphertext controls",
         "module": "kryptos.k4.frontier_checks.transposition_running_key_english",
         "test": "tests/functional/test_k4_frontier_checks.py",
@@ -410,10 +410,42 @@ LEDGER: list[dict[str, Any]] = [
     },
     # ── open ───────────────────────────────────────────────────────────────
     {
+        "id": "myszkowski_periodic",
+        "family": "Myszkowski transposition (tied keyword columns) composed with a periodic key, either order",
+        "tier": "eliminated",
+        "scope": "widths 3-8, every column pattern with a tie, periods 1-22, five families",
+        "evidence": "zero survivors",
+        "module": "kryptos.k4.frontier_scoped.myszkowski_scan",
+        "test": "tests/functional/test_k4_frontier_scoped.py",
+    },
+    {
+        "id": "named_running_key_transposition",
+        "family": "K1-K3 ciphertexts, K0 Morse, Cyrillic Projector keywords or two 2017 Weltzeituhr traversals as a "
+        "running key with a transposition, either order",
+        "tier": "statistical",
+        "scope": "7,680 geometric mappings and every column order of widths 7-8, sources forward and reversed, any "
+        "constant offset",
+        "evidence": "best alignments reproduce 10-12 of 24 crib key values; shuffled sources reach 10-11; an exact key "
+        "needs 24",
+        "module": "kryptos.k4.frontier_scoped.named_running_key_scan",
+        "test": "tests/functional/test_k4_frontier_scoped.py",
+    },
+    {
+        "id": "columnar_autokey_width8",
+        "family": "Ciphertext autokey applied before a width-8 columnar transposition",
+        "tier": "statistical",
+        "scope": "every column order, every lag with 4+ constraints, five families",
+        "evidence": "25 survivors, all at lags 69-70 where only about four crib letters constrain the key; none reads "
+        "English",
+        "module": "kryptos.k4.structural_checks.transposition_autokey_scan",
+        "test": "tests/functional/test_k4_structural_checks.py",
+    },
+    {
         "id": "hill_large",
         "family": "Hill 6x6 and larger",
         "tier": "open",
-        "scope": "too few full crib blocks per alignment; needs a transposition hypothesis or partial blocks",
+        "scope": "cannot be tested from the 24 crib letters: at most 3 full blocks give 3 equations for 6 or more "
+        "unknowns per row, and a transposition does not add any",
         "evidence": "",
         "module": "kryptos.k4.frontier_checks.hill_exhaustive",
         "test": "",
@@ -433,8 +465,9 @@ LEDGER: list[dict[str, Any]] = [
         "family": "Masking that is not letter-for-letter (inserted or dropped letters inside words, respellings that "
         "change length)",
         "tier": "open",
-        "scope": "letter-for-letter masking is covered by mixed_alphabet_periodic; nulls between the cribs by "
-        "nulls_between_cribs",
+        "scope": "letters inserted or dropped between the two crib blocks shift the key alike and are covered to "
+        "period 23 by nulls_between_cribs; a change inside a crib word would contradict the published "
+        "positions; with a transposition it is untested",
         "evidence": "",
         "module": "",
         "test": "",
@@ -444,7 +477,9 @@ LEDGER: list[dict[str, Any]] = [
         "family": "Per-letter keys from a lookup rather than a steady dial (e.g. a Weltzeituhr city or time zone "
         "per letter)",
         "tier": "open",
-        "scope": "needs the Weltzeituhr plate order and a reading-to-key rule",
+        "scope": "city initials and city counts of the 2017 transcription are tested as running keys "
+        "(named_running_key_transposition); any other reading-to-key rule has to be declared before it can be "
+        "tested",
         "evidence": "",
         "module": "",
         "test": "",

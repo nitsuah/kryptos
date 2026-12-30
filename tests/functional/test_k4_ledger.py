@@ -106,4 +106,4 @@ def test_keyed_columnar_frontier_is_registered_as_sampled_null():
 def test_ledger_data_module_exports_same_object():
     """LEDGER from hypothesis_ledger_data is the same object re-exported by hypothesis_ledger."""
     assert DATA_LEDGER is LEDGER
-    assert len(DATA_LEDGER) == 46  # count before the move
+    assert len(DATA_LEDGER) == 49

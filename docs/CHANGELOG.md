@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Feature: "Try a hypothesis" in the Lab tab; ledger and attempt-record checks in the candidate gate; new bounded scans (Myszkowski, named running keys, wider two-layer) with ledger entries (#332).
 - Docs: showcase refresh (#360): launch clip, new screenshots and share image, CLI captures and an elimination diagram. Demo captures no longer show "Loading" or "not stubbed".
 - Refactor: split `cli/main.py`, `k4/scoring.py` and the K4 split characterization test so none is over 650 lines; functions moved to new modules and re-exported, no behaviour change (#500).
 
