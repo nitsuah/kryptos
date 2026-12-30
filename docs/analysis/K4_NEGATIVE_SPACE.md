@@ -104,11 +104,11 @@ So either the reconstruction is wrong past the cribs, or K4's method sits outsid
 
 | # | Gap | Why it matters | Effort |
 |---|-----|----------------|--------|
-| 1 | **Irregular transpositions** | Plain columnar (widths 2–14), the geometric grids, K3's double rotation and compass-bearing routes are covered. Myszkowski, disrupted or incomplete columnar, keyed routes and turning grilles are not, in combination with a key. The width-10–14 backtracking search can take keyed variants. | M |
+| 1 | **Irregular transpositions** | Plain columnar (widths 2–14), the geometric grids, K3's double rotation, compass-bearing routes and tied Myszkowski patterns (widths 3–8) are covered. Disrupted or incomplete columnar, keyed routes and turning grilles are not, in combination with a key. | M |
 | 2 | **Masking that isn't letter-for-letter** | Letter-for-letter masking is covered by the mixed-alphabet check; inserted or dropped letters inside words, and respellings that change length, are not modelled. K1–K3 all carry deliberate misspellings. | M |
-| 3 | **Two non-periodic layers** | For example an autokey or running key on top of a wide or irregular transposition. Columnar plus autokey is covered only to width 7, and plus an English running key to width 8. | M |
-| 4 | **Other long-key rules** | Recurrence, dial, progressive, phrase and English running keys are covered. Any other rule has to be named before it can be tested. Candidates: the K1–K3 ciphertexts as a running source under transposition, the K0 Morse text, the Cyrillic Projector. | M |
-| 5 | **Hill 6×6 and up** | Too few full crib blocks; needs a transposition hypothesis or partial blocks. | M |
+| 3 | **Two non-periodic layers** | For example an autokey or running key on top of a wide or irregular transposition. Columnar plus autokey is covered to width 8, and plus an English running key to width 9. | M |
+| 4 | **Other long-key rules** | Recurrence, dial, progressive, phrase and English running keys are covered, and K1–K3, K0 Morse and Projector keywords as running keys under transposition show no signal. Any other rule has to be named before it can be tested. | M |
+| 5 | **Hill 6×6 and up** | Not testable from the 24 crib letters: too few full blocks, and a transposition adds none. | — |
 | 6 | **Per-letter lookup keys** | A steady dial is eliminated; a lookup per letter (Weltzeituhr city or time zone) needs the plate order. Blocked on sourcing #2. | L |
 | 7 | **PK4-style T → Q(a) → Q(b), both keys ciphertext-indexed** | External `stack2ct.py` reports only cases with ≥4 redundant constraints. Independent audit found 17 consistent width-7 period-(11,12) fits at redundancy 2–3, including a concrete crib-matching but gibberish decryption. Not an English candidate, but not an exact elimination under the stated “no consistent configuration” definition; see [external audit](K4_EXTERNAL_ELIMINATION_AUDIT.md). | M |
 
@@ -116,7 +116,7 @@ So either the reconstruction is wrong past the cribs, or K4's method sits outsid
 
 | # | Gap | Owner |
 |---|-----|-------|
-| 1 | Compass-rose bearing (FOIA, Elonka Dunin, CIA Public Affairs drafts in TASKS). Likely matters after decryption rather than for it (see `docs/sources/SANBORN_QUOTES.md` #14). Routes and dial keys along *any* whole-degree bearing are already eliminated, so the measurement would only narrow other constructions. | you |
+| 1 | Compass-rose bearing (FOIA, Elonka Dunin, CIA Public Affairs drafts in [OWNER_DRAFTS](../reference/OWNER_DRAFTS.md)). Likely matters after decryption rather than for it (see `docs/sources/SANBORN_QUOTES.md` #14). Routes and dial keys along *any* whole-degree bearing are already eliminated, so the measurement would only narrow other constructions. | you |
 | 2 | Weltzeituhr: full pre-1997 face transcription and plate order; PR #273 adds a provisional 1970 partial read, dated 1990 context photos, and leads to the Erich John archive / 1983 public-clocks catalogue. Original-resolution second-reader verification remains outstanding. | you |
 | 3 | ~~Check `SANBORN_QUOTES.md` entries against the cited pages~~ done 2026-12-30 (#383) | — |
 | 4 | Submission policy for Paradigm's $1 checker (only fully validated candidates) | you |

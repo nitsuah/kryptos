@@ -1,5 +1,7 @@
 """Tests for K4 candidate gate checks."""
 
+import hashlib
+
 import pytest
 
 from kryptos.k4.candidate_checks import check_candidate
@@ -95,3 +97,15 @@ def test_planted_candidate_passes_all_checks():
     assert result["cribs_ok"] is True
     assert result["reproduces"] is False  # won't match without correct key
     assert result["all_checks_pass"] is False  # reproduces is False
+
+
+def test_ledger_and_record_checks():
+    from kryptos.k4.candidate_checks import ledger_conflicts, record_checks
+
+    assert ledger_conflicts("KRYPTOS") == ["direct_periodic"]
+    assert ledger_conflicts("A" * 27) == []
+    assert record_checks("ABC", []) == {"attempt_recorded": False, "not_already_submitted": True}
+    digest = hashlib.sha256(b"ABC").hexdigest()
+    record = {"candidate_sha256": digest, "method": "m", "parameters": "p", "control": "c"}
+    assert record_checks("ABC", [record])["attempt_recorded"] is True
+    assert record_checks("ABC", [{**record, "status": "rejected"}])["not_already_submitted"] is False

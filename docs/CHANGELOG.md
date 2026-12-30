@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Feature: "Try a hypothesis" in the Lab tab; ledger and attempt-record checks in the candidate gate; new bounded scans (Myszkowski, named running keys, wider two-layer) with ledger entries (#332).
 - Docs: checked every Sanborn statement against a cited page, marking those without an original-source read as Reported, and fixed one misattributed quote (#383).
 - Docs: transcribed 21 of 24 pre-1997 World Clock faces from dated 1970–1988 photographs (#384).
 - Docs: showcase refresh (#360): launch clip, new screenshots and share image, CLI captures and an elimination diagram. Demo captures no longer show "Loading" or "not stubbed".
