@@ -130,7 +130,7 @@ it as special case).
 | **Vigenère → Substitution** | ❌ | Not implemented | Low utility (both are substitution) |
 | **Fractionating → Transposition** | ✅ | ADFGVX + Nihilist implemented | WWI-era combos |
 
-**Why Moderate:** We have all logical 2-layer combinations EXCEPT fractionating ciphers (see next section). Sanborn confirmed "five or six techniques" which suggests multi-layer.
+**Why Moderate:** We have all logical 2-layer combinations EXCEPT fractionating ciphers (see next section). Sanborn said he would think Kryptos as a whole uses "five or six" techniques; that is not a statement about K4 alone.
 
 **Gap Impact:** MEDIUM - If K4 uses 3+ layers, combinatorial explosion makes exhaustive testing infeasible. Need strategic sampling.
 
@@ -173,7 +173,7 @@ it as special case).
 
 **Why Gap Exists:** Combinatorial explosion. Testing 10M+ combinations requires weeks of compute time.
 
-**Gap Impact:** MEDIUM - Sanborn said "five or six techniques," but that may include:
+**Gap Impact:** MEDIUM - Sanborn said "five or six" for the whole sculpture, which may include:
 
 - Keyed alphabet (1 technique)
 - Vigenère (2)

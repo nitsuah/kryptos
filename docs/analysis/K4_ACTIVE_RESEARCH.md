@@ -36,7 +36,7 @@ This changes the stewardship and verification context, **not** the status of the
 | "BERLIN CLOCK" refers to the Weltzeituhr (World Clock) at Alexanderplatz, not the Mengenlehreuhr | Sanborn clarification, as reported | Nov 2025 |
 | BERLIN ciphertext = NYPVTT at 0-indexed 63–68 | Deduced from community position | Community |
 | CLOCK ciphertext = MZFPK at 0-indexed 69–73 | Deduced from community position | Community |
-| Sanborn used "five or six techniques" | Direct quote | Wired, 2005 |
+| Sanborn, asked how many techniques Kryptos (the whole sculpture) uses: "I would think five or six." | Direct quote | Wired, Jan 2005 |
 | Deliberate misspellings likely in K4 (pattern from K1, K3) | IQLUSION, DESPARATLY | K1/K3 solved |
 | K4 IC = 0.0361 — near random (1/26 = 0.0385), far from English (≈0.066) | `kryptos.k4.ic_profile.ic_profile()` | Internal |
 | Segment ICs 0.046 / 0.046 / 0.034 — the spread is ordinary noise (p ≈ 0.46 vs. random reshuffles of K4's own letters) | `ic_profile.segment_spread_p_value()` | Internal |

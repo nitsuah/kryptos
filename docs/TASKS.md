@@ -35,7 +35,7 @@ right tier (see `docs/GOVERN.md`).
 - [ ] **Hill 6×6+ with partial blocks** — partial-block coverage diagnostics now exist for sizes 6–10; combine with a named transposition and modular equation solver to test matrices.
   - Priority: P3
   - Type: Code
-- [ ] **Per-letter Weltzeituhr lookup keys** — a provisional 2017 top/bottom transcription is now available in `kryptos.k4.world_clock_faces_2017`; test only explicitly declared traversals with exact cribs and shuffled controls. Pre-1997 order remains unverified.
+- [ ] **Per-letter Weltzeituhr lookup keys** — a provisional 2017 top/bottom transcription is now available in `kryptos.k4.world_clock_faces_2017`; test only explicitly declared traversals with exact cribs and shuffled controls. 1970–1988 plates are partly transcribed in `docs/sources/WELTZEITUHR_PRE1997.md`; the 1990 state is unverified.
   - Priority: P3
   - Type: Code
 
@@ -99,10 +99,11 @@ right tier (see `docs/GOVERN.md`).
   > [Your name and contact information]
   - Priority: P3
   - Type: Research
-- [ ] **Source the Weltzeituhr's pre-1997 faces and physical orientation** — the 2017 top/bottom transcription is now captured as provisional data in `kryptos.k4.world_clock_faces_2017`, but the clock was renovated in 1997 and the 1990 city names/zone assignments are not established. Find pre-1997 photos (look for LENINGRAD, ALMA ATA and BRATISLAVA), complete the physical ring order, and document the relevant orientation. The wind-rose mosaic's bearing is also still unmeasured. Progress: `docs/sources/WELTZEITUHR_PRE1997.md` transcribes eight faces from a 1970 photo and lists unread 1989/1990 photos.
+- [x] **Source the Weltzeituhr's pre-1997 faces** — done 2026-12-30 (#384): 21 of 24 faces from 1970–1983 photos and nine from 1988, in `docs/sources/WELTZEITUHR_PRE1997.md`. Not obtained: a readable 1989/1990 photo, three faces, and the compass bearing.
   - Priority: P2
-  - Type: Research (physical)
-- [ ] **Check Sanborn's quotes against the primary pages** — `docs/sources/SANBORN_QUOTES.md` gives each quote a confidence tier; several source pages blocked automated fetches. A manual read of those pages would firm up the "masking" and "not a math solution" statements the open fronts lean on.
+  - Type: Research
+
+- [x] **Check Sanborn's quotes against the cited pages** — done 2026-12-30 (#383). What could not be read is listed under "Not verified" in `docs/sources/SANBORN_QUOTES.md`.
   - Priority: P3
   - Type: Research
 

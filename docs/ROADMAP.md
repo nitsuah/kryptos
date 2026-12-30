@@ -67,7 +67,7 @@ Of the three source gaps opened 2026-09-01, two closed on 2026-09-02 (the World 
 and a sub-minute Nov 9 1989 timestamp). What remains:
 
 - [ ] **Weltzeituhr photographs.** Close-ups of every face of the city ring, the date-line plate, and the wind-rose
-  mosaic from above with a straight edge in frame. The provisional 2017 transcription (`kryptos.k4.world_clock_faces_2017`) already lets per-letter candidate testing in Phase 9 proceed; validating those candidates against the pre-1997 clock state and the physical orientation still needs the photographs. They also unlock the 16
+  mosaic from above with a straight edge in frame. The provisional 2017 transcription (`kryptos.k4.world_clock_faces_2017`) already lets per-letter candidate testing in Phase 9 proceed; 1970–1988 photographs now give 21 of 24 pre-1997 faces (`docs/sources/WELTZEITUHR_PRE1997.md`); the 1990 state, three faces and the orientation are still unrecorded. They also unlock the 16
   unread city plates.
 - [ ] **The CIA compass rose's measured bearing** and what the lodestone deflects it to. Still an open community
   question (elonka.com wishlist); the only estimate (~220°) is flagged inexact, and satellite imagery can't resolve it.
@@ -76,8 +76,8 @@ and a sub-minute Nov 9 1989 timestamp). What remains:
 - [ ] **Send the three outreach drafts**: a FOIA request (asking for the 1990 landscape or installation drawing),
   Elonka Dunin, and CIA Public Affairs (authorized research visit). All three are in `docs/TASKS.md`; each needs a human
   send.
-- [ ] **Read Sanborn's quotes against the primary pages.** `docs/sources/SANBORN_QUOTES.md` carries a confidence tier
-  per quote; several pages couldn't be fetched automatically.
+- [x] **Read Sanborn's quotes against the cited pages.** Done 2026-12-30; limits are listed under "Not verified" in
+  `docs/sources/SANBORN_QUOTES.md`.
 
 ---
 
