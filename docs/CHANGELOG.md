@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: GitHub Actions are pinned to commit SHAs.
+
 - Docs: rebuilt the screenshot fixtures and screenshots for the 49-family ledger; a test now fails when they drift.
 - Feature: "Try a hypothesis" in the Lab tab; ledger and attempt-record checks in the candidate gate; new bounded scans (Myszkowski, named running keys, wider two-layer) with ledger entries (#332).
 - Docs: checked every Sanborn statement against a cited page, marking those without an original-source read as Reported, and fixed one misattributed quote (#383).
